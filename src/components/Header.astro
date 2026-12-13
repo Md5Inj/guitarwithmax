@@ -1,5 +1,6 @@
 ---
 import type { Dictionary } from '../i18n/en';
+import { site } from '../config/site';
 
 interface Props {
   t: Dictionary;
@@ -18,7 +19,7 @@ const links = [
 <header class="sticky top-0 z-20 bg-[rgb(28_27_43/0.94)] backdrop-blur-[10px] border-b border-[rgb(244_239_240/0.08)] text-ink">
   <div class="wrap relative z-2 flex items-center justify-between gap-4 pt-[23px] pb-[17px]">
     <a class="inline-flex items-baseline gap-[10px] font-semibold text-[1.4rem] tracking-[-0.02em] no-underline" href={t.path}>
-      GuitarWithMax
+      {site.brand}
     </a>
     <nav class="flex items-center gap-8 text-[1rem]" aria-label={n.label}>
       <div class="hidden xl:flex gap-7">

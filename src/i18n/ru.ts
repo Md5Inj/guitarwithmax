@@ -7,7 +7,7 @@ const ru: Dictionary = {
   alternate: { lang: 'en', path: '/', locale: 'en_US', short: 'EN', long: 'English version' },
 
   meta: {
-    title: 'Уроки гитары онлайн, первый урок бесплатно | Syncopa',
+    title: 'Уроки гитары онлайн, первый урок бесплатно | GuitarWithMax',
     description:
       'Индивидуальные уроки гитары онлайн в Zoom для начинающих и не только. Учите любимые песни с гитаристом Максимом. Первый урок бесплатно, дальше $30 за час.',
     ogImageAlt: 'Максим играет на гитаре на сцене',

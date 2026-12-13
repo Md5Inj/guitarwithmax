@@ -1,6 +1,6 @@
 export const site = {
   url: 'https://guitarwithmax.com',
-  brand: 'Syncopa',
+  brand: 'GuitarWithMax',
   owner: 'Maksim Ramashka',
   ownerShort: 'Max',
   themeColor: '#12111d',

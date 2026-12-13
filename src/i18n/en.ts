@@ -5,7 +5,7 @@ const en = {
   alternate: { lang: 'ru', path: '/ru/', locale: 'ru_RU', short: 'RU', long: 'Русская версия' },
 
   meta: {
-    title: 'Online Guitar Lessons, First Lesson Free | Syncopa',
+    title: 'Online Guitar Lessons, First Lesson Free | GuitarWithMax',
     description:
       'One-on-one online guitar lessons over Zoom for beginners and beyond. Learn the songs you love with guitarist Maksim Ramashka. First lesson free, then $30/hour.',
     ogImageAlt: 'Maksim Ramashka playing guitar on stage',
