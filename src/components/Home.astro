@@ -217,13 +217,16 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
 </section>
 
 <section class:list={[section, 'bg-surface']} id="faq" aria-labelledby="faq-title">
-  <div class={split}>
-    <div><h2 id="faq-title" class={h2}>{faq.title}</h2></div>
-    <div class="border-t border-ink">
+  <div class="wrap">
+    <h2 id="faq-title" class="text-[clamp(2rem,4.4vw,3.5rem)] text-center">{faq.title}</h2>
+    <div class="mt-12 mx-auto max-w-[820px] grid gap-3">
       {faq.items.map((f) => (
-        <details class="group border-b border-line">
-          <summary class="relative list-none cursor-pointer py-6 pr-11 font-medium text-[1.1rem] before:content-[''] before:absolute before:right-[6px] before:top-1/2 before:w-4 before:h-[1.5px] before:bg-ink before:transition-transform before:duration-200 before:ease-[ease] after:content-[''] after:absolute after:right-[6px] after:top-1/2 after:w-4 after:h-[1.5px] after:bg-ink after:rotate-90 after:transition-transform after:duration-200 after:ease-[ease] group-open:after:rotate-0 motion-reduce:after:transition-none">{f.q}</summary>
-          <p class="pb-[26px] text-muted max-w-[60ch]">{f.a}</p>
+        <details class="group rounded-xl bg-night border border-line transition-colors duration-200 open:border-sky/50 hover:border-[rgb(244_239_240/0.25)] open:hover:border-sky/50 has-[summary:focus-visible]:border-sky">
+          <summary class="flex items-center justify-between gap-6 list-none cursor-pointer px-6 py-5 font-medium text-[1.1rem] rounded-xl focus-visible:outline-none">
+            {f.q}
+            <span class="relative flex-none size-8 rounded-full border border-[rgb(244_239_240/0.25)] transition-[transform,background-color,border-color] duration-200 group-open:rotate-45 group-open:bg-sky group-open:border-sky motion-reduce:transition-none before:content-[''] before:absolute before:left-1/2 before:top-1/2 before:w-3 before:h-[1.5px] before:-translate-1/2 before:bg-ink after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:w-[1.5px] after:h-3 after:-translate-1/2 after:bg-ink" aria-hidden="true"></span>
+          </summary>
+          <p class="px-6 pb-6 -mt-1 text-muted max-w-[65ch]">{f.a}</p>
         </details>
       ))}
     </div>

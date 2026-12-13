@@ -5,13 +5,13 @@ const en = {
   alternate: { lang: 'ru', path: '/ru/', locale: 'ru_RU', short: 'RU', long: 'Русская версия' },
 
   meta: {
-    title: 'Online Guitar Lessons, First Lesson Free | GuitarWithMax',
+    title: 'Online Guitar Lessons, Free 30-Min First Lesson | GuitarWithMax',
     description:
-      'One-on-one online guitar lessons over Zoom for beginners and beyond. Learn the songs you love with guitarist Maksim Ramashka. First lesson free, then $30/hour.',
+      'One-on-one online guitar lessons over Zoom for beginners and beyond. Learn the songs you love with guitarist Maksim Ramashka. Free 30-minute first lesson, then $30/hour.',
     ogImageAlt: 'Maksim Ramashka playing guitar on stage',
-    serviceName: 'Online Guitar Lessons, First Lesson Free',
+    serviceName: 'Online Guitar Lessons, Free 30-Minute First Lesson',
     offers: {
-      first: 'First lesson',
+      first: 'First lesson (30 minutes)',
       single: 'Single lesson, 1 hour',
       pass4: '4-lesson pass',
       pass8: '8-lesson pass',
@@ -31,7 +31,7 @@ const en = {
   hero: {
     title: 'Online guitar lessons where you play from day one.',
     lead: "Learn to play the songs you love and understand what you're playing.",
-    facts: ['First lesson free', '$30 per hour', 'Over Zoom, from anywhere', 'In English or Russian'],
+    facts: ['Free 30-minute first lesson', '$30 per hour', 'Over Zoom, from anywhere', 'In English or Russian'],
     book: 'Book a free lesson',
     sliderLabel: 'Photos',
     showPhoto: 'Show photo',
@@ -45,8 +45,8 @@ const en = {
   },
 
   free: {
-    title: 'Your first lesson is free.',
-    text: "A full lesson, not a sales call. You play, I listen, and we make a plan. If it's not for you, you don't owe anything.",
+    title: 'Your first 30 minutes are free.',
+    text: "A real lesson, not a sales call. You play, I listen, and we make a plan. If it's not for you, you don't owe anything.",
     perks: [
       { title: 'No payment up front', text: 'You pay only from the second lesson, once you know you want to continue.' },
       { title: 'Save up to 12% with a pass', text: '$30 for a single lesson, or save with a pass: 4 lessons for $110, 8 lessons for $210.' },
@@ -82,7 +82,7 @@ const en = {
     lead: "You need a guitar, a phone or laptop, and headphones. That's it.",
     steps: [
       { title: 'Message me in Telegram', text: "Tell me what music you want to play and when you're free." },
-      { title: 'Free first lesson', text: 'I hear where you are, we talk about the music you like and set a goal.' },
+      { title: 'Free 30-minute first lesson', text: 'I hear where you are, we talk about the music you like and set a goal.' },
       { title: 'Your own plan', text: 'Songs, techniques and a realistic timeline to reach that goal.' },
       { title: 'Regular lessons', text: 'An hour each, with notes and tabs afterwards. Message me between lessons if you get stuck.' },
     ],
@@ -132,7 +132,7 @@ const en = {
     title: 'Price',
     lead: "Pay per lesson or save with a pass. Reschedule for free with 24 hours' notice.",
     items: [
-      { title: 'First lesson', price: 'Free', note: '', text: 'Get to know each other, hear where you are and set a goal.' },
+      { title: 'First lesson', price: 'Free', note: '30 minutes', text: 'Get to know each other, hear where you are and set a goal.' },
       { title: 'Single lesson', price: '$30', note: 'per hour', text: 'A one-hour lesson with notes, tabs and messaging between lessons.' },
       { title: 'Pass: 4 lessons', price: '$110', note: '$27.50 per lesson', text: 'Four one-hour lessons. A good rhythm of one lesson a week.' },
       { title: 'Pass: 8 lessons', price: '$210', note: '$26.25 per lesson', text: 'Eight one-hour lessons, for two lessons a week or a longer stretch.' },
@@ -142,7 +142,6 @@ const en = {
   faq: {
     title: 'Questions',
     items: [
-      { q: 'Is the first lesson really free?', a: 'Yes. No card details, no prepayment. If you decide not to continue, you owe nothing.' },
       { q: 'Do I need my own guitar?', a: "Yes. If you don't have one yet, book the free lesson first and I'll help you choose a good guitar for your budget." },
       { q: 'Acoustic, classical or electric?', a: "Any of them. We'll pick based on the music you want to play." },
       { q: 'Do online lessons really work?', a: 'Yes. I see your hands on camera, correct technique as you play and send you everything we cover. A phone on a stand is enough.' },
@@ -156,14 +155,14 @@ const en = {
   },
 
   final: {
-    title: 'Start with a free lesson.',
+    title: 'Start with a free 30-minute lesson.',
     text: 'Message me in Telegram and tell me what music you want to play. I reply within a day.',
     telegram: 'Message me in Telegram',
     photoAlt: 'Max playing guitar under stage lights',
   },
 
   footer: {
-    tagline: 'Online guitar lessons with Max. First lesson free.',
+    tagline: 'Online guitar lessons with Max. Free 30-minute first lesson.',
     menuLabel: 'Menu',
     menuTitle: 'Menu',
     contactTitle: 'Contact',
