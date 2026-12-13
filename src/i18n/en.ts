@@ -152,7 +152,7 @@ const en = {
   consent: {
     title: 'We use cookies',
     text: 'They help us analyse traffic and measure ads. By clicking “Accept all”, you agree to the use of cookies.',
-    more: 'Learn more',
+    more: 'Privacy policy',
     accept: 'Accept all',
     decline: 'Decline',
     settings: 'Cookie settings',
