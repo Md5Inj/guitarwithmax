@@ -21,8 +21,6 @@ const enUrl = `${site.url}/${slug}`;
 const ruUrl = `${site.url}/ru/${slug}`;
 const ogImage = site.url + site.ogImage;
 const fonts = [latinFont, cyrillicFont];
-const favicon =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316181d'/%3E%3Cpath d='M6 11h20M6 16h20M6 21h20' stroke='%23b9844a' stroke-width='2'/%3E%3C/svg%3E";
 
 const o = t.meta.offers;
 const jsonLd = {
@@ -77,7 +75,9 @@ const jsonLd = {
 <meta name="theme-color" content={site.themeColor}>
 {!page && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 {fonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin>)}
-<link rel="icon" href={favicon}>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 <Header t={t} slug={slug} />

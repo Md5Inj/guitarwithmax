@@ -19,8 +19,9 @@ const links = [
 ---
 <header class="sticky top-0 z-20 bg-[rgb(28_27_43/0.94)] backdrop-blur-[10px] border-b border-[rgb(244_239_240/0.08)] text-ink">
   <div class="wrap relative z-2 flex items-center justify-between gap-2 py-3 xl:py-5">
-    <a class="inline-flex items-baseline gap-[10px] pt-[2.5px] font-semibold text-[1.2rem] xs:text-[1.4rem] tracking-[-0.02em] no-underline" href={t.path}>
-      {site.brand}
+    <a class="inline-flex items-center gap-2 xs:gap-[10px] font-semibold text-[1.2rem] xs:text-[1.4rem] tracking-[-0.02em] no-underline" href={t.path}>
+      <img class="flex-none size-7 xs:size-8" src="/favicon.svg" width="32" height="32" alt="">
+      <span class="pt-[2.5px]">{site.brand}</span>
     </a>
     <nav class="flex items-center gap-[6px] xs:gap-2 xl:gap-8 text-[1rem]" aria-label={n.label}>
       <div class="hidden xl:flex gap-7 pt-[2.5px]">
