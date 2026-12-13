@@ -3,29 +3,23 @@ import Icon from './Icon.astro';
 import { site } from '../config/site';
 
 interface Props {
-  primary: string;
-  primaryIcon?: boolean;
+  book: string;
   class?: string;
 }
-const { primary, primaryIcon = false, class: className } = Astro.props;
-const { telegram, instagram, whatsapp } = site.contacts;
-
-const btn =
-  'inline-flex items-center justify-center gap-[10px] min-h-[52px] px-[26px] rounded-full border font-medium text-[1rem] leading-none no-underline cursor-pointer transition-colors duration-150 ease-[ease] motion-reduce:transition-none [&_svg]:size-[18px] [&_svg]:flex-none';
-const primaryBtn = `${btn} bg-stage border-stage text-white hover:bg-stage-hover hover:border-stage-hover`;
-const outlineBtn = `${btn} bg-transparent border-ink text-ink hover:bg-ink hover:text-night`;
+const { book, class: className } = Astro.props;
+const bookingLink = site.booking.free;
 ---
 <div class:list={['flex flex-wrap gap-3', className]}>
-  <a class={primaryBtn} href={telegram} target="_blank" rel="noopener">
-    {primaryIcon && <Icon name="telegram" />}
-    {primary}
-  </a>
-  <a class={outlineBtn} href={instagram} target="_blank" rel="noopener">
-    <Icon name="instagram" />
-    Instagram
-  </a>
-  <a class={outlineBtn} href={whatsapp} target="_blank" rel="noopener">
-    <Icon name="whatsapp" />
-    WhatsApp
+  <a
+    class="inline-flex items-center justify-center gap-[10px] min-h-[52px] px-[26px] rounded-full border border-stage bg-stage text-white font-medium text-[1rem] leading-none no-underline cursor-pointer transition-colors duration-150 ease-[ease] hover:bg-stage-hover hover:border-stage-hover motion-reduce:transition-none [&_svg]:size-[18px] [&_svg]:flex-none"
+    href={`https://cal.com/${bookingLink}`}
+    target="_blank"
+    rel="noopener"
+    data-cal-link={bookingLink}
+    data-cal-namespace="free-lesson"
+    data-cal-config='{"layout":"month_view","theme":"dark"}'
+  >
+    <Icon name="calendar" />
+    {book}
   </a>
 </div>

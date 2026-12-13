@@ -1,0 +1,50 @@
+---
+import { site } from '../config/site';
+---
+<script is:inline define:vars={{ origin: site.booking.origin }}>
+  function loadCal() {
+    (function (C, A, L) {
+      const p = function (a, ar) { a.q.push(ar); };
+      const d = C.document;
+      C.Cal = C.Cal || function () {
+        const cal = C.Cal;
+        const ar = arguments;
+        if (!cal.loaded) {
+          cal.ns = {};
+          cal.q = cal.q || [];
+          d.head.appendChild(d.createElement('script')).src = A;
+          cal.loaded = true;
+        }
+        if (ar[0] === L) {
+          const api = function () { p(api, arguments); };
+          const namespace = ar[1];
+          api.q = api.q || [];
+          if (typeof namespace === 'string') {
+            cal.ns[namespace] = cal.ns[namespace] || api;
+            p(cal.ns[namespace], ar);
+            p(cal, ['initNamespace', namespace]);
+          } else p(cal, ar);
+          return;
+        }
+        p(cal, ar);
+      };
+    })(window, origin + '/embed/embed.js', 'init');
+    Cal('init', 'free-lesson', { origin });
+    Cal.ns['free-lesson']('ui', {
+      theme: 'dark',
+      cssVarsPerTheme: { dark: { 'cal-brand': '#1845c0' } },
+      hideEventTypeDetails: false,
+      layout: 'month_view',
+    });
+  }
+  document.addEventListener(
+    'click',
+    (e) => {
+      const link = e.target instanceof Element && e.target.closest('[data-cal-link]');
+      if (link && window.Cal && window.Cal.loaded) e.preventDefault();
+    },
+    true,
+  );
+  if (document.readyState === 'complete') loadCal();
+  else addEventListener('load', loadCal, { once: true });
+</script>

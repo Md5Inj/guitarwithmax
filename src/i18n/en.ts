@@ -157,12 +157,16 @@ const en = {
   final: {
     title: 'Start with a free 30-minute lesson.',
     text: 'Message me in Telegram and tell me what music you want to play. I reply within a day.',
-    telegram: 'Message me in Telegram',
     photoAlt: 'Max playing guitar under stage lights',
   },
 
+  social: {
+    title: 'Me on social media',
+    message: 'Message me',
+  },
+
   footer: {
-    tagline: 'Online guitar lessons with Max. Free 30-minute first lesson.',
+    tagline: 'Private online guitar lessons with a professional musician. Acoustic, classical and electric guitar, any level, in English or Russian.',
     menuLabel: 'Menu',
     menuTitle: 'Menu',
     contactTitle: 'Contact',
