@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Consent from '../components/Consent.astro';
 import BookingEmbed from '../components/BookingEmbed.astro';
 import type { Dictionary } from '../i18n/en';
 import { site } from '../config/site';
@@ -84,5 +85,6 @@ const jsonLd = {
 <slot />
 <Footer t={t} slug={slug} />
 {!page && <BookingEmbed />}
+<Consent t={t} />
 </body>
 </html>

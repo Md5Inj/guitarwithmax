@@ -149,6 +149,15 @@ const en = {
     message: 'Message me',
   },
 
+  consent: {
+    title: 'We use cookies',
+    text: 'They help us analyse traffic and measure ads. By clicking “Accept all”, you agree to the use of cookies.',
+    more: 'Learn more',
+    accept: 'Accept all',
+    decline: 'Decline',
+    settings: 'Cookie settings',
+  },
+
   footer: {
     tagline: 'Private online guitar lessons with a professional musician. Acoustic, classical and electric guitar, any level, in English or Russian.',
     menuLabel: 'Menu',

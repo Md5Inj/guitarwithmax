@@ -55,6 +55,15 @@ import { site } from '../config/site';
       hideEventTypeDetails: false,
       layout: 'month_view',
     });
+    let booked = false;
+    ['bookingSuccessful', 'bookingSuccessfulV2'].forEach((action) => Cal.ns['free-lesson']('on', {
+      action,
+      callback: () => {
+        if (booked) return;
+        booked = true;
+        document.dispatchEvent(new Event('lesson-booked'));
+      },
+    }));
   }
   document.addEventListener('pointerover', (e) => { if (linkOf(e)) loadCal(); });
   document.addEventListener(
