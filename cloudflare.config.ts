@@ -7,6 +7,7 @@ export default defineConfig({
 		compatibilityDate: "2026-12-08",
 		compatibilityFlags: ['global_fetch_strictly_public'],
 		entrypoint,
+		domains: ['guitarwithmax.com', 'www.guitarwithmax.com'],
 		env: {
 			ASSETS: bindings.assets(),
 		},
