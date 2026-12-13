@@ -18,12 +18,12 @@ const links = [
 ];
 ---
 <header class="sticky top-0 z-20 bg-[rgb(28_27_43/0.94)] backdrop-blur-[10px] border-b border-[rgb(244_239_240/0.08)] text-ink">
-  <div class="wrap relative z-2 flex items-center justify-between gap-4 pt-[23px] pb-[17px]">
-    <a class="inline-flex items-baseline gap-[10px] font-semibold text-[1.4rem] tracking-[-0.02em] no-underline" href={t.path}>
+  <div class="wrap relative z-2 flex items-center justify-between gap-2 py-3 xl:py-5">
+    <a class="inline-flex items-baseline gap-[10px] pt-[2.5px] font-semibold text-[1.2rem] xs:text-[1.4rem] tracking-[-0.02em] no-underline" href={t.path}>
       {site.brand}
     </a>
-    <nav class="flex items-center gap-8 text-[1rem]" aria-label={n.label}>
-      <div class="hidden xl:flex gap-7">
+    <nav class="flex items-center gap-[6px] xs:gap-2 xl:gap-8 text-[1rem]" aria-label={n.label}>
+      <div class="hidden xl:flex gap-7 pt-[2.5px]">
         {links.map(([href, label]) => (
           <a
             class="relative no-underline text-muted transition-colors duration-150 hover:text-ink aria-[current=location]:text-ink after:content-[''] after:absolute after:inset-x-0 after:-bottom-[6px] after:h-px after:bg-sky after:scale-x-0 after:transition-transform after:duration-200 aria-[current=location]:after:scale-x-100 motion-reduce:after:transition-none"
@@ -33,18 +33,35 @@ const links = [
         ))}
       </div>
       <a
-        class="inline-flex items-center justify-center min-w-[50px] h-9 px-[14px] border border-[rgb(244_239_240/0.35)] rounded-full text-[0.9rem] font-medium tracking-[0.02em] text-ink no-underline transition-colors duration-150 ease-[ease] hover:bg-ink hover:border-ink hover:text-night"
+        class="inline-flex items-center justify-center min-w-[50px] h-10 xl:h-9 px-[14px] pt-[2.5px] border border-[rgb(244_239_240/0.35)] rounded-full text-[0.9rem] font-medium tracking-[0.02em] text-ink no-underline transition-colors duration-150 ease-[ease] hover:bg-ink hover:border-ink hover:text-night"
         href={t.alternate.path + slug}
         hreflang={t.alternate.lang}
         lang={t.alternate.lang}
       >{t.alternate.short}</a>
+      <button
+        type="button"
+        class="xl:hidden relative flex-none size-11 -mr-[11px] cursor-pointer before:content-[''] before:absolute before:left-[11px] before:top-[17px] before:w-[22px] before:h-[2px] before:rounded-full before:bg-ink before:transition-transform before:duration-200 after:content-[''] after:absolute after:left-[11px] after:top-[25px] after:w-[22px] after:h-[2px] after:rounded-full after:bg-ink after:transition-transform after:duration-200 aria-expanded:before:translate-y-[4px] aria-expanded:before:rotate-45 aria-expanded:after:-translate-y-[4px] aria-expanded:after:-rotate-45 motion-reduce:before:transition-none motion-reduce:after:transition-none"
+        aria-label={n.toggle}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      ></button>
     </nav>
   </div>
+  <nav id="mobile-menu" class="xl:hidden absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain bg-surface border-y border-line" aria-label={n.label} hidden>
+    <ul class="wrap py-2">
+      {links.map(([href, label]) => (
+        <li class="not-last:border-b border-line">
+          <a class="block py-[14px] text-[1.1rem] text-ink no-underline aria-[current=location]:text-sky" href={t.path + href} data-nav-link>{label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </header>
+<div class="xl:hidden fixed inset-0 z-10 bg-black/65 touch-none" data-menu-backdrop hidden></div>
 
 <script>
-  const links = new Map<string, HTMLAnchorElement>();
-  document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((a) => links.set(a.hash.slice(1), a));
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
   const sections = Array.from(document.querySelectorAll<HTMLElement>('section[id], #contact'));
   let queued = false;
 
@@ -58,9 +75,9 @@ const links = [
     }
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     if (atBottom && sections.length) current = sections[sections.length - 1].id;
-    if (!links.has(current)) return;
-    links.forEach((link, id) => {
-      if (id === current) link.setAttribute('aria-current', 'location');
+    if (!links.some((link) => link.hash === `#${current}`)) return;
+    links.forEach((link) => {
+      if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   }
@@ -74,4 +91,29 @@ const links = [
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   update();
+
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const backdrop = document.querySelector<HTMLElement>('[data-menu-backdrop]')!;
+
+  function setMenu(open: boolean) {
+    menu.hidden = !open;
+    backdrop.hidden = !open;
+    document.documentElement.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  toggle.addEventListener('click', () => setMenu(menu.hidden));
+  menu.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) setMenu(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.hidden && !(e.target as Element).closest('header')) setMenu(false);
+  });
+  window.matchMedia('(min-width: 1100px)').addEventListener('change', () => setMenu(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || menu.hidden) return;
+    setMenu(false);
+    toggle.focus();
+  });
 </script>

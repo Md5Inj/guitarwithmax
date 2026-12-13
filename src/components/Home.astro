@@ -10,76 +10,79 @@ interface Props {
 const { t } = Astro.props;
 const { hero, free, who, learn, how, lesson, about, prices, faq, final, social } = t;
 
-const slidePosition = ['object-[50%_0]', 'object-[50%_28%]', 'object-[50%_0]', 'object-[50%_0]', 'object-[50%_72%]'];
+// Photo number and crop for each slide. On phones the first two photos are swapped.
+const slides = [
+  { desktop: 1, phone: 2, position: 'object-[50%_26%] lg:object-[50%_0]' },
+  { desktop: 2, phone: 1, position: 'object-[50%_0] lg:object-[50%_28%]' },
+  { desktop: 3, phone: 3, position: 'object-[50%_12%] lg:object-[50%_0]' },
+  { desktop: 4, phone: 4, position: 'object-[50%_0]' },
+  { desktop: 5, phone: 5, position: 'object-[50%_50%] lg:object-[50%_72%]' },
+];
 
-const section = 'py-24 lg:py-32';
-const split = 'wrap grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16';
+const section = 'py-10 md:py-24 lg:py-32';
+const split = 'wrap grid gap-6 md:gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16';
 const h2 = 'text-[clamp(2rem,4.4vw,3.5rem)] max-w-[12ch]';
-const lead = 'mt-5 text-muted max-w-[34ch]';
+const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
 ---
-<div class="relative bg-night text-ink overflow-hidden">
-<div class="wrap">
-  <main class="relative grid pt-8 lg:min-h-(--photo-h) lg:items-center lg:grid-cols-[minmax(0,1fr)_auto] lg:justify-stretch lg:gap-x-[clamp(32px,4vw,72px)]">
-    <div class="relative z-2 pt-8 pb-14 lg:pt-6 lg:pb-16 lg:max-w-(--hero-text-max)">
-      <h1 class="text-[clamp(2.4rem,5.2vw,6.25rem)] max-w-[17ch] text-balance">{hero.title}</h1>
-      <div>
-        <div>
-          <p class="mt-8 text-[1.2rem] text-muted max-w-[38ch]">{hero.lead}</p>
-          <ul class="mt-7 grid grid-cols-1 sm:grid-cols-[repeat(2,max-content)] gap-x-7 gap-y-[10px] font-medium text-[0.97rem]">
-            {hero.facts.map((fact) => (
-              <li class="flex items-center gap-[10px] before:content-[''] before:size-2 before:flex-none before:rounded-full before:bg-sky">{fact}</li>
-            ))}
-          </ul>
-        </div>
-        <ContactButtons book={hero.book} class="mt-9" />
-      </div>
-    </div>
-    <div
-      class="vignette relative -mx-(--gutter) -order-1 aspect-[4/5] overflow-hidden lg:mx-0 lg:order-none lg:h-(--photo-box-h) lg:w-(--photo-w) lg:aspect-auto lg:rounded-[10px] lg:self-start lg:justify-self-end"
-      data-slider
-      aria-roledescription="carousel"
-      aria-label={hero.sliderLabel}
-    >
-      {hero.slides.map((alt, i) => (
-        <img
-          class:list={[
-            'slide absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-900 ease-[ease] motion-reduce:transition-none [&.is-active]:opacity-100',
-            slidePosition[i],
-            { 'is-active': i === 0 },
-          ]}
-          src={`/assets/hero-${i + 1}.webp`}
-          width="1000"
-          height="1500"
-          alt={alt}
-          fetchpriority={i === 0 ? 'high' : undefined}
-          loading={i === 0 ? undefined : 'lazy'}
-        />
-      ))}
-      <div class="slider-dots absolute left-1/2 bottom-[18px] -translate-x-1/2 z-2 flex gap-2">
-        {hero.slides.map((_, i) => (
-          <button
-            type="button"
-            class:list={[
-              "w-7 h-1 p-0 border-0 rounded-[2px] bg-[rgb(244_239_240/0.4)] cursor-pointer [&.is-active]:bg-ink before:content-[''] before:block before:-my-[10px] before:h-6",
-              { 'is-active': i === 0 },
-            ]}
-            aria-current={i === 0 ? 'true' : undefined}
-            aria-label={`${hero.showPhoto} ${i + 1}`}
-          ></button>
+<div class="flow-root bg-night text-ink">
+<main class="grid lg:wrap lg:mt-8 lg:min-h-(--photo-h) lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-[clamp(32px,4vw,72px)]">
+  <div class="self-center max-lg:px-(--gutter) pt-6 pb-8 lg:pb-16 lg:max-w-[700px]">
+    <h1 class="text-[clamp(2.1rem,5.2vw,6.25rem)] max-w-[17ch] text-balance">{hero.title}</h1>
+    <p class="mt-3 lg:mt-8 text-[1.05rem] leading-[1.5] lg:text-[1.2rem] lg:leading-[1.65] text-muted max-w-[38ch]">{hero.lead}</p>
+    <div class="flex flex-col">
+      <ul class="max-lg:order-1 mt-6 lg:mt-7 grid grid-cols-1 sm:grid-cols-[repeat(2,max-content)] lg:grid-cols-1 min-[1280px]:grid-cols-[repeat(2,max-content)] gap-x-7 gap-y-1 lg:gap-y-[10px] font-medium text-[0.97rem]">
+        {hero.facts.map((fact) => (
+          <li class="flex items-center gap-[10px] before:content-[''] before:size-2 before:flex-none before:rounded-full before:bg-sky">{fact}</li>
         ))}
-      </div>
+      </ul>
+      <ContactButtons book={hero.book} class="mt-5 lg:mt-9" />
     </div>
-  </main>
-</div>
+  </div>
+  <div
+    class="relative max-lg:order-first h-[46svh] min-h-[240px] lg:min-h-0 lg:h-(--photo-box-h) lg:w-(--photo-w) lg:overflow-hidden lg:rounded-[10px] lg:vignette"
+    data-slider
+    role="region"
+    aria-roledescription="carousel"
+    aria-label={hero.sliderLabel}
+  >
+    <div class="slider-track absolute inset-0 flex overflow-x-auto overflow-y-hidden pointer-fine:overscroll-x-contain snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:cursor-grab data-dragging:snap-none data-dragging:cursor-grabbing select-none">
+      {slides.map(({ desktop, phone, position }, i) => (
+        <picture class="block w-full h-full flex-none snap-start snap-always">
+          {phone !== desktop && <source media="(max-width: 899.98px)" srcset={`/assets/hero-${phone}.webp`} />}
+          <img
+            class:list={['block size-full object-cover', position]}
+            src={`/assets/hero-${desktop}.webp`}
+            width="1000"
+            height="1500"
+            alt={hero.slides[desktop - 1]}
+            draggable="false"
+            fetchpriority={i === 0 ? 'high' : undefined}
+            loading={i === 0 ? undefined : 'lazy'}
+          />
+        </picture>
+      ))}
+    </div>
+    <div class="slider-dots absolute left-1/2 bottom-2 lg:bottom-5 -translate-x-1/2 z-2 flex">
+      {hero.slides.map((_, i) => (
+        <button
+          type="button"
+          class="group grid place-items-center w-9 h-8 p-0 border-0 bg-transparent cursor-pointer"
+          aria-current={i === 0 ? 'true' : undefined}
+          aria-label={`${hero.showPhoto} ${i + 1}`}
+        ><span class="block w-7 h-1 rounded-[2px] bg-ink/45 shadow-[0_0_4px_rgb(0_0_0/0.5)] group-aria-[current=true]:bg-ink"></span></button>
+      ))}
+    </div>
+  </div>
+</main>
 </div>
 
 <section class:list={[section, 'bg-night']} id="free" aria-labelledby="free-title">
   <div class="wrap">
-    <h2 id="free-title" class="text-[clamp(2.2rem,5.6vw,4.5rem)] max-w-[15ch] before:content-[''] before:block before:w-14 before:h-[3px] before:mb-8 before:bg-sky">{free.title}</h2>
-    <p class="mt-6 text-[1.15rem] text-muted max-w-[46ch]">{free.text}</p>
-    <ul class="mt-16 grid border-t border-line lg:grid-cols-3 lg:gap-10 lg:border-t-0">
+    <h2 id="free-title" class="text-[clamp(2.2rem,5.6vw,4.5rem)] max-w-[15ch] before:content-[''] before:block before:w-14 before:h-[3px] before:mb-5 md:before:mb-8 before:bg-sky">{free.title}</h2>
+    <p class="mt-4 md:mt-6 text-[1.05rem] md:text-[1.15rem] text-muted max-w-[46ch]">{free.text}</p>
+    <ul class="mt-6 md:mt-10 lg:mt-16 grid border-t border-line lg:grid-cols-3 lg:gap-10 lg:border-t-0">
       {free.perks.map((p) => (
-        <li class="grid gap-[6px] content-start py-6 border-b border-line lg:border-b-0 lg:border-t lg:border-ink">
+        <li class="grid gap-[6px] content-start py-4 md:py-6 border-b border-line lg:border-b-0 lg:border-t lg:border-ink">
           <h3>{p.title}</h3><p class="text-muted">{p.text}</p>
         </li>
       ))}
@@ -93,9 +96,9 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
       <h2 id="who-title" class={h2}>{who.title}</h2>
       <p class={lead}>{who.lead}</p>
     </div>
-    <ul>
+    <ul class="max-md:swipe-row">
       {who.rows.map((r) => (
-        <li class="grid gap-[6px] py-[26px] border-b border-line first:pt-0">
+        <li class="grid gap-[6px] content-start max-md:p-5 max-md:rounded-xl max-md:bg-night max-md:border md:py-[26px] md:border-b border-line md:first:pt-0">
           <h3>{r.title}</h3><p class="text-muted max-w-[52ch]">{r.text}</p>
         </li>
       ))}
@@ -109,12 +112,12 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
       <h2 id="learn-title" class={h2}>{learn.title}</h2>
       <p class={lead}>{learn.lead}</p>
     </div>
-    <div class="grid gap-10 sm:grid-cols-2">
+    <div class="grid gap-6 md:gap-10 md:grid-cols-2">
       {learn.groups.map((g) => (
         <div>
-          <h3 class="pb-[14px] border-b border-ink">{g.title}</h3>
-          <ul>
-            {g.items.map((item) => <li class="py-[14px] border-b border-line text-muted">{item}</li>)}
+          <h3 class="pb-3 md:pb-[14px] md:border-b border-ink">{g.title}</h3>
+          <ul class="max-md:flex max-md:flex-wrap max-md:gap-2">
+            {g.items.map((item) => <li class="max-md:px-[14px] max-md:py-[7px] max-md:rounded-full max-md:border max-md:text-[0.95rem] md:py-[14px] md:border-b border-line text-muted">{item}</li>)}
           </ul>
         </div>
       ))}
@@ -128,9 +131,9 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
       <h2 id="how-title" class={h2}>{how.title}</h2>
       <p class={lead}>{how.lead}</p>
     </div>
-    <ol class="grid gap-9 [counter-reset:step]">
+    <ol class="grid gap-5 md:gap-9 [counter-reset:step]">
       {how.steps.map((s) => (
-        <li class="grid grid-cols-[48px_1fr] gap-x-4 gap-y-1 [counter-increment:step] before:content-[counter(step)] before:row-span-2 before:text-[2rem] before:font-light before:leading-none before:text-sky">
+        <li class="grid grid-cols-[28px_1fr] md:grid-cols-[48px_1fr] gap-x-4 gap-y-1 [counter-increment:step] before:content-[counter(step)] before:row-span-2 before:text-[2rem] before:font-light before:leading-none before:text-sky">
           <h3>{s.title}</h3><p class="text-muted max-w-[50ch]">{s.text}</p>
         </li>
       ))}
@@ -142,17 +145,17 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
   <div class="wrap">
     <h2 id="lesson-title" class={h2}>{lesson.title}</h2>
     <p class={lead}>{lesson.lead}</p>
-    <ol class="mt-14 grid gap-8 md:grid-cols-2 md:gap-10 xl:grid-cols-4 [counter-reset:flow]">
+    <ol class="max-md:swipe-row mt-6 md:mt-14 md:grid md:grid-cols-2 md:gap-10 xl:grid-cols-4 [counter-reset:flow]">
       {lesson.flow.map((s) => (
-        <li class="pt-6 border-t border-line [counter-increment:flow] before:content-[counter(flow)] before:block before:mb-5 before:text-[clamp(2.4rem,3.5vw,3.25rem)] before:font-light before:leading-none before:text-sky">
+        <li class="max-md:p-5 max-md:rounded-xl max-md:bg-surface max-md:border md:pt-6 md:border-t border-line [counter-increment:flow] before:content-[counter(flow)] before:block before:mb-3 md:before:mb-5 before:text-[2rem] md:before:text-[clamp(2.4rem,3.5vw,3.25rem)] before:font-light before:leading-none before:text-sky">
           <h3 class="mb-2 text-ink">{s.title}</h3><p class="text-muted">{s.text}</p>
         </li>
       ))}
     </ol>
-    <h3 class="mt-16 text-[1.15rem] font-medium text-ink">{lesson.developTitle}</h3>
-    <ul class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <h3 class="mt-8 md:mt-16 text-[1.15rem] font-medium text-ink">{lesson.developTitle}</h3>
+    <ul class="max-md:swipe-row mt-4 md:mt-6 md:grid md:gap-4 md:grid-cols-2 xl:grid-cols-4">
       {lesson.develop.map((d) => (
-        <li class="p-6 rounded-xl bg-surface border border-line">
+        <li class="p-5 md:p-6 rounded-xl bg-surface border border-line">
           <h3 class="mb-2 text-ink">{d.title}</h3><p class="text-muted">{d.text}</p>
         </li>
       ))}
@@ -163,10 +166,10 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
 <section class:list={[section, 'bg-surface']} id="about" aria-labelledby="about-title">
   <div class={split}>
     <div><h2 id="about-title" class={h2}>{about.title}</h2>
-      <img class="block w-full max-w-full h-auto mt-10 aspect-[3/2] object-cover rounded-[10px] lg:max-w-[560px]" src="/assets/band.webp" width="1600" height="1067" alt={about.photoAlt} loading="lazy">
+      <img class="block w-full max-w-full h-auto mt-6 md:mt-10 aspect-[3/2] object-cover rounded-[10px] lg:max-w-[560px]" src="/assets/band.webp" width="1600" height="1067" alt={about.photoAlt} loading="lazy">
     </div>
     <div>
-      <ul class="mb-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+      <ul class="mb-6 md:mb-10 grid grid-cols-3 gap-x-4 gap-y-6">
         {about.stats.map((s) => (
           <li>
             <b class="block text-[clamp(2rem,3.2vw,2.75rem)] font-light tracking-[-0.03em] leading-none text-ink">{s.value}</b>
@@ -174,7 +177,8 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
           </li>
         ))}
       </ul>
-      <ol class="relative mb-9 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-line">
+      <div class="max-md:grid">
+      <ol data-more class="max-md:hidden data-open:block max-md:order-3 relative mb-6 md:mb-9 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-line">
         {about.milestones.map((m) => (
           <li class="relative pl-9 not-first:mt-[26px] before:content-[''] before:absolute before:left-0 before:top-1 before:size-[11px] before:rounded-full before:border-2 before:border-sky before:bg-night last:before:bg-sky">
             <time class="block mb-0.5 text-[0.85rem] font-medium text-sky tabular-nums">{m.time}</time>
@@ -183,15 +187,21 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
           </li>
         ))}
       </ol>
-      <blockquote class="mb-9 py-1 pl-6 border-l-2 border-sky">
+      <blockquote class="max-md:order-1 mb-5 md:mb-9 py-1 pl-6 border-l-2 border-sky">
         {about.values.map((v, i) => (
-          <p class:list={['max-w-[54ch] leading-[1.55]', i === 0 ? 'text-[1.15rem] text-ink' : 'mt-3 text-[1.05rem] text-muted']}>{v}</p>
+          <p class:list={['max-w-[54ch] leading-[1.55]', i === 0 ? 'text-[1.05rem] md:text-[1.15rem] text-ink' : 'mt-3 text-[1.05rem] text-muted']}>{v}</p>
         ))}
       </blockquote>
-      <p class="text-muted max-w-[54ch]">{about.goal}</p>
-      <ul class="mt-10 border-t border-line">
-        {about.facts.map((f) => <li class="py-[14px] border-b border-line">{f}</li>)}
+      <button
+        type="button"
+        class="md:hidden order-2 justify-self-start inline-flex items-center min-h-11 px-5 rounded-full border border-[rgb(244_239_240/0.35)] text-[0.95rem] font-medium cursor-pointer"
+        data-more-toggle
+      >{about.more}</button>
+      <p data-more class="max-md:hidden data-open:block max-md:order-3 text-muted max-w-[54ch]">{about.goal}</p>
+      <ul data-more class="max-md:hidden data-open:block max-md:order-3 mt-6 md:mt-10 border-t border-line">
+        {about.facts.map((f) => <li class="py-3 md:py-[14px] border-b border-line">{f}</li>)}
       </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -205,7 +215,7 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
     <div>
       <ul class="border-t border-ink">
         {prices.items.map((p) => (
-          <li class="grid grid-cols-[1fr_auto] gap-x-6 gap-y-[6px] py-7 border-b border-line">
+          <li class="grid grid-cols-[1fr_auto] gap-x-6 gap-y-[6px] py-5 md:py-7 border-b border-line">
             <h3>{p.title}</h3>
             <span class="col-start-2 row-[1/span_2] text-right whitespace-nowrap text-[clamp(1.75rem,3vw,2.25rem)] font-light tracking-[-0.03em] leading-[1.1]">
               {p.price}{p.note && <small class="block text-[0.85rem] tracking-normal text-muted">{p.note}</small>}
@@ -221,37 +231,37 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
 <section class:list={[section, 'bg-surface']} id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <h2 id="faq-title" class="text-[clamp(2rem,4.4vw,3.5rem)] text-center">{faq.title}</h2>
-    <div class="mt-12 mx-auto max-w-[820px] grid gap-3">
+    <div class="mt-6 md:mt-12 mx-auto max-w-[820px] grid gap-2 md:gap-3">
       {faq.items.map((f) => (
         <details class="group rounded-xl bg-night border border-line transition-colors duration-200 open:border-sky/50 hover:border-[rgb(244_239_240/0.25)] open:hover:border-sky/50 has-[summary:focus-visible]:border-sky">
-          <summary class="flex items-center justify-between gap-6 list-none cursor-pointer px-6 py-5 font-medium text-[1.1rem] rounded-xl focus-visible:outline-none">
+          <summary class="flex items-center justify-between gap-6 list-none cursor-pointer px-5 md:px-6 py-4 md:py-5 font-medium text-[1.05rem] md:text-[1.1rem] rounded-xl focus-visible:outline-none">
             {f.q}
             <span class="relative flex-none size-8 rounded-full border border-[rgb(244_239_240/0.25)] transition-[transform,background-color,border-color] duration-200 group-open:rotate-45 group-open:bg-sky group-open:border-sky motion-reduce:transition-none before:content-[''] before:absolute before:left-1/2 before:top-1/2 before:w-3 before:h-[1.5px] before:-translate-1/2 before:bg-ink after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:w-[1.5px] after:h-3 after:-translate-1/2 after:bg-ink" aria-hidden="true"></span>
           </summary>
-          <p class="px-6 pb-6 -mt-1 text-muted max-w-[65ch]">{f.a}</p>
+          <p class="px-5 md:px-6 pb-6 -mt-1 text-muted max-w-[65ch]">{f.a}</p>
         </details>
       ))}
     </div>
   </div>
 </section>
 
-<section class="py-12 lg:py-16 bg-night text-ink" aria-labelledby="final-title">
+<section class="py-10 md:py-12 lg:py-16 bg-night text-ink" aria-labelledby="final-title">
   <div class="wrap">
     <div class="grid overflow-hidden rounded-2xl bg-surface border border-line lg:grid-cols-[1.4fr_1fr] lg:min-h-[600px]" id="contact">
-      <div class="self-center p-[clamp(32px,5vw,72px)]">
+      <div class="self-center p-[clamp(24px,5vw,72px)]">
         <h2 id="final-title" class="text-[clamp(2.2rem,4.5vw,4rem)] max-w-[14ch]">{final.title}</h2>
-        <p class="mt-5 mb-8 text-[1.15rem] text-muted max-w-[44ch]">{final.text}</p>
+        <p class="mt-4 mb-6 md:mt-5 md:mb-8 text-[1.05rem] md:text-[1.15rem] text-muted max-w-[44ch]">{final.text}</p>
         <ContactButtons book={hero.book} />
       </div>
-      <img class="block w-full h-[320px] object-cover object-[50%_20%] lg:h-0 lg:min-h-full lg:order-2" src="/assets/hero-3.webp" width="1000" height="1500" alt={final.photoAlt} loading="lazy">
+      <img class="block w-full h-[260px] md:h-[320px] object-cover object-[50%_20%] lg:h-0 lg:min-h-full lg:order-2" src="/assets/hero-3.webp" width="1000" height="1500" alt={final.photoAlt} loading="lazy">
     </div>
   </div>
 </section>
 
-<section class="pb-16 lg:pb-24 bg-night" aria-labelledby="social-title">
+<section class="pb-10 md:pb-16 lg:pb-24 bg-night" aria-labelledby="social-title">
   <div class="wrap">
     <h2 id="social-title" class="text-[clamp(1.75rem,3vw,2.5rem)]">{social.title}</h2>
-    <ul class="mt-8 grid gap-3 md:grid-cols-3 md:gap-4">
+    <ul class="mt-5 md:mt-8 grid gap-2 md:gap-3 md:grid-cols-3 md:gap-4">
       {[
         { href: site.contacts.telegram, label: 'Telegram', sub: '@maksimramashka_old', icon: 'telegram', badge: 'bg-[#2aabee]' },
         { href: site.contacts.instagram, label: 'Instagram', sub: '@maksimramashka', icon: 'instagram', badge: 'bg-[linear-gradient(45deg,#f9a825,#e1306c_50%,#833ab4)]' },
@@ -259,7 +269,7 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
       ].map((s) => (
         <li>
           <a
-            class="group relative flex items-center gap-4 p-5 rounded-2xl bg-surface border border-line text-ink no-underline transition-colors duration-200 hover:border-sky motion-reduce:transition-none"
+            class="group relative flex items-center gap-4 px-5 py-3 md:p-5 rounded-2xl bg-surface border border-line text-ink no-underline transition-colors duration-200 hover:border-sky motion-reduce:transition-none"
             href={s.href}
             target="_blank"
             rel="noopener"
@@ -271,10 +281,19 @@ const lead = 'mt-5 text-muted max-w-[34ch]';
               <span class="font-medium text-[1.1rem]">{s.label}</span>
               <span class="text-[0.95rem] text-muted truncate">{s.sub}</span>
             </span>
-            <svg class="absolute right-5 top-5 size-[18px] text-muted transition-[color,transform] duration-200 group-hover:text-sky group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            <svg class="absolute right-5 top-1/2 max-md:-mt-[9px] md:top-5 size-[18px] text-muted transition-[color,transform] duration-200 group-hover:text-sky group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
           </a>
         </li>
       ))}
     </ul>
   </div>
 </section>
+
+<script>
+  // On phones the long part of "About me" opens with a button.
+  const more = document.querySelector<HTMLButtonElement>('[data-more-toggle]');
+  more?.addEventListener('click', () => {
+    document.querySelectorAll<HTMLElement>('[data-more]').forEach((el) => el.setAttribute('data-open', ''));
+    more.remove();
+  });
+</script>

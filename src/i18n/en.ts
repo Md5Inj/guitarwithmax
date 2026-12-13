@@ -20,6 +20,7 @@ const en = {
 
   nav: {
     label: 'Main',
+    toggle: 'Menu',
     learn: 'Lessons',
     how: 'How it works',
     about: 'About me',
@@ -124,6 +125,7 @@ const en = {
       'What matters most to me in music is playing together: listening to each other, locking into a groove and feeling free to say something of your own. Playing should be a joy, not a chore.',
       "That's what I want for my students: to love how they sound, understand what they play, figure songs out by ear and play with other people.",
     ],
+    more: 'More about me',
     goal: "Each lesson is planned around your goal, whether that's playing around a campfire, accompanying your own singing or joining a band.",
     facts: ['Lessons in English and Russian', 'Acoustic, classical and electric guitar', 'Chords and tabs, no sheet music required'],
   },
