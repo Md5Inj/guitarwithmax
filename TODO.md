@@ -27,8 +27,8 @@
 
 - [ ] Выложить сайт на Cloudflare и подключить домен guitarwithmax.com.
 - [ ] Прогнать PageSpeed Insights (mobile и desktop) после публикации.
-- [x] **Домен guitarwithmax.com** куплен. Адрес задан в `src/config/site.ts` и `astro.config.mjs`, а также в `public/robots.txt` и `public/sitemap.xml`. В запас под будущую онлайн-школу можно взять syncopaguitar.com.
-- [ ] После публикации добавить сайт в Google Search Console и Яндекс Вебмастер, отправить `sitemap.xml`, проверить разметку в Rich Results Test.
+- [x] **Домен guitarwithmax.com** куплен. Адрес задан в `src/config/site.ts` и `astro.config.mjs`, а также в `public/robots.txt`; карта сайта генерируется при сборке. В запас под будущую онлайн-школу можно взять syncopaguitar.com.
+- [ ] После публикации добавить сайт в Google Search Console и Яндекс Вебмастер, отправить `sitemap-index.xml`, проверить разметку в Rich Results Test.
 - [ ] Логотип: сейчас Syncopa набран просто шрифтом, фавикон — временная иконка из трёх линий.
 - [ ] Шрифт Onest грузится с Google Fonts. Можно положить его в проект, чтобы ускорить загрузку и не зависеть от Google.
 - [ ] Проверить сайт на реальных устройствах (iPhone, Android) и в Safari.

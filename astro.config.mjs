@@ -1,11 +1,25 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
+import sitemap from '@astrojs/sitemap';
 
-// https://astro.build/config
+const site = 'https://guitarwithmax.com';
+
 export default defineConfig({
-  site: 'https://guitarwithmax.com',
+  site,
   output: 'server',
   session: false,
   adapter: cloudflare({ imageService: 'passthrough' }),
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: 'en',
+        locales: { en: 'en', ru: 'ru' },
+      },
+      serialize(item) {
+        if (!item.links?.length) return item;
+        return { ...item, links: [...item.links, { lang: 'x-default', url: `${site}/` }] };
+      },
+    }),
+  ],
 });
