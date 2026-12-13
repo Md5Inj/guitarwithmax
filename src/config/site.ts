@@ -9,7 +9,7 @@ export const site = {
     telegram: 'https://t.me/maksimramashka_old',
     instagram: 'https://instagram.com/maksimramashka',
     instagramProfile: 'https://www.instagram.com/maksimramashka/',
-    whatsapp: 'https://wa.me/PHONE',
+    whatsapp: 'https://wa.me/995595077826',
   },
   booking: {
     origin: 'https://app.cal.com',
