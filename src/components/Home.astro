@@ -6,6 +6,7 @@ import type { Dictionary } from '../i18n/en';
 import band from '../assets/photos/band.webp?url';
 import hero1 from '../assets/photos/hero-1.webp?url';
 import hero2 from '../assets/photos/hero-2.webp?url';
+import hero2Phone from '../assets/photos/hero-2-phone.webp?url';
 import hero3 from '../assets/photos/hero-3.webp?url';
 import hero4 from '../assets/photos/hero-4.webp?url';
 import hero5 from '../assets/photos/hero-5.webp?url';
@@ -20,11 +21,11 @@ const photos = [hero1, hero2, hero3, hero4, hero5];
 
 // Photo number and crop for each slide. On phones the first two photos are swapped.
 const slides = [
-  { desktop: 1, phone: 2, position: 'object-[50%_26%] lg:object-[50%_0]' },
-  { desktop: 2, phone: 1, position: 'object-[50%_0] lg:object-[50%_28%]' },
-  { desktop: 3, phone: 3, position: 'object-[50%_12%] lg:object-[50%_0]' },
-  { desktop: 4, phone: 4, position: 'object-[50%_0]' },
-  { desktop: 5, phone: 5, position: 'object-[50%_50%] lg:object-[50%_72%]' },
+  { desktop: 1, phone: hero2Phone, position: 'object-[50%_26%] lg:object-[50%_0]' },
+  { desktop: 2, phone: hero1, position: 'object-[50%_0] lg:object-[50%_28%]' },
+  { desktop: 3, position: 'object-[50%_12%] lg:object-[50%_0]' },
+  { desktop: 4, position: 'object-[50%_0]' },
+  { desktop: 5, position: 'object-[50%_50%] lg:object-[50%_72%]' },
 ];
 
 const section = 'py-10 md:py-24 lg:py-32';
@@ -56,7 +57,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
     <div class="slider-track absolute inset-0 flex overflow-x-auto overflow-y-hidden pointer-fine:overscroll-x-contain snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:cursor-grab data-dragging:snap-none data-dragging:cursor-grabbing select-none">
       {slides.map(({ desktop, phone, position }, i) => (
         <picture class="block w-full h-full flex-none snap-start snap-always">
-          {phone !== desktop && <source media="(max-width: 899.98px)" srcset={photos[phone - 1]} />}
+          {phone && <source media="(max-width: 899.98px)" srcset={phone} />}
           <img
             class:list={['block size-full object-cover', position]}
             src={photos[desktop - 1]}
