@@ -1,0 +1,16 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+import Legal from '../components/Legal.astro';
+import t from '../i18n/en';
+import { legal, legalSlugs, type LegalSlug } from '../i18n/legal';
+
+export function getStaticPaths() {
+  return legalSlugs.map((slug) => ({ params: { slug } }));
+}
+const slug = Astro.params.slug as LegalSlug;
+const { title, description } = legal.en[slug];
+---
+<Base t={t} page={{ slug, title, description }}>
+  <Legal lang="en" slug={slug} />
+</Base>

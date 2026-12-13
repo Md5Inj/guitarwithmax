@@ -1,0 +1,144 @@
+import { site, type Lang } from '../config/site';
+
+export const legalSlugs = ['terms', 'refunds', 'delivery', 'privacy'] as const;
+export type LegalSlug = (typeof legalSlugs)[number];
+
+interface LegalPage {
+  title: string;
+  short: string;
+  description: string;
+  sections: { title: string; text?: string[]; list?: string[] }[];
+}
+
+interface LegalTexts extends Record<LegalSlug, LegalPage> {
+  updated: string;
+  contact: { title: string; seller: string; address: string; phone: string; email: string };
+}
+
+const { single, pass4, pass8 } = site.offers;
+
+const en: LegalTexts = {
+  updated: 'Last updated: 13 December 2026',
+  contact: {
+    title: 'Contact details',
+    seller: `Individual entrepreneur ${site.owner}`,
+    address: 'Address',
+    phone: 'Phone and WhatsApp',
+    email: 'Email',
+  },
+  terms: {
+    title: 'Terms and conditions',
+    short: 'Terms',
+    description: 'Terms of online guitar lessons at GuitarWithMax: prices, booking, rescheduling and payment.',
+    sections: [
+      { title: 'Who provides the lessons', text: [`Lessons are provided by individual entrepreneur ${site.owner}, registered in Georgia. By booking or paying for a lesson you agree to these terms.`] },
+      { title: 'What you get', text: ['One-on-one online guitar lessons over Zoom, in English or Russian. The first lesson lasts 30 minutes and is free. A paid lesson lasts one hour.'] },
+      { title: 'Prices', list: [`Single lesson: $${single}`, `Pass for 4 lessons: $${pass4}`, `Pass for 8 lessons: $${pass8}`] },
+      { title: 'Payment', text: ['Lessons and passes are paid for in advance. The price you see before paying is the price you pay. Your bank may add its own fee for currency conversion.'] },
+      { title: 'Passes', text: ['A pass is valid for one year from the day of payment. It is personal and cannot be passed on to another student.'] },
+      { title: 'Rescheduling and cancelling', text: ["You can reschedule or cancel a lesson with at least 24 hours' notice at no cost. If you cancel later or don't come, the lesson counts as used. If I have to cancel, you choose between a new time and a full refund."] },
+      { title: 'Students under 18', text: ['Lessons for students under 18 are booked and paid for by a parent or guardian.'] },
+      { title: 'Lesson materials', text: ['Notes and tabs I send you are for your own practice. Please do not publish or sell them.'] },
+      { title: 'Governing law', text: ['These terms are governed by the law of Georgia. If something goes wrong, write to me first and we will try to settle it.'] },
+    ],
+  },
+  refunds: {
+    title: 'Refund policy',
+    short: 'Refunds',
+    description: 'When and how GuitarWithMax refunds single guitar lessons and lesson passes.',
+    sections: [
+      { title: 'Single lesson', list: ["Cancelled with at least 24 hours' notice: full refund or a new time, your choice.", "Cancelled later, or you didn't come: no refund.", 'Cancelled by me: full refund or a new time, your choice.'] },
+      { title: 'Passes', text: [`You can return a pass at any time within its one-year term. Lessons already used are counted at the single price of $${single}, and the rest is refunded.`, `For example, you paid $${pass4} for 4 lessons and used one. The refund is $${pass4} − $${single} = $${pass4 - single}.`, 'When the year is over, unused lessons expire and are not refunded.'] },
+      { title: 'How to ask for a refund', text: [`Write to ${site.contacts.email} with your name and the date of payment. I refund the money within 7 days, to the same card or account you paid from. Your bank may take a few more days to show it.`] },
+    ],
+  },
+  delivery: {
+    title: 'Delivery policy',
+    short: 'Delivery',
+    description: 'How and when online guitar lessons at GuitarWithMax take place.',
+    sections: [
+      { title: 'How lessons are delivered', text: ['All lessons take place online over Zoom. Nothing is shipped, so there is no delivery fee.'] },
+      { title: 'When', text: ['A lesson takes place at the date and time you choose when booking. Lessons from a pass can be used within one year from the day of payment.'] },
+      { title: 'What you need', text: ['A guitar, a phone or laptop with a camera, headphones and an internet connection.'] },
+      { title: "If the lesson can't take place", text: ["If the connection fails on my side or I can't come, we find a new time or I refund the lesson in full."] },
+    ],
+  },
+  privacy: {
+    title: 'Privacy policy',
+    short: 'Privacy',
+    description: 'What personal data GuitarWithMax collects, why, and who processes it.',
+    sections: [
+      { title: 'What I collect', list: ['What you enter when booking: name, phone number, email and your comments.', 'Messages you send me by email, Telegram, WhatsApp or Instagram.', 'Payment records: amount, date and status.'] },
+      { title: 'Why', text: ['To hold lessons, contact you about them, accept payments, make refunds and keep the accounts required by law. I do not sell your data or use it for advertising.'] },
+      { title: 'Card details', text: ['If you pay by card online, you enter the card details on the secure page of the bank that processes the payment. I do not see or store your card number.'] },
+      { title: 'Services that process data', list: ['Cal.com: booking calendar.', 'Zoom: video calls.', 'Cloudflare: website hosting and email forwarding.', 'Google: fonts on this website and the mailbox.', 'The bank that processes card payments.', 'Telegram, WhatsApp and Instagram, if you write to me there.'] },
+      { title: 'Cookies', text: ['This website does not use advertising or analytics cookies. The Cal.com booking calendar may set its own cookies that it needs to work.'] },
+      { title: 'How long I keep it', text: ['While you take lessons, and after that for as long as the law requires for accounting. The rest is deleted at your request.'] },
+      { title: 'Your rights', text: [`You can ask what data I have about you, correct it or have it deleted. Write to ${site.contacts.email}.`] },
+    ],
+  },
+};
+
+const ru: LegalTexts = {
+  updated: 'Обновлено 13 декабря 2026 года',
+  contact: {
+    title: 'Контактные данные',
+    seller: `Индивидуальный предприниматель ${site.owner}`,
+    address: 'Адрес',
+    phone: 'Телефон и WhatsApp',
+    email: 'Почта',
+  },
+  terms: {
+    title: 'Условия',
+    short: 'Условия',
+    description: 'Условия онлайн-уроков гитары GuitarWithMax: цены, запись, перенос и оплата.',
+    sections: [
+      { title: 'Кто проводит уроки', text: [`Уроки проводит индивидуальный предприниматель ${site.owner}, зарегистрированный в Грузии. Записываясь на урок или оплачивая его, вы соглашаетесь с этими условиями.`] },
+      { title: 'Что вы получаете', text: ['Индивидуальные онлайн-уроки гитары в Zoom, на русском или английском. Первый урок длится 30 минут и бесплатный. Платный урок длится час.'] },
+      { title: 'Цены', list: [`Разовый урок: $${single}`, `Абонемент на 4 урока: $${pass4}`, `Абонемент на 8 уроков: $${pass8}`] },
+      { title: 'Оплата', text: ['Уроки и абонементы оплачиваются заранее. Вы платите ту цену, которую видите перед оплатой. Ваш банк может взять свою комиссию за конвертацию валюты.'] },
+      { title: 'Абонементы', text: ['Абонемент действует год со дня оплаты. Он личный, передать его другому ученику нельзя.'] },
+      { title: 'Перенос и отмена', text: ['Перенести или отменить урок можно бесплатно, если предупредить хотя бы за 24 часа. Если отменить позже или не прийти, урок считается проведённым. Если урок отменяю я, вы выбираете: новое время или полный возврат.'] },
+      { title: 'Ученики младше 18 лет', text: ['Уроки для учеников младше 18 лет бронирует и оплачивает родитель или опекун.'] },
+      { title: 'Материалы уроков', text: ['Заметки и табы, которые я присылаю, предназначены для ваших занятий. Пожалуйста, не публикуйте и не продавайте их.'] },
+      { title: 'Применимое право', text: ['К этим условиям применяется право Грузии. Если что-то пошло не так, сначала напишите мне, и мы постараемся договориться.'] },
+    ],
+  },
+  refunds: {
+    title: 'Возврат денег',
+    short: 'Возврат',
+    description: 'Когда и как GuitarWithMax возвращает деньги за разовые уроки гитары и абонементы.',
+    sections: [
+      { title: 'Разовый урок', list: ['Отменили хотя бы за 24 часа: полный возврат или новое время, на ваш выбор.', 'Отменили позже или не пришли: деньги не возвращаются.', 'Урок отменил я: полный возврат или новое время, на ваш выбор.'] },
+      { title: 'Абонементы', text: [`Вернуть абонемент можно в любой момент в течение года, пока он действует. Проведённые уроки считаются по цене разового, $${single}, остальное возвращается.`, `Например, вы заплатили $${pass4} за 4 урока и провели один. Вернётся $${pass4} − $${single} = $${pass4 - single}.`, 'Когда год заканчивается, неиспользованные уроки сгорают, и деньги за них не возвращаются.'] },
+      { title: 'Как вернуть деньги', text: [`Напишите на ${site.contacts.email}, укажите имя и дату оплаты. Я верну деньги в течение 7 дней на ту же карту или счёт, с которых вы платили. Банк может зачислять их ещё несколько дней.`] },
+    ],
+  },
+  delivery: {
+    title: 'Как проводятся уроки',
+    short: 'Проведение уроков',
+    description: 'Как и когда проходят онлайн-уроки гитары GuitarWithMax.',
+    sections: [
+      { title: 'Формат', text: ['Все уроки проходят онлайн в Zoom. Физической доставки нет, поэтому и платить за неё не нужно.'] },
+      { title: 'Сроки', text: ['Урок проходит в день и час, которые вы выбрали при записи. Уроки по абонементу можно провести в течение года со дня оплаты.'] },
+      { title: 'Что понадобится', text: ['Гитара, телефон или ноутбук с камерой, наушники и интернет.'] },
+      { title: 'Если урок не состоялся', text: ['Если связь пропала с моей стороны или я не смог прийти, мы найдём новое время или я полностью верну деньги за урок.'] },
+    ],
+  },
+  privacy: {
+    title: 'Конфиденциальность',
+    short: 'Конфиденциальность',
+    description: 'Какие личные данные собирает GuitarWithMax, зачем и кто их обрабатывает.',
+    sections: [
+      { title: 'Что я собираю', list: ['То, что вы указываете при записи: имя, телефон, почту и комментарий.', 'Сообщения, которые вы пишете мне на почту, в Telegram, WhatsApp или Instagram.', 'Сведения об оплате: сумму, дату и статус.'] },
+      { title: 'Зачем', text: ['Чтобы проводить уроки, связываться с вами, принимать оплату, возвращать деньги и вести учёт, которого требует закон. Я не продаю ваши данные и не использую их для рекламы.'] },
+      { title: 'Данные карты', text: ['Если вы платите картой онлайн, данные карты вводятся на защищённой странице банка, который проводит платёж. Я не вижу и не храню номер карты.'] },
+      { title: 'Какие сервисы обрабатывают данные', list: ['Cal.com: календарь записи.', 'Zoom: видеозвонки.', 'Cloudflare: хостинг сайта и пересылка почты.', 'Google: шрифты на сайте и почтовый ящик.', 'Банк, который проводит оплату картой.', 'Telegram, WhatsApp и Instagram, если вы пишете мне там.'] },
+      { title: 'Cookie', text: ['Сайт не использует рекламные и аналитические cookie. Календарь Cal.com может ставить свои cookie, которые нужны ему для работы.'] },
+      { title: 'Сколько хранятся данные', text: ['Пока вы занимаетесь, а потом столько, сколько требует закон для учёта. Остальное удаляется по вашей просьбе.'] },
+      { title: 'Ваши права', text: [`Вы можете узнать, какие данные о вас у меня есть, исправить их или попросить удалить. Напишите на ${site.contacts.email}.`] },
+    ],
+  },
+};
+
+export const legal: Record<Lang, LegalTexts> = { en, ru };

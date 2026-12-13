@@ -81,7 +81,7 @@ const en = {
     title: 'How it works',
     lead: "You need a guitar, a phone or laptop, and headphones. That's it.",
     steps: [
-      { title: 'Message me in Telegram', text: "Tell me what music you want to play and when you're free." },
+      { title: 'Pick a time', text: 'Choose a slot in the calendar and tell me what music you want to play.' },
       { title: 'Free 30-minute first lesson', text: 'I hear where you are, we talk about the music you like and set a goal.' },
       { title: 'Your own plan', text: 'Songs, techniques and a realistic timeline to reach that goal.' },
       { title: 'Regular lessons', text: 'An hour each, with notes and tabs afterwards. Message me between lessons if you get stuck.' },
@@ -156,7 +156,7 @@ const en = {
 
   final: {
     title: 'Start with a free 30-minute lesson.',
-    text: 'Message me in Telegram and tell me what music you want to play. I reply within a day.',
+    text: 'Pick a time in the calendar and tell me what music you want to play. We meet on Zoom.',
     photoAlt: 'Max playing guitar under stage lights',
   },
 
@@ -169,6 +169,7 @@ const en = {
     tagline: 'Private online guitar lessons with a professional musician. Acoustic, classical and electric guitar, any level, in English or Russian.',
     menuLabel: 'Menu',
     menuTitle: 'Menu',
+    infoTitle: 'Information',
     contactTitle: 'Contact',
   },
 };

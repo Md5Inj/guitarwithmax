@@ -10,6 +10,9 @@ export const site = {
     instagram: 'https://instagram.com/maksimramashka',
     instagramProfile: 'https://www.instagram.com/maksimramashka/',
     whatsapp: 'https://wa.me/995595077826',
+    phone: '+995 595 07 78 26',
+    email: 'contact@guitarwithmax.com',
+    address: '1st Politsia Dead End N5, floor 2, apt. 4a, Samgori district, 0137 Tbilisi, Georgia',
   },
   booking: {
     origin: 'https://app.cal.com',

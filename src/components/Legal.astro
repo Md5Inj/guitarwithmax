@@ -1,0 +1,40 @@
+---
+import { site, type Lang } from '../config/site';
+import { legal, type LegalSlug } from '../i18n/legal';
+
+interface Props {
+  lang: Lang;
+  slug: LegalSlug;
+}
+const { lang, slug } = Astro.props;
+const { updated, contact, [slug]: page } = legal[lang];
+const { phone, email, address, whatsapp } = site.contacts;
+const h2 = 'text-[1.5rem] leading-[1.25] font-normal tracking-[-0.02em]';
+const link = 'whitespace-nowrap text-ink underline underline-offset-4 decoration-sky hover:text-sky';
+---
+<main class="wrap py-16 lg:py-24">
+  <div class="max-w-[70ch]">
+    <h1 class="text-[clamp(2.2rem,4.5vw,4rem)]">{page.title}</h1>
+    <p class="mt-5 text-[0.95rem] text-muted">{updated}</p>
+    {page.sections.map((s) => (
+      <section class="mt-11">
+        <h2 class={h2}>{s.title}</h2>
+        {s.text?.map((p) => <p class="mt-3 text-muted">{p}</p>)}
+        {s.list && (
+          <ul class="mt-3 grid gap-2 pl-5 list-disc marker:text-sky text-muted">
+            {s.list.map((item) => <li>{item}</li>)}
+          </ul>
+        )}
+      </section>
+    ))}
+    <section class="mt-14 p-6 rounded-2xl bg-surface border border-line">
+      <h2 class={h2}>{contact.title}</h2>
+      <address class="mt-4 grid gap-2 not-italic text-muted">
+        <span>{contact.seller}</span>
+        <span>{contact.address}: {address}</span>
+        <span>{contact.phone}: <a class={link} href={whatsapp} target="_blank" rel="noopener">{phone}</a></span>
+        <span>{contact.email}: <a class={link} href={`mailto:${email}`}>{email}</a></span>
+      </address>
+    </section>
+  </div>
+</main>

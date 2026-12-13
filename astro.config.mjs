@@ -21,7 +21,7 @@ export default defineConfig({
       },
       serialize(item) {
         if (!item.links?.length) return item;
-        return { ...item, links: [...item.links, { lang: 'x-default', url: `${site}/` }] };
+        return { ...item, links: [...item.links, { lang: 'x-default', url: item.links.find((l) => l.lang === 'en')?.url ?? `${site}/` }] };
       },
     }),
   ],
