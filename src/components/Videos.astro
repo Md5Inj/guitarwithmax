@@ -11,12 +11,13 @@ interface Props {
 const { labels, class: className } = Astro.props;
 const youtube = (id: string) => ({ href: `https://youtu.be/${id}`, embed: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1` });
 const reel = (id: string) => ({ href: `https://www.instagram.com/reel/${id}/`, embed: `https://www.instagram.com/reel/${id}/embed/` });
+const file = (name: string) => ({ href: `https://video.guitarwithmax.com/${name}`, embed: `https://video.guitarwithmax.com/${name}` });
 const wide = [
   { ...youtube('c78nx_Pwr2U'), poster: club, label: labels.club, width: 1120, height: 630, ratio: '16/9' },
   { ...reel('DUd3yV6jMF1'), poster: poster3, label: labels.burrell, width: 640, height: 360, ratio: '16/9', tall: true },
 ];
 const vertical = [
-  { ...youtube('0NTjkxafQvU'), poster: duo, label: labels.duo2, width: 656, height: 848, ratio: '656/848' },
+  { ...file('video-0-40--2-44.mp4'), poster: duo, label: labels.duo2, width: 656, height: 848, ratio: '656/848' },
   { ...reel('DF0oLuxsuh_'), poster: poster1, label: labels.duo1, width: 540, height: 960, ratio: '9/16' },
 ];
 const groups = [
@@ -53,6 +54,27 @@ const groups = [
       if (link.ariaBusy) return;
       link.ariaBusy = 'true';
       const card = link.parentElement!;
+      if (link.dataset.video!.endsWith('.mp4')) {
+        const video = document.createElement('video');
+        video.src = link.dataset.video!;
+        video.controls = true;
+        video.playsInline = true;
+        video.setAttribute('aria-label', link.getAttribute('aria-label') ?? '');
+        video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none';
+        video.onloadeddata = () => {
+          video.style.opacity = '1';
+          video.style.pointerEvents = '';
+          link.remove();
+          video.focus();
+        };
+        video.onerror = () => {
+          video.remove();
+          link.ariaBusy = null;
+        };
+        link.after(video);
+        video.play().catch(() => {});
+        return;
+      }
       const frame = document.createElement('iframe');
       frame.src = link.dataset.video!;
       frame.title = link.getAttribute('aria-label') ?? '';
