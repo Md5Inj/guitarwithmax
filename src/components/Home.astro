@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import { site } from '../config/site';
 import type { Dictionary } from '../i18n/en';
 import band from '../assets/photos/band.webp?url';
+import pricePhoto from '../assets/photos/price.webp?url';
 import hero1 from '../assets/photos/hero-1.webp?url';
 import hero2 from '../assets/photos/hero-2.webp?url';
 import hero2Phone from '../assets/photos/hero-2-phone.webp?url';
@@ -15,7 +16,7 @@ interface Props {
   t: Dictionary;
 }
 const { t } = Astro.props;
-const { hero, free, who, learn, how, lesson, about, prices, faq, final, social } = t;
+const { hero, who, learn, how, lesson, about, prices, faq, final, social } = t;
 
 const photos = [hero1, hero2, hero3, hero4, hero5];
 
@@ -27,6 +28,18 @@ const slides = [
   { desktop: 4, position: 'object-[50%_0]' },
   { desktop: 5, position: 'object-[50%_50%] lg:object-[50%_72%]' },
 ];
+
+const icons = {
+  who: ['sprout', 'trending-up', 'rotate-ccw', 'headphones'],
+  learn: ['music', 'guitar'],
+  develop: ['ear', 'metronome', 'lightbulb', 'feather'],
+  facts: ['languages', 'guitar', 'music'],
+} as const;
+
+const [firstLesson, ...paidLessons] = prices.items;
+// Discount of a pass against the same number of single lessons.
+const saving = (lessons: number, total: number) => `−${Math.floor((1 - total / (lessons * site.offers.single)) * 100)}%`;
+const savings = [null, saving(4, site.offers.pass4), saving(8, site.offers.pass8)];
 
 const section = 'py-10 md:py-24 lg:py-32';
 const split = 'wrap grid gap-6 md:gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16';
@@ -86,20 +99,6 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
 </main>
 </div>
 
-<section class:list={[section, 'bg-night']} id="free" aria-labelledby="free-title">
-  <div class="wrap">
-    <h2 id="free-title" class="text-[clamp(2.2rem,5.6vw,4.5rem)] max-w-[15ch] before:content-[''] before:block before:w-14 before:h-[3px] before:mb-5 md:before:mb-8 before:bg-sky">{free.title}</h2>
-    <p class="mt-4 md:mt-6 text-[1.05rem] md:text-[1.15rem] text-muted max-w-[46ch]">{free.text}</p>
-    <ul class="mt-6 md:mt-10 lg:mt-16 grid border-t border-line lg:grid-cols-3 lg:gap-10 lg:border-t-0">
-      {free.perks.map((p) => (
-        <li class="grid gap-[6px] content-start py-4 md:py-6 border-b border-line lg:border-b-0 lg:border-t lg:border-ink">
-          <h3>{p.title}</h3><p class="text-muted">{p.text}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
 <section class:list={[section, 'bg-surface']} id="who" aria-labelledby="who-title">
   <div class={split}>
     <div>
@@ -107,8 +106,9 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
       <p class={lead}>{who.lead}</p>
     </div>
     <ul class="max-md:swipe-row">
-      {who.rows.map((r) => (
-        <li class="grid gap-[6px] content-start max-md:p-5 max-md:rounded-xl max-md:bg-night max-md:border md:py-[26px] md:border-b border-line md:first:pt-0">
+      {who.rows.map((r, i) => (
+        <li class="grid gap-[6px] content-start md:grid-cols-[36px_1fr] md:gap-x-6 max-md:p-5 max-md:rounded-xl max-md:bg-night max-md:border md:py-[26px] md:border-b border-line md:first:pt-0">
+          <Icon name={icons.who[i]} class="size-8 md:size-9 md:row-span-2 max-md:mb-2 text-sky" />
           <h3>{r.title}</h3><p class="text-muted max-w-[52ch]">{r.text}</p>
         </li>
       ))}
@@ -123,9 +123,9 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
       <p class={lead}>{learn.lead}</p>
     </div>
     <div class="grid gap-6 md:gap-10 md:grid-cols-2">
-      {learn.groups.map((g) => (
+      {learn.groups.map((g, i) => (
         <div>
-          <h3 class="pb-3 md:pb-[14px] md:border-b border-ink">{g.title}</h3>
+          <h3 class="flex items-center gap-3 pb-3 md:pb-[14px] md:border-b border-ink"><Icon name={icons.learn[i]} class="size-6 flex-none text-sky" />{g.title}</h3>
           <ul class="max-md:flex max-md:flex-wrap max-md:gap-2">
             {g.items.map((item) => <li class="max-md:px-[14px] max-md:py-[7px] max-md:rounded-full max-md:border max-md:text-[0.95rem] md:py-[14px] md:border-b border-line text-muted">{item}</li>)}
           </ul>
@@ -164,8 +164,9 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
     </ol>
     <h3 class="mt-8 md:mt-16 text-[1.15rem] font-medium text-ink">{lesson.developTitle}</h3>
     <ul class="max-md:swipe-row mt-4 md:mt-6 md:grid md:gap-4 md:grid-cols-2 xl:grid-cols-4">
-      {lesson.develop.map((d) => (
+      {lesson.develop.map((d, i) => (
         <li class="p-5 md:p-6 rounded-xl bg-surface border border-line">
+          <Icon name={icons.develop[i]} class="size-8 mb-4 text-sky" />
           <h3 class="mb-2 text-ink">{d.title}</h3><p class="text-muted">{d.text}</p>
         </li>
       ))}
@@ -209,7 +210,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
       >{about.more}</button>
       <p data-more class="max-md:hidden data-open:block max-md:order-3 text-muted max-w-[54ch]">{about.goal}</p>
       <ul data-more class="max-md:hidden data-open:block max-md:order-3 mt-6 md:mt-10 border-t border-line">
-        {about.facts.map((f) => <li class="py-3 md:py-[14px] border-b border-line">{f}</li>)}
+        {about.facts.map((f, i) => <li class="flex items-center gap-4 py-3 md:py-[14px] border-b border-line"><Icon name={icons.facts[i]} class="size-6 flex-none text-sky" />{f}</li>)}
       </ul>
       </div>
     </div>
@@ -217,22 +218,35 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
 </section>
 
 <section class:list={[section, 'bg-night']} id="prices" aria-labelledby="prices-title">
-  <div class={split}>
-    <div>
-      <h2 id="prices-title" class={h2}>{prices.title}</h2>
-      <p class={lead}>{prices.lead}</p>
-    </div>
-    <div>
-      <ul class="border-t border-ink">
-        {prices.items.map((p) => (
-          <li class="grid grid-cols-[1fr_auto] gap-x-6 gap-y-[6px] py-5 md:py-7 border-b border-line">
-            <h3>{p.title}</h3>
-            <span class="col-start-2 row-[1/span_2] text-right whitespace-nowrap text-[clamp(1.75rem,3vw,2.25rem)] font-light tracking-[-0.03em] leading-[1.1]">
-              {p.price}{p.note && <small class="block text-[0.85rem] tracking-normal text-muted">{p.note}</small>}
-            </span>
-            <p class="col-start-1 text-[0.97rem] text-muted">{p.text}</p>
-          </li>
-        ))}
+  <div class="wrap">
+    <h2 id="prices-title" class={h2}>{prices.title}</h2>
+    <p class="mt-3 md:mt-5 text-muted max-w-[52ch]">{prices.lead}</p>
+    <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-[5fr_7fr]">
+      <div class="relative flex items-end min-h-[480px] md:min-h-[620px] lg:min-h-[560px] rounded-[14px] overflow-hidden">
+        <img class="absolute inset-0 size-full object-cover object-top" src={pricePhoto} width="860" height="1180" alt="" loading="lazy">
+        <div class="relative w-full px-5 pb-5 pt-24 md:px-7 md:pb-7 md:pt-32 bg-[linear-gradient(to_top,var(--color-night)_8%,rgb(18_17_29/0.75)_50%,transparent)]">
+          <h3>{firstLesson.title}</h3>
+          <span class="block mt-2 mb-1.5 text-[clamp(3rem,5vw,4.4rem)] font-light tracking-[-0.035em] leading-none">{firstLesson.price}</span>
+          <small class="text-[0.9rem]">{firstLesson.note}</small>
+          <p class="mt-3 text-[0.97rem] leading-[1.5] text-ink/85 max-w-[40ch]">{firstLesson.text}</p>
+        </div>
+      </div>
+      <ul class="grid gap-3 md:gap-5">
+        {paidLessons.map((p, i) => {
+          const best = i === paidLessons.length - 1;
+          return (
+            <li class:list={['flex items-center justify-between gap-4 md:gap-7 px-5 py-[18px] md:px-8 md:py-7 rounded-[14px] bg-[#1f1d30] border', best ? 'border-[#f0a45c]' : 'border-transparent']}>
+              <div>
+                <h3>{p.title}{savings[i] && <b class="ml-2 text-[0.82rem] font-semibold whitespace-nowrap text-[#f0a45c]">{savings[i]}</b>}</h3>
+                <p class="mt-1.5 md:mt-2 text-[0.97rem] leading-[1.5] max-w-[40ch] text-muted">{p.text}</p>
+              </div>
+              <div class="flex-none text-right whitespace-nowrap">
+                <span class="block text-[clamp(2.3rem,3.6vw,3.6rem)] font-light tracking-[-0.035em] leading-none">{p.price}</span>
+                {p.note && <small class="block mt-1.5 text-[0.9rem] text-muted">{p.note}</small>}
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </div>

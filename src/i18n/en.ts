@@ -45,16 +45,6 @@ const en = {
     ],
   },
 
-  free: {
-    title: 'Your first 30 minutes are free.',
-    text: "A real lesson, not a sales call. You play, I listen, and we make a plan. If it's not for you, you don't owe anything.",
-    perks: [
-      { title: 'No payment up front', text: 'You pay only from the second lesson, once you know you want to continue.' },
-      { title: 'Save up to 12% with a pass', text: '$30 for a single lesson, or save with a pass: 4 lessons for $110, 8 lessons for $210.' },
-      { title: 'From anywhere', text: 'All lessons are online, so you can learn from home in any city or country.' },
-    ],
-  },
-
   who: {
     title: "Who it's for",
     lead: 'Every lesson is built around you, not around a fixed course.',
@@ -134,7 +124,7 @@ const en = {
     title: 'Price',
     lead: "Pay per lesson or save with a pass. Reschedule for free with 24 hours' notice.",
     items: [
-      { title: 'First lesson', price: 'Free', note: '30 minutes', text: 'Get to know each other, hear where you are and set a goal.' },
+      { title: 'First lesson', price: 'Free', note: '30 minutes', text: "Get to know each other, hear where you are and set a goal. If it's not for you, you don't owe anything." },
       { title: 'Single lesson', price: '$30', note: 'per hour', text: 'A one-hour lesson with notes, tabs and messaging between lessons.' },
       { title: 'Pass: 4 lessons', price: '$110', note: '$27.50 per lesson', text: 'Four one-hour lessons. A good rhythm of one lesson a week.' },
       { title: 'Pass: 8 lessons', price: '$210', note: '$26.25 per lesson', text: 'Eight one-hour lessons, for two lessons a week or a longer stretch.' },
