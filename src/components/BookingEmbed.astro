@@ -2,7 +2,14 @@
 import { site } from '../config/site';
 ---
 <script is:inline define:vars={{ origin: site.booking.origin }}>
+  // Cal.com sets cookies, so it loads only when someone reaches for the booking button.
+  let started = false, ready = false, failed = false, pending = null;
+  const linkOf = (e) => e.target instanceof Element && e.target.closest('[data-cal-link]');
+  const done = () => pending && pending.removeAttribute('aria-busy');
+
   function loadCal() {
+    if (started) return;
+    started = true;
     (function (C, A, L) {
       const p = function (a, ar) { a.q.push(ar); };
       const d = C.document;
@@ -12,7 +19,11 @@ import { site } from '../config/site';
         if (!cal.loaded) {
           cal.ns = {};
           cal.q = cal.q || [];
-          d.head.appendChild(d.createElement('script')).src = A;
+          const script = d.createElement('script');
+          script.src = A;
+          script.onload = () => { ready = true; done(); };
+          script.onerror = () => { failed = true; done(); if (pending) location.href = pending.href; };
+          d.head.appendChild(script);
           cal.loaded = true;
         }
         if (ar[0] === L) {
@@ -37,14 +48,20 @@ import { site } from '../config/site';
       layout: 'month_view',
     });
   }
+  document.addEventListener('pointerover', (e) => { if (linkOf(e)) loadCal(); });
   document.addEventListener(
     'click',
     (e) => {
-      const link = e.target instanceof Element && e.target.closest('[data-cal-link]');
-      if (link && window.Cal && window.Cal.loaded) e.preventDefault();
+      const link = linkOf(e);
+      if (!link || failed) return;
+      e.preventDefault();
+      if (ready) return; // the loaded calendar opens itself
+      loadCal();
+      if (pending) return;
+      pending = link;
+      link.setAttribute('aria-busy', 'true');
+      Cal.ns['free-lesson']('modal', { calLink: link.dataset.calLink, config: JSON.parse(link.dataset.calConfig) });
     },
     true,
   );
-  if (document.readyState === 'complete') loadCal();
-  else addEventListener('load', loadCal, { once: true });
 </script>

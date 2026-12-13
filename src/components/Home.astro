@@ -3,12 +3,20 @@ import ContactButtons from './ContactButtons.astro';
 import Icon from './Icon.astro';
 import { site } from '../config/site';
 import type { Dictionary } from '../i18n/en';
+import band from '../assets/photos/band.webp?url';
+import hero1 from '../assets/photos/hero-1.webp?url';
+import hero2 from '../assets/photos/hero-2.webp?url';
+import hero3 from '../assets/photos/hero-3.webp?url';
+import hero4 from '../assets/photos/hero-4.webp?url';
+import hero5 from '../assets/photos/hero-5.webp?url';
 
 interface Props {
   t: Dictionary;
 }
 const { t } = Astro.props;
 const { hero, free, who, learn, how, lesson, about, prices, faq, final, social } = t;
+
+const photos = [hero1, hero2, hero3, hero4, hero5];
 
 // Photo number and crop for each slide. On phones the first two photos are swapped.
 const slides = [
@@ -48,14 +56,15 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
     <div class="slider-track absolute inset-0 flex overflow-x-auto overflow-y-hidden pointer-fine:overscroll-x-contain snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:cursor-grab data-dragging:snap-none data-dragging:cursor-grabbing select-none">
       {slides.map(({ desktop, phone, position }, i) => (
         <picture class="block w-full h-full flex-none snap-start snap-always">
-          {phone !== desktop && <source media="(max-width: 899.98px)" srcset={`/assets/hero-${phone}.webp`} />}
+          {phone !== desktop && <source media="(max-width: 899.98px)" srcset={photos[phone - 1]} />}
           <img
             class:list={['block size-full object-cover', position]}
-            src={`/assets/hero-${desktop}.webp`}
+            src={photos[desktop - 1]}
             width="1000"
             height="1500"
             alt={hero.slides[desktop - 1]}
             draggable="false"
+            decoding="sync"
             fetchpriority={i === 0 ? 'high' : undefined}
             loading={i === 0 ? undefined : 'lazy'}
           />
@@ -166,7 +175,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
 <section class:list={[section, 'bg-surface']} id="about" aria-labelledby="about-title">
   <div class={split}>
     <div><h2 id="about-title" class={h2}>{about.title}</h2>
-      <img class="block w-full max-w-full h-auto mt-6 md:mt-10 aspect-[3/2] object-cover rounded-[10px] lg:max-w-[560px]" src="/assets/band.webp" width="1600" height="1067" alt={about.photoAlt} loading="lazy">
+      <img class="block w-full max-w-full h-auto mt-6 md:mt-10 aspect-[3/2] object-cover rounded-[10px] lg:max-w-[560px]" src={band} width="1600" height="1067" alt={about.photoAlt} loading="lazy">
     </div>
     <div>
       <ul class="mb-6 md:mb-10 grid grid-cols-3 gap-x-4 gap-y-6">
@@ -253,7 +262,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
         <p class="mt-4 mb-6 md:mt-5 md:mb-8 text-[1.05rem] md:text-[1.15rem] text-muted max-w-[44ch]">{final.text}</p>
         <ContactButtons book={hero.book} />
       </div>
-      <img class="block w-full h-[260px] md:h-[320px] object-cover object-[50%_20%] lg:h-0 lg:min-h-full lg:order-2" src="/assets/hero-3.webp" width="1000" height="1500" alt={final.photoAlt} loading="lazy">
+      <img class="block w-full h-[260px] md:h-[320px] object-cover object-[50%_20%] lg:h-0 lg:min-h-full lg:order-2" src={hero3} width="1000" height="1500" alt={final.photoAlt} loading="lazy">
     </div>
   </div>
 </section>
@@ -290,6 +299,8 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
 </section>
 
 <script>
+  import '../scripts/slider.js';
+
   // On phones the long part of "About me" opens with a button.
   const more = document.querySelector<HTMLButtonElement>('[data-more-toggle]');
   more?.addEventListener('click', () => {
