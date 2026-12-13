@@ -1,0 +1,77 @@
+---
+import club from '../assets/photos/video-club.webp?url';
+import poster1 from '../assets/photos/reel-1.webp?url';
+import duo from '../assets/photos/video-duo.webp?url';
+import poster3 from '../assets/photos/reel-3.webp?url';
+
+interface Props {
+  labels: { club: string; burrell: string; duo1: string; duo2: string };
+  class?: string;
+}
+const { labels, class: className } = Astro.props;
+const youtube = (id: string) => ({ href: `https://youtu.be/${id}`, embed: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1` });
+const reel = (id: string) => ({ href: `https://www.instagram.com/reel/${id}/`, embed: `https://www.instagram.com/reel/${id}/embed/` });
+const wide = [
+  { ...youtube('c78nx_Pwr2U'), poster: club, label: labels.club, width: 1120, height: 630, ratio: '16/9' },
+  { ...reel('DUd3yV6jMF1'), poster: poster3, label: labels.burrell, width: 640, height: 360, ratio: '16/9', tall: true },
+];
+const vertical = [
+  { ...reel('DF0oLuxsuh_'), poster: poster1, label: labels.duo1, width: 540, height: 960, ratio: '9/16' },
+  { ...youtube('0NTjkxafQvU'), poster: duo, label: labels.duo2, width: 656, height: 848, ratio: '656/848' },
+];
+const groups = [
+  { items: wide, list: 'grid gap-3 md:gap-5 content-start' },
+  { items: vertical, list: 'max-md:swipe-row md:grid md:grid-cols-[330fr_454fr] md:gap-5 content-start max-md:[&>li]:flex-none max-md:[&>li]:h-[min(118vw,460px)]' },
+];
+---
+<!-- YouTube and Instagram set cookies, so a player replaces its cover only after a click. -->
+<div class:list={['grid gap-3 md:gap-5 xl:grid-cols-[504fr_804fr]', className]}>
+  {groups.map((g) => (
+    <ul class:list={['min-w-0', g.list]}>
+      {g.items.map((v) => (
+        <li class="relative rounded-[14px] overflow-hidden bg-[#1f1d30]" style={`aspect-ratio:${v.ratio}`}>
+          <a class="group absolute inset-0 block" href={v.href} target="_blank" rel="noopener" aria-label={v.label} data-video={v.embed} data-tall={'tall' in v ? '' : undefined}>
+            <img class="size-full object-cover" src={v.poster} width={v.width} height={v.height} alt="" loading="lazy">
+            <span class="absolute inset-0 grid place-items-center bg-night/20" aria-hidden="true">
+              <span class="grid place-items-center size-[72px] rounded-full bg-ink text-night transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none">
+                <svg class="size-7 translate-x-[2px] group-aria-busy:hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>
+                <span class="hidden group-aria-busy:block size-9 rounded-full border-[3px] border-night/20 border-t-night animate-spin"></span>
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-video]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      if (link.ariaBusy) return;
+      link.ariaBusy = 'true';
+      const card = link.parentElement!;
+      const frame = document.createElement('iframe');
+      frame.src = link.dataset.video!;
+      frame.title = link.getAttribute('aria-label') ?? '';
+      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.setAttribute('scrolling', 'no');
+      frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none';
+      frame.onload = () => {
+        // Instagram adds its own bars above and below a landscape video.
+        if ('tall' in link.dataset) {
+          card.style.height = `${card.offsetHeight + 98}px`;
+          card.style.aspectRatio = 'auto';
+        }
+        frame.style.opacity = '1';
+        frame.style.pointerEvents = '';
+        link.remove();
+        frame.focus();
+      };
+      link.after(frame);
+    });
+  });
+</script>

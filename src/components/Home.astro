@@ -1,6 +1,7 @@
 ---
 import ContactButtons from './ContactButtons.astro';
 import Icon from './Icon.astro';
+import Videos from './Videos.astro';
 import { site } from '../config/site';
 import type { Dictionary } from '../i18n/en';
 import band from '../assets/photos/band.webp?url';
@@ -16,7 +17,7 @@ interface Props {
   t: Dictionary;
 }
 const { t } = Astro.props;
-const { hero, who, how, lesson, about, prices, faq, final, social } = t;
+const { hero, who, how, lesson, play, about, prices, faq, final, social } = t;
 
 const photos = [hero1, hero2, hero3, hero4, hero5];
 
@@ -145,6 +146,14 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
         </li>
       ))}
     </ol>
+  </div>
+</section>
+
+<section class:list={[section, 'bg-night pt-0 md:pt-0 lg:pt-0']} id="play" aria-labelledby="play-title">
+  <div class="wrap">
+    <h2 id="play-title" class:list={[h2, 'max-w-none']}>{play.title}</h2>
+    <p class="mt-3 md:mt-5 text-muted max-w-[60ch]">{play.lead}</p>
+    <Videos labels={play.labels} class="mt-6 md:mt-12" />
   </div>
 </section>
 

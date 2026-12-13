@@ -7,6 +7,14 @@ import { site } from '../config/site';
   const linkOf = (e) => e.target instanceof Element && e.target.closest('[data-cal-link]');
   const done = () => pending && pending.removeAttribute('aria-busy');
 
+  // No calendar (blocked, offline or too slow): open the booking page itself.
+  const fallback = () => {
+    if (ready || failed) return;
+    failed = true;
+    done();
+    if (pending) location.href = pending.href;
+  };
+
   function loadCal() {
     if (started) return;
     started = true;
@@ -22,7 +30,7 @@ import { site } from '../config/site';
           const script = d.createElement('script');
           script.src = A;
           script.onload = () => { ready = true; done(); };
-          script.onerror = () => { failed = true; done(); if (pending) location.href = pending.href; };
+          script.onerror = fallback;
           d.head.appendChild(script);
           cal.loaded = true;
         }
@@ -60,6 +68,7 @@ import { site } from '../config/site';
       if (pending) return;
       pending = link;
       link.setAttribute('aria-busy', 'true');
+      setTimeout(fallback, 6000);
       Cal.ns['free-lesson']('modal', { calLink: link.dataset.calLink, config: JSON.parse(link.dataset.calConfig) });
     },
     true,

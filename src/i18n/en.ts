@@ -79,6 +79,16 @@ const en = {
     ],
   },
 
+  play: {
+    title: 'Hear me play',
+    lead: 'A club gig, duos with singers and Chitlins con Carne by Kenny Burrell.',
+    labels: {
+      club: 'Play video: club gig',
+      burrell: 'Play video: Chitlins con Carne',
+      duo1: 'Play video: Mood Indigo duo',
+      duo2: 'Play video: duo with a singer',
+    },
+  },
   about: {
     title: "Hi, I'm Max",
     photoAlt: 'Max performing with a jazz quartet: piano, guitar, double bass and drums',
