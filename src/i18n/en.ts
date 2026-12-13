@@ -20,7 +20,6 @@ const en = {
 
   nav: {
     label: 'Main',
-    logoSub: 'online guitar lessons',
     learn: 'Lessons',
     how: 'How it works',
     about: 'About me',

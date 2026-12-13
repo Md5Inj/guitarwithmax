@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { Dictionary } from '../i18n/en';
 import { site } from '../config/site';
+import '../styles/global.css';
 
 interface Props {
   t: Dictionary;
@@ -70,7 +71,6 @@ const jsonLd = {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href={favicon}>
 </head>
 <body>

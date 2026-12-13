@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 
+import tailwindcss from '@tailwindcss/vite';
+
 const site = 'https://guitarwithmax.com';
 
 export default defineConfig({
@@ -10,6 +12,7 @@ export default defineConfig({
   output: 'server',
   session: false,
   adapter: cloudflare({ imageService: 'passthrough' }),
+
   integrations: [
     sitemap({
       i18n: {
@@ -22,4 +25,8 @@ export default defineConfig({
       },
     }),
   ],
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

@@ -8,34 +8,42 @@ interface Props {
 const { t } = Astro.props;
 const n = t.nav;
 const { telegram, instagram, whatsapp } = site.contacts;
+const menu = [
+  ['#learn', n.learn],
+  ['#how', n.how],
+  ['#about', n.about],
+  ['#prices', n.prices],
+  ['#faq', n.faq],
+];
+const contacts = [
+  [telegram, 'Telegram'],
+  [instagram, 'Instagram'],
+  [whatsapp, 'WhatsApp'],
+];
+const link = 'text-muted no-underline hover:text-ink';
+const heading = 'text-[0.95rem] font-medium text-ink mb-[14px]';
 ---
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <a class="logo" href={t.path}>Syncopa</a>
-      <p>{t.footer.tagline}</p>
+<footer class="border-t border-line pt-14 pb-8 text-[0.95rem] text-muted">
+  <div class="wrap grid gap-9 md:grid-cols-[2fr_1fr_1fr]">
+    <div>
+      <a class="inline-flex items-baseline gap-[10px] font-semibold text-[1.4rem] tracking-[-0.02em] text-ink no-underline" href={t.path}>Syncopa</a>
+      <p class="mt-3 max-w-[32ch]">{t.footer.tagline}</p>
     </div>
     <nav aria-label={t.footer.menuLabel}>
-      <h3>{t.footer.menuTitle}</h3>
-      <ul>
-        <li><a href="#learn">{n.learn}</a></li>
-        <li><a href="#how">{n.how}</a></li>
-        <li><a href="#about">{n.about}</a></li>
-        <li><a href="#prices">{n.prices}</a></li>
-        <li><a href="#faq">{n.faq}</a></li>
+      <h3 class={heading}>{t.footer.menuTitle}</h3>
+      <ul class="grid gap-[10px]">
+        {menu.map(([href, label]) => <li><a class={link} href={href}>{label}</a></li>)}
       </ul>
     </nav>
     <div>
-      <h3>{t.footer.contactTitle}</h3>
-      <ul>
-        <li><a href={telegram} target="_blank" rel="noopener">Telegram</a></li>
-        <li><a href={instagram} target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
+      <h3 class={heading}>{t.footer.contactTitle}</h3>
+      <ul class="grid gap-[10px]">
+        {contacts.map(([href, label]) => <li><a class={link} href={href} target="_blank" rel="noopener">{label}</a></li>)}
       </ul>
     </div>
   </div>
-  <div class="wrap footer-bottom">
+  <div class="wrap flex flex-wrap justify-between gap-3 mt-12 pt-6 border-t border-line text-[0.9rem]">
     <span>© 2026 {site.brand}, {site.owner}</span>
-    <a href={t.alternate.path} hreflang={t.alternate.lang} lang={t.alternate.lang}>{t.alternate.long}</a>
+    <a class={link} href={t.alternate.path} hreflang={t.alternate.lang} lang={t.alternate.lang}>{t.alternate.long}</a>
   </div>
 </footer>

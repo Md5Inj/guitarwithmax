@@ -22,7 +22,6 @@ const ru: Dictionary = {
 
   nav: {
     label: 'Меню',
-    logoSub: 'онлайн-уроки гитары',
     learn: 'Уроки',
     how: 'Как проходят',
     about: 'Обо мне',

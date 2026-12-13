@@ -6,20 +6,30 @@ interface Props {
 }
 const { t } = Astro.props;
 const n = t.nav;
+const links = [
+  ['#learn', n.learn],
+  ['#how', n.how],
+  ['#about', n.about],
+  ['#prices', n.prices],
+  ['#faq', n.faq],
+  ['#contact', n.contact],
+];
 ---
-<header class="site-header">
-  <div class="wrap top">
-    <a class="logo" href={t.path}>Syncopa<span class="logo-sub">{n.logoSub}</span></a>
-    <nav aria-label={n.label}>
-      <div class="nav-links">
-        <a href="#learn">{n.learn}</a>
-        <a href="#how">{n.how}</a>
-        <a href="#about">{n.about}</a>
-        <a href="#prices">{n.prices}</a>
-        <a href="#faq">{n.faq}</a>
-        <a href="#contact">{n.contact}</a>
+<header class="sticky top-0 z-20 bg-[rgb(28_27_43/0.94)] backdrop-blur-[10px] border-b border-[rgb(244_239_240/0.08)] text-ink">
+  <div class="wrap relative z-2 flex items-center justify-between gap-4 pt-[23px] pb-[17px]">
+    <a class="inline-flex items-baseline gap-[10px] font-semibold text-[1.4rem] tracking-[-0.02em] no-underline" href={t.path}>
+      GuitarWithMax
+    </a>
+    <nav class="flex items-center gap-8 text-[1rem]" aria-label={n.label}>
+      <div class="hidden xl:flex gap-7">
+        {links.map(([href, label]) => <a class="no-underline text-muted hover:text-ink" href={href}>{label}</a>)}
       </div>
-      <a class="lang" href={t.alternate.path} hreflang={t.alternate.lang} lang={t.alternate.lang}>{t.alternate.short}</a>
+      <a
+        class="inline-flex items-center justify-center min-w-[50px] h-9 px-[14px] border border-[rgb(244_239_240/0.35)] rounded-full text-[0.9rem] font-medium tracking-[0.02em] text-ink no-underline transition-colors duration-150 ease-[ease] hover:bg-ink hover:border-ink hover:text-night"
+        href={t.alternate.path}
+        hreflang={t.alternate.lang}
+        lang={t.alternate.lang}
+      >{t.alternate.short}</a>
     </nav>
   </div>
 </header>

@@ -7,26 +7,44 @@ interface Props {
 }
 const { t } = Astro.props;
 const { hero, free, who, learn, how, lesson, about, prices, faq, final } = t;
+
+const slidePosition = ['object-[50%_0]', 'object-[50%_28%]', 'object-[50%_0]', 'object-[50%_0]', 'object-[50%_72%]'];
+
+const section = 'py-24 lg:py-32';
+const split = 'wrap grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16';
+const h2 = 'text-[clamp(2rem,4.4vw,3.5rem)] max-w-[12ch]';
+const lead = 'mt-5 text-muted max-w-[34ch]';
 ---
-<div class="stage">
+<div class="relative bg-night text-ink overflow-hidden">
 <div class="wrap">
-  <main class="hero">
-    <div class="hero-text">
-      <h1>{hero.title}</h1>
-      <div class="hero-row">
+  <main class="relative grid pt-8 lg:min-h-(--photo-h) lg:items-center lg:grid-cols-[minmax(0,1fr)_auto] lg:justify-stretch lg:gap-x-[clamp(32px,4vw,72px)]">
+    <div class="relative z-2 pt-8 pb-14 lg:pt-6 lg:pb-16 lg:max-w-(--hero-text-max)">
+      <h1 class="text-[clamp(2.4rem,5.2vw,6.25rem)] max-w-[17ch] text-balance">{hero.title}</h1>
+      <div>
         <div>
-          <p class="hero-lead">{hero.lead}</p>
-          <ul class="hero-facts">
-            {hero.facts.map((fact) => <li>{fact}</li>)}
+          <p class="mt-8 text-[1.2rem] text-muted max-w-[38ch]">{hero.lead}</p>
+          <ul class="mt-7 grid grid-cols-1 sm:grid-cols-[repeat(2,max-content)] gap-x-7 gap-y-[10px] font-medium text-[0.97rem]">
+            {hero.facts.map((fact) => (
+              <li class="flex items-center gap-[10px] before:content-[''] before:size-2 before:flex-none before:rounded-full before:bg-sky">{fact}</li>
+            ))}
           </ul>
         </div>
-        <ContactButtons primary={hero.book} primaryIcon />
+        <ContactButtons primary={hero.book} primaryIcon class="mt-9" />
       </div>
     </div>
-    <div class="hero-photo" data-slider aria-roledescription="carousel" aria-label={hero.sliderLabel}>
+    <div
+      class="vignette relative -mx-(--gutter) -order-1 aspect-[4/5] overflow-hidden lg:mx-0 lg:order-none lg:h-(--photo-box-h) lg:w-(--photo-w) lg:aspect-auto lg:rounded-[10px] lg:self-start lg:justify-self-end"
+      data-slider
+      aria-roledescription="carousel"
+      aria-label={hero.sliderLabel}
+    >
       {hero.slides.map((alt, i) => (
         <img
-          class={i === 0 ? 'slide is-active' : 'slide'}
+          class:list={[
+            'slide absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-900 ease-[ease] motion-reduce:transition-none [&.is-active]:opacity-100',
+            slidePosition[i],
+            { 'is-active': i === 0 },
+          ]}
           src={`/assets/hero-${i + 1}.webp`}
           width="1000"
           height="1500"
@@ -35,11 +53,14 @@ const { hero, free, who, learn, how, lesson, about, prices, faq, final } = t;
           loading={i === 0 ? undefined : 'lazy'}
         />
       ))}
-      <div class="slider-dots">
+      <div class="slider-dots absolute left-1/2 bottom-[18px] -translate-x-1/2 z-2 flex gap-2">
         {hero.slides.map((_, i) => (
           <button
             type="button"
-            class={i === 0 ? 'is-active' : undefined}
+            class:list={[
+              "w-7 h-1 p-0 border-0 rounded-[2px] bg-[rgb(244_239_240/0.4)] cursor-pointer [&.is-active]:bg-ink before:content-[''] before:block before:-my-[10px] before:h-6",
+              { 'is-active': i === 0 },
+            ]}
             aria-current={i === 0 ? 'true' : undefined}
             aria-label={`${hero.showPhoto} ${i + 1}`}
           ></button>
@@ -50,40 +71,48 @@ const { hero, free, who, learn, how, lesson, about, prices, faq, final } = t;
 </div>
 </div>
 
-<section class="section" id="free" aria-labelledby="free-title">
+<section class:list={[section, 'bg-night']} id="free" aria-labelledby="free-title">
   <div class="wrap">
-    <h2 id="free-title" class="perk-main">{free.title}</h2>
-    <p class="perk-text">{free.text}</p>
-    <ul class="perks">
-      {free.perks.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
+    <h2 id="free-title" class="text-[clamp(2.2rem,5.6vw,4.5rem)] max-w-[15ch] before:content-[''] before:block before:w-14 before:h-[3px] before:mb-8 before:bg-sky">{free.title}</h2>
+    <p class="mt-6 text-[1.15rem] text-muted max-w-[46ch]">{free.text}</p>
+    <ul class="mt-16 grid border-t border-line lg:grid-cols-3 lg:gap-10 lg:border-t-0">
+      {free.perks.map((p) => (
+        <li class="grid gap-[6px] content-start py-6 border-b border-line lg:border-b-0 lg:border-t lg:border-ink">
+          <h3>{p.title}</h3><p class="text-muted">{p.text}</p>
+        </li>
+      ))}
     </ul>
   </div>
 </section>
 
-<section class="section" id="who" aria-labelledby="who-title">
-  <div class="wrap split">
+<section class:list={[section, 'bg-surface']} id="who" aria-labelledby="who-title">
+  <div class={split}>
     <div>
-      <h2 id="who-title">{who.title}</h2>
-      <p class="section-lead">{who.lead}</p>
+      <h2 id="who-title" class={h2}>{who.title}</h2>
+      <p class={lead}>{who.lead}</p>
     </div>
-    <ul class="rows">
-      {who.rows.map((r) => <li><h3>{r.title}</h3><p>{r.text}</p></li>)}
+    <ul>
+      {who.rows.map((r) => (
+        <li class="grid gap-[6px] py-[26px] border-b border-line first:pt-0">
+          <h3>{r.title}</h3><p class="text-muted max-w-[52ch]">{r.text}</p>
+        </li>
+      ))}
     </ul>
   </div>
 </section>
 
-<section class="section" id="learn" aria-labelledby="learn-title">
-  <div class="wrap split">
+<section class:list={[section, 'bg-night']} id="learn" aria-labelledby="learn-title">
+  <div class={split}>
     <div>
-      <h2 id="learn-title">{learn.title}</h2>
-      <p class="section-lead">{learn.lead}</p>
+      <h2 id="learn-title" class={h2}>{learn.title}</h2>
+      <p class={lead}>{learn.lead}</p>
     </div>
-    <div class="learn">
+    <div class="grid gap-10 sm:grid-cols-2">
       {learn.groups.map((g) => (
         <div>
-          <h3>{g.title}</h3>
+          <h3 class="pb-[14px] border-b border-ink">{g.title}</h3>
           <ul>
-            {g.items.map((item) => <li>{item}</li>)}
+            {g.items.map((item) => <li class="py-[14px] border-b border-line text-muted">{item}</li>)}
           </ul>
         </div>
       ))}
@@ -91,89 +120,125 @@ const { hero, free, who, learn, how, lesson, about, prices, faq, final } = t;
   </div>
 </section>
 
-<section class="section" id="how" aria-labelledby="how-title">
-  <div class="wrap split">
+<section class:list={[section, 'bg-surface']} id="how" aria-labelledby="how-title">
+  <div class={split}>
     <div>
-      <h2 id="how-title">{how.title}</h2>
-      <p class="section-lead">{how.lead}</p>
+      <h2 id="how-title" class={h2}>{how.title}</h2>
+      <p class={lead}>{how.lead}</p>
     </div>
-    <ol class="steps">
-      {how.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    <ol class="grid gap-9 [counter-reset:step]">
+      {how.steps.map((s) => (
+        <li class="grid grid-cols-[48px_1fr] gap-x-4 gap-y-1 [counter-increment:step] before:content-[counter(step)] before:row-span-2 before:text-[2rem] before:font-light before:leading-none before:text-sky">
+          <h3>{s.title}</h3><p class="text-muted max-w-[50ch]">{s.text}</p>
+        </li>
+      ))}
     </ol>
   </div>
 </section>
 
-<section class="section" id="lesson" aria-labelledby="lesson-title">
+<section class:list={[section, 'bg-night']} id="lesson" aria-labelledby="lesson-title">
   <div class="wrap">
-    <h2 id="lesson-title">{lesson.title}</h2>
-    <p class="section-lead">{lesson.lead}</p>
-    <ol class="lesson-flow">
-      {lesson.flow.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    <h2 id="lesson-title" class={h2}>{lesson.title}</h2>
+    <p class={lead}>{lesson.lead}</p>
+    <ol class="mt-14 grid gap-8 md:grid-cols-2 md:gap-10 xl:grid-cols-4 [counter-reset:flow]">
+      {lesson.flow.map((s) => (
+        <li class="pt-6 border-t border-line [counter-increment:flow] before:content-[counter(flow)] before:block before:mb-5 before:text-[clamp(2.4rem,3.5vw,3.25rem)] before:font-light before:leading-none before:text-sky">
+          <h3 class="mb-2 text-ink">{s.title}</h3><p class="text-muted">{s.text}</p>
+        </li>
+      ))}
     </ol>
-    <h3 class="develop-title">{lesson.developTitle}</h3>
-    <ul class="develop">
-      {lesson.develop.map((d) => <li><h3>{d.title}</h3><p>{d.text}</p></li>)}
+    <h3 class="mt-16 text-[1.15rem] font-medium text-ink">{lesson.developTitle}</h3>
+    <ul class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      {lesson.develop.map((d) => (
+        <li class="p-6 rounded-xl bg-surface border border-line">
+          <h3 class="mb-2 text-ink">{d.title}</h3><p class="text-muted">{d.text}</p>
+        </li>
+      ))}
     </ul>
   </div>
 </section>
 
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap split">
-    <div><h2 id="about-title">{about.title}</h2>
-      <img class="about-photo" src="/assets/band.webp" width="1600" height="1067" alt={about.photoAlt} loading="lazy">
+<section class:list={[section, 'bg-surface']} id="about" aria-labelledby="about-title">
+  <div class={split}>
+    <div><h2 id="about-title" class={h2}>{about.title}</h2>
+      <img class="block w-full max-w-full h-auto mt-10 aspect-[3/2] object-cover rounded-[10px] lg:max-w-[560px]" src="/assets/band.webp" width="1600" height="1067" alt={about.photoAlt} loading="lazy">
     </div>
-    <div class="about-text">
-      <ul class="about-stats">
-        {about.stats.map((s) => <li><b>{s.value}</b><span>{s.label}</span></li>)}
+    <div>
+      <ul class="mb-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+        {about.stats.map((s) => (
+          <li>
+            <b class="block text-[clamp(2rem,3.2vw,2.75rem)] font-light tracking-[-0.03em] leading-none text-ink">{s.value}</b>
+            <span class="block mt-2 text-[0.9rem] text-muted">{s.label}</span>
+          </li>
+        ))}
       </ul>
-      <ol class="milestones">
-        {about.milestones.map((m) => <li><time>{m.time}</time><h3>{m.title}</h3><p>{m.text}</p></li>)}
+      <ol class="relative mb-9 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-line">
+        {about.milestones.map((m) => (
+          <li class="relative pl-9 not-first:mt-[26px] before:content-[''] before:absolute before:left-0 before:top-1 before:size-[11px] before:rounded-full before:border-2 before:border-sky before:bg-night last:before:bg-sky">
+            <time class="block mb-0.5 text-[0.85rem] font-medium text-sky tabular-nums">{m.time}</time>
+            <h3 class="mb-1 text-[1.05rem] font-medium text-ink">{m.title}</h3>
+            <p class="text-muted max-w-[54ch]">{m.text}</p>
+          </li>
+        ))}
       </ol>
-      <blockquote class="values">
-        {about.values.map((v) => <p>{v}</p>)}
+      <blockquote class="mb-9 py-1 pl-6 border-l-2 border-sky">
+        {about.values.map((v, i) => (
+          <p class:list={['max-w-[54ch] leading-[1.55]', i === 0 ? 'text-[1.15rem] text-ink' : 'mt-3 text-[1.05rem] text-muted']}>{v}</p>
+        ))}
       </blockquote>
-      <p>{about.goal}</p>
-      <ul class="facts">
-        {about.facts.map((f) => <li>{f}</li>)}
+      <p class="text-muted max-w-[54ch]">{about.goal}</p>
+      <ul class="mt-10 border-t border-line">
+        {about.facts.map((f) => <li class="py-[14px] border-b border-line">{f}</li>)}
       </ul>
     </div>
   </div>
 </section>
 
-<section class="section" id="prices" aria-labelledby="prices-title">
-  <div class="wrap split">
+<section class:list={[section, 'bg-night']} id="prices" aria-labelledby="prices-title">
+  <div class={split}>
     <div>
-      <h2 id="prices-title">{prices.title}</h2>
-      <p class="section-lead">{prices.lead}</p>
+      <h2 id="prices-title" class={h2}>{prices.title}</h2>
+      <p class={lead}>{prices.lead}</p>
     </div>
     <div>
-      <ul class="price-list">
+      <ul class="border-t border-ink">
         {prices.items.map((p) => (
-          <li><h3>{p.title}</h3><span class="price">{p.price}{p.note && <small>{p.note}</small>}</span><p>{p.text}</p></li>
+          <li class="grid grid-cols-[1fr_auto] gap-x-6 gap-y-[6px] py-7 border-b border-line">
+            <h3>{p.title}</h3>
+            <span class="col-start-2 row-[1/span_2] text-right whitespace-nowrap text-[clamp(1.75rem,3vw,2.25rem)] font-light tracking-[-0.03em] leading-[1.1]">
+              {p.price}{p.note && <small class="block text-[0.85rem] tracking-normal text-muted">{p.note}</small>}
+            </span>
+            <p class="col-start-1 text-[0.97rem] text-muted">{p.text}</p>
+          </li>
         ))}
       </ul>
     </div>
   </div>
 </section>
 
-<section class="section" id="faq" aria-labelledby="faq-title">
-  <div class="wrap split">
-    <div><h2 id="faq-title">{faq.title}</h2></div>
-    <div class="faq">
-      {faq.items.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+<section class:list={[section, 'bg-surface']} id="faq" aria-labelledby="faq-title">
+  <div class={split}>
+    <div><h2 id="faq-title" class={h2}>{faq.title}</h2></div>
+    <div class="border-t border-ink">
+      {faq.items.map((f) => (
+        <details class="group border-b border-line">
+          <summary class="relative list-none cursor-pointer py-6 pr-11 font-medium text-[1.1rem] before:content-[''] before:absolute before:right-[6px] before:top-1/2 before:w-4 before:h-[1.5px] before:bg-ink before:transition-transform before:duration-200 before:ease-[ease] after:content-[''] after:absolute after:right-[6px] after:top-1/2 after:w-4 after:h-[1.5px] after:bg-ink after:rotate-90 after:transition-transform after:duration-200 after:ease-[ease] group-open:after:rotate-0 motion-reduce:after:transition-none">{f.q}</summary>
+          <p class="pb-[26px] text-muted max-w-[60ch]">{f.a}</p>
+        </details>
+      ))}
     </div>
   </div>
 </section>
 
-<section class="section final" aria-labelledby="final-title">
+<section class:list={[section, 'bg-night text-ink']} aria-labelledby="final-title">
   <div class="wrap">
-    <div class="final-card" id="contact">
-      <div class="final-text">
-        <h2 id="final-title">{final.title}</h2>
-        <p>{final.text}</p>
+    <div class="grid overflow-hidden rounded-2xl bg-surface border border-line lg:grid-cols-[1.4fr_1fr] lg:min-h-[460px]" id="contact">
+      <div class="self-center p-[clamp(32px,5vw,72px)]">
+        <h2 id="final-title" class="text-[clamp(2.2rem,4.5vw,4rem)] max-w-[14ch]">{final.title}</h2>
+        <p class="mt-5 mb-8 text-[1.15rem] text-muted max-w-[44ch]">{final.text}</p>
         <ContactButtons primary={final.telegram} />
       </div>
-      <img class="final-photo" src="/assets/hero-3.webp" width="1000" height="1500" alt={final.photoAlt} loading="lazy">
+      <img class="block w-full h-[320px] object-cover object-[50%_20%] lg:h-0 lg:min-h-full lg:order-2" src="/assets/hero-3.webp" width="1000" height="1500" alt={final.photoAlt} loading="lazy">
     </div>
   </div>
 </section>

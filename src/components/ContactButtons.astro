@@ -5,20 +5,26 @@ import { site } from '../config/site';
 interface Props {
   primary: string;
   primaryIcon?: boolean;
+  class?: string;
 }
-const { primary, primaryIcon = false } = Astro.props;
+const { primary, primaryIcon = false, class: className } = Astro.props;
 const { telegram, instagram, whatsapp } = site.contacts;
+
+const btn =
+  'inline-flex items-center justify-center gap-[10px] min-h-[52px] px-[26px] rounded-full border font-medium text-[1rem] leading-none no-underline cursor-pointer transition-colors duration-150 ease-[ease] motion-reduce:transition-none [&_svg]:size-[18px] [&_svg]:flex-none';
+const primaryBtn = `${btn} bg-stage border-stage text-white hover:bg-stage-hover hover:border-stage-hover`;
+const outlineBtn = `${btn} bg-transparent border-ink text-ink hover:bg-ink hover:text-night`;
 ---
-<div class="actions">
-  <a class="btn btn-primary" href={telegram} target="_blank" rel="noopener">
+<div class:list={['flex flex-wrap gap-3', className]}>
+  <a class={primaryBtn} href={telegram} target="_blank" rel="noopener">
     {primaryIcon && <Icon name="telegram" />}
     {primary}
   </a>
-  <a class="btn" href={instagram} target="_blank" rel="noopener">
+  <a class={outlineBtn} href={instagram} target="_blank" rel="noopener">
     <Icon name="instagram" />
     Instagram
   </a>
-  <a class="btn" href={whatsapp} target="_blank" rel="noopener">
+  <a class={outlineBtn} href={whatsapp} target="_blank" rel="noopener">
     <Icon name="whatsapp" />
     WhatsApp
   </a>
