@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+
+interface Props {
+  primary: string;
+  primaryIcon?: boolean;
+}
+const { primary, primaryIcon = false } = Astro.props;
+const { telegram, instagram, whatsapp } = site.contacts;
+---
+<div class="actions">
+  <a class="btn btn-primary" href={telegram} target="_blank" rel="noopener">
+    {primaryIcon && <Icon name="telegram" />}
+    {primary}
+  </a>
+  <a class="btn" href={instagram} target="_blank" rel="noopener">
+    <Icon name="instagram" />
+    Instagram
+  </a>
+  <a class="btn" href={whatsapp} target="_blank" rel="noopener">
+    <Icon name="whatsapp" />
+    WhatsApp
+  </a>
+</div>

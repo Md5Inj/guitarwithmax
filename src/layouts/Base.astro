@@ -1,0 +1,82 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Dictionary } from '../i18n/en';
+import { site } from '../config/site';
+
+interface Props {
+  t: Dictionary;
+}
+const { t } = Astro.props;
+const pageUrl = site.url + t.path;
+const enUrl = site.url + '/';
+const ruUrl = site.url + '/ru/';
+const ogImage = site.url + site.ogImage;
+const favicon =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316181d'/%3E%3Cpath d='M6 11h20M6 16h20M6 21h20' stroke='%23b9844a' stroke-width='2'/%3E%3C/svg%3E";
+
+const o = t.meta.offers;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: t.meta.serviceName,
+  description: t.meta.description,
+  serviceType: 'Online guitar lessons',
+  areaServed: 'Worldwide',
+  availableLanguage: ['English', 'Russian'],
+  provider: {
+    '@type': 'Person',
+    name: site.owner,
+    alternateName: site.ownerShort,
+    jobTitle: 'Guitar teacher',
+    url: pageUrl,
+    sameAs: [site.contacts.telegram, site.contacts.instagramProfile],
+  },
+  brand: { '@type': 'Brand', name: site.brand },
+  offers: [
+    { '@type': 'Offer', name: o.first, price: String(site.offers.first), priceCurrency: 'USD' },
+    { '@type': 'Offer', name: o.single, price: String(site.offers.single), priceCurrency: 'USD' },
+    { '@type': 'Offer', name: o.pass4, price: String(site.offers.pass4), priceCurrency: 'USD' },
+    { '@type': 'Offer', name: o.pass8, price: String(site.offers.pass8), priceCurrency: 'USD' },
+  ],
+};
+---
+<!DOCTYPE html>
+<html lang={t.lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t.meta.title}</title>
+<meta name="description" content={t.meta.description}>
+<link rel="alternate" hreflang="en" href={enUrl}>
+<link rel="alternate" hreflang="ru" href={ruUrl}>
+<link rel="alternate" hreflang="x-default" href={enUrl}>
+<link rel="canonical" href={pageUrl}>
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={site.brand}>
+<meta property="og:title" content={t.meta.title}>
+<meta property="og:description" content={t.meta.description}>
+<meta property="og:url" content={pageUrl}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={t.meta.ogImageAlt}>
+<meta property="og:locale" content={t.locale}>
+<meta property="og:locale:alternate" content={t.alternate.locale}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content={site.themeColor}>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href={favicon}>
+</head>
+<body>
+<Header t={t} />
+<slot />
+<Footer t={t} />
+<script is:inline src="/assets/slider.js" defer></script>
+</body>
+</html>

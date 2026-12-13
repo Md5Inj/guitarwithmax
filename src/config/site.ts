@@ -1,0 +1,17 @@
+export const site = {
+  url: 'https://guitarwithmax.com',
+  brand: 'Syncopa',
+  owner: 'Maksim Ramashka',
+  ownerShort: 'Max',
+  themeColor: '#12111d',
+  ogImage: '/assets/og.jpg',
+  contacts: {
+    telegram: 'https://t.me/maksimramashka_old',
+    instagram: 'https://instagram.com/maksimramashka',
+    instagramProfile: 'https://www.instagram.com/maksimramashka/',
+    whatsapp: 'https://wa.me/PHONE',
+  },
+  offers: { first: 0, single: 30, pass4: 110, pass8: 210 },
+} as const;
+
+export type Lang = 'en' | 'ru';

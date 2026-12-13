@@ -1,0 +1,9 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+import t from '../../i18n/ru';
+---
+<Base t={t}>
+  <Home t={t} />
+</Base>

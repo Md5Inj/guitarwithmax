@@ -1,0 +1,41 @@
+---
+import type { Dictionary } from '../i18n/en';
+import { site } from '../config/site';
+
+interface Props {
+  t: Dictionary;
+}
+const { t } = Astro.props;
+const n = t.nav;
+const { telegram, instagram, whatsapp } = site.contacts;
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href={t.path}>Syncopa</a>
+      <p>{t.footer.tagline}</p>
+    </div>
+    <nav aria-label={t.footer.menuLabel}>
+      <h3>{t.footer.menuTitle}</h3>
+      <ul>
+        <li><a href="#learn">{n.learn}</a></li>
+        <li><a href="#how">{n.how}</a></li>
+        <li><a href="#about">{n.about}</a></li>
+        <li><a href="#prices">{n.prices}</a></li>
+        <li><a href="#faq">{n.faq}</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3>{t.footer.contactTitle}</h3>
+      <ul>
+        <li><a href={telegram} target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href={instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 {site.brand}, {site.owner}</span>
+    <a href={t.alternate.path} hreflang={t.alternate.lang} lang={t.alternate.lang}>{t.alternate.long}</a>
+  </div>
+</footer>

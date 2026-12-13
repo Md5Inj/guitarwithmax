@@ -1,0 +1,25 @@
+---
+import type { Dictionary } from '../i18n/en';
+
+interface Props {
+  t: Dictionary;
+}
+const { t } = Astro.props;
+const n = t.nav;
+---
+<header class="site-header">
+  <div class="wrap top">
+    <a class="logo" href={t.path}>Syncopa<span class="logo-sub">{n.logoSub}</span></a>
+    <nav aria-label={n.label}>
+      <div class="nav-links">
+        <a href="#learn">{n.learn}</a>
+        <a href="#how">{n.how}</a>
+        <a href="#about">{n.about}</a>
+        <a href="#prices">{n.prices}</a>
+        <a href="#faq">{n.faq}</a>
+        <a href="#contact">{n.contact}</a>
+      </div>
+      <a class="lang" href={t.alternate.path} hreflang={t.alternate.lang} lang={t.alternate.lang}>{t.alternate.short}</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,179 @@
+---
+import ContactButtons from './ContactButtons.astro';
+import type { Dictionary } from '../i18n/en';
+
+interface Props {
+  t: Dictionary;
+}
+const { t } = Astro.props;
+const { hero, free, who, learn, how, lesson, about, prices, faq, final } = t;
+---
+<div class="stage">
+<div class="wrap">
+  <main class="hero">
+    <div class="hero-text">
+      <h1>{hero.title}</h1>
+      <div class="hero-row">
+        <div>
+          <p class="hero-lead">{hero.lead}</p>
+          <ul class="hero-facts">
+            {hero.facts.map((fact) => <li>{fact}</li>)}
+          </ul>
+        </div>
+        <ContactButtons primary={hero.book} primaryIcon />
+      </div>
+    </div>
+    <div class="hero-photo" data-slider aria-roledescription="carousel" aria-label={hero.sliderLabel}>
+      {hero.slides.map((alt, i) => (
+        <img
+          class={i === 0 ? 'slide is-active' : 'slide'}
+          src={`/assets/hero-${i + 1}.webp`}
+          width="1000"
+          height="1500"
+          alt={alt}
+          fetchpriority={i === 0 ? 'high' : undefined}
+          loading={i === 0 ? undefined : 'lazy'}
+        />
+      ))}
+      <div class="slider-dots">
+        {hero.slides.map((_, i) => (
+          <button
+            type="button"
+            class={i === 0 ? 'is-active' : undefined}
+            aria-current={i === 0 ? 'true' : undefined}
+            aria-label={`${hero.showPhoto} ${i + 1}`}
+          ></button>
+        ))}
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+
+<section class="section" id="free" aria-labelledby="free-title">
+  <div class="wrap">
+    <h2 id="free-title" class="perk-main">{free.title}</h2>
+    <p class="perk-text">{free.text}</p>
+    <ul class="perks">
+      {free.perks.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="who" aria-labelledby="who-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="who-title">{who.title}</h2>
+      <p class="section-lead">{who.lead}</p>
+    </div>
+    <ul class="rows">
+      {who.rows.map((r) => <li><h3>{r.title}</h3><p>{r.text}</p></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="learn" aria-labelledby="learn-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="learn-title">{learn.title}</h2>
+      <p class="section-lead">{learn.lead}</p>
+    </div>
+    <div class="learn">
+      {learn.groups.map((g) => (
+        <div>
+          <h3>{g.title}</h3>
+          <ul>
+            {g.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="how-title">{how.title}</h2>
+      <p class="section-lead">{how.lead}</p>
+    </div>
+    <ol class="steps">
+      {how.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="lesson" aria-labelledby="lesson-title">
+  <div class="wrap">
+    <h2 id="lesson-title">{lesson.title}</h2>
+    <p class="section-lead">{lesson.lead}</p>
+    <ol class="lesson-flow">
+      {lesson.flow.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ol>
+    <h3 class="develop-title">{lesson.developTitle}</h3>
+    <ul class="develop">
+      {lesson.develop.map((d) => <li><h3>{d.title}</h3><p>{d.text}</p></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap split">
+    <div><h2 id="about-title">{about.title}</h2>
+      <img class="about-photo" src="/assets/band.webp" width="1600" height="1067" alt={about.photoAlt} loading="lazy">
+    </div>
+    <div class="about-text">
+      <ul class="about-stats">
+        {about.stats.map((s) => <li><b>{s.value}</b><span>{s.label}</span></li>)}
+      </ul>
+      <ol class="milestones">
+        {about.milestones.map((m) => <li><time>{m.time}</time><h3>{m.title}</h3><p>{m.text}</p></li>)}
+      </ol>
+      <blockquote class="values">
+        {about.values.map((v) => <p>{v}</p>)}
+      </blockquote>
+      <p>{about.goal}</p>
+      <ul class="facts">
+        {about.facts.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="prices" aria-labelledby="prices-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="prices-title">{prices.title}</h2>
+      <p class="section-lead">{prices.lead}</p>
+    </div>
+    <div>
+      <ul class="price-list">
+        {prices.items.map((p) => (
+          <li><h3>{p.title}</h3><span class="price">{p.price}{p.note && <small>{p.note}</small>}</span><p>{p.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap split">
+    <div><h2 id="faq-title">{faq.title}</h2></div>
+    <div class="faq">
+      {faq.items.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </div>
+</section>
+
+<section class="section final" aria-labelledby="final-title">
+  <div class="wrap">
+    <div class="final-card" id="contact">
+      <div class="final-text">
+        <h2 id="final-title">{final.title}</h2>
+        <p>{final.text}</p>
+        <ContactButtons primary={final.telegram} />
+      </div>
+      <img class="final-photo" src="/assets/hero-3.webp" width="1000" height="1500" alt={final.photoAlt} loading="lazy">
+    </div>
+  </div>
+</section>
