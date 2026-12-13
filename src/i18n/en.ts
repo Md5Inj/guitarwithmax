@@ -21,8 +21,8 @@ const en = {
   nav: {
     label: 'Main',
     toggle: 'Menu',
-    learn: 'Lessons',
     how: 'How it works',
+    lesson: 'Lessons',
     about: 'About me',
     prices: 'Prices',
     faq: 'FAQ',
@@ -56,26 +56,15 @@ const en = {
     ],
   },
 
-  learn: {
-    title: "What we'll work on",
-    lead: 'We pick styles and skills around your goal. Rhythm comes first in all of them.',
-    groups: [
-      { title: 'Styles', items: ['Pop and rock songs', 'Blues', 'Jazz standards and bossa nova', 'Fingerstyle arrangements'] },
-      {
-        title: 'Skills',
-        items: ['Rhythm, strumming and groove', 'Chords and how harmony works', 'Improvisation and solos', 'Clean, relaxed technique', 'Playing by ear'],
-      },
-    ],
-  },
 
   how: {
     title: 'How it works',
-    lead: "You need a guitar, a phone or laptop, and headphones. That's it.",
+    lead: 'You need a guitar, a phone or laptop, and headphones.',
     steps: [
-      { title: 'Pick a time', text: 'Choose a slot in the calendar and tell me what music you want to play.' },
-      { title: 'Free 30-minute first lesson', text: 'I hear where you are, we talk about the music you like and set a goal.' },
-      { title: 'Your own plan', text: 'Songs, techniques and a realistic timeline to reach that goal.' },
-      { title: 'Regular lessons', text: 'An hour each, with notes and tabs afterwards. Message me between lessons if you get stuck.' },
+      { title: 'Pick a time', text: 'Any free slot in the calendar.' },
+      { title: 'Free first lesson', text: '30 minutes: I hear you play and we set a goal.' },
+      { title: 'Your own plan', text: 'Songs, techniques and a realistic timeline.' },
+      { title: 'Regular lessons', text: 'An hour each. Notes and tabs afterwards, and you can message me between lessons.' },
     ],
   },
 
@@ -83,17 +72,10 @@ const en = {
     title: 'What a lesson looks like',
     lead: 'Every lesson is built around a song you want to play.',
     flow: [
-      { title: 'Pick a song', text: 'You choose a song you love, in any style. It becomes our material for the next few lessons.' },
+      { title: 'Pick a song', text: 'You choose a song you love: pop, rock, blues, jazz, bossa nova or fingerstyle. It becomes our material for the next few lessons.' },
       { title: 'Work it out by ear', text: 'We figure it out together instead of just copying tabs. Your ear gets better with every song.' },
       { title: "See how it's built", text: 'Chords, rhythm and the theory behind them, in plain words, so you understand what you play.' },
       { title: 'Play it in time', text: 'We play it through until it sounds like music: steady rhythm, clean changes, no stopping at every mistake.' },
-    ],
-    developTitle: 'Along the way, every lesson trains',
-    develop: [
-      { title: 'Ear', text: 'You start hearing chords and melodies and finding them on the guitar yourself.' },
-      { title: 'Sense of rhythm', text: 'Steady time and groove, so your playing makes people want to move.' },
-      { title: 'Understanding', text: 'Why chords go together and how a song is built, not just where to put your fingers.' },
-      { title: 'Freedom', text: 'Changing parts, improvising and playing a song your own way.' },
     ],
   },
 
