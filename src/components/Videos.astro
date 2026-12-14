@@ -13,26 +13,26 @@ const youtube = (id: string) => ({ href: `https://youtu.be/${id}`, embed: `https
 const reel = (id: string) => ({ href: `https://www.instagram.com/reel/${id}/`, embed: `https://www.instagram.com/reel/${id}/embed/` });
 const file = (name: string) => ({ href: `https://video.guitarwithmax.com/${name}`, embed: `https://video.guitarwithmax.com/${name}` });
 const wide = [
-  { ...youtube('c78nx_Pwr2U'), poster: club, label: labels.club, width: 1120, height: 630, ratio: '16/9' },
-  { ...reel('DUd3yV6jMF1'), poster: poster3, label: labels.burrell, width: 640, height: 360, ratio: '16/9', tall: true },
+  { ...youtube('c78nx_Pwr2U'), poster: club, label: labels.club, width: 1120, height: 630, ratio: '16/9', focus: 'max-md:object-[46%]' },
+  { ...reel('DUd3yV6jMF1'), poster: poster3, label: labels.burrell, width: 640, height: 360, ratio: '16/9', focus: 'max-md:object-[4%]', tall: true },
 ];
 const vertical = [
   { ...file('video-0-40--2-44.mp4'), poster: duo, label: labels.duo2, width: 656, height: 848, ratio: '656/848' },
   { ...reel('DF0oLuxsuh_'), poster: poster1, label: labels.duo1, width: 540, height: 960, ratio: '9/16' },
 ];
 const groups = [
-  { items: wide, list: 'grid gap-3 md:gap-5 content-start' },
-  { items: vertical, list: 'max-md:swipe-row md:grid md:grid-cols-[454fr_330fr] md:gap-5 content-start max-md:[&>li]:flex-none max-md:[&>li]:h-[min(105vw,460px)]' },
+  { items: wide, list: 'md:grid md:gap-5 content-start max-md:[&>li]:w-[90%]' },
+  { items: vertical, list: 'md:grid md:grid-cols-[454fr_330fr] md:gap-5 content-start' },
 ];
 ---
 <!-- YouTube and Instagram set cookies, so a player replaces its cover only after a click. -->
-<div class:list={['grid gap-3 md:gap-5 xl:grid-cols-[504fr_804fr]', className]}>
+<div class:list={['max-md:swipe-row md:grid md:gap-5 xl:grid-cols-[504fr_804fr]', className]}>
   {groups.map((g) => (
-    <ul class:list={['min-w-0', g.list]}>
+    <ul class:list={['min-w-0 max-md:contents', g.list]}>
       {g.items.map((v) => (
-        <li class="relative rounded-[14px] overflow-hidden bg-[#1f1d30]" style={`aspect-ratio:${v.ratio}`}>
+        <li class="relative max-md:flex-none max-md:snap-start max-md:snap-always max-md:h-[min(105vw,460px)] rounded-[14px] overflow-hidden bg-[#1f1d30]" style={`aspect-ratio:${v.ratio}`}>
           <a class="group absolute inset-0 block" href={v.href} target="_blank" rel="noopener" aria-label={v.label} data-video={v.embed} data-tall={'tall' in v ? '' : undefined}>
-            <img class="size-full object-cover" src={v.poster} width={v.width} height={v.height} alt="" loading="lazy">
+            <img class:list={['size-full object-cover', 'focus' in v && v.focus]} src={v.poster} width={v.width} height={v.height} alt="" loading="lazy">
             <span class="absolute inset-0 grid place-items-center bg-night/20" aria-hidden="true">
               <span class="grid place-items-center size-[72px] rounded-full bg-ink text-night transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none">
                 <svg class="size-7 translate-x-[2px] group-aria-busy:hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>
@@ -85,8 +85,13 @@ const groups = [
       frame.onload = () => {
         // Instagram adds its own bars above and below a landscape video.
         if ('tall' in link.dataset) {
-          card.style.height = `${card.offsetHeight + 98}px`;
-          card.style.aspectRatio = 'auto';
+          if (matchMedia('(width >= 700px)').matches) {
+            card.style.height = `${card.offsetHeight + 98}px`;
+            card.style.aspectRatio = 'auto';
+          } else {
+            frame.style.height = `${(card.offsetWidth * 9) / 16 + 98}px`;
+            frame.style.marginBlock = 'auto';
+          }
         }
         frame.style.opacity = '1';
         frame.style.pointerEvents = '';

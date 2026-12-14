@@ -11,10 +11,10 @@ const { t, slug = '' } = Astro.props;
 const n = t.nav;
 const { telegram, instagram, whatsapp } = site.contacts;
 const menu = [
+  ['#prices', n.prices],
   ['#how', n.how],
   ['#lesson', n.lesson],
   ['#about', n.about],
-  ['#prices', n.prices],
   ['#faq', n.faq],
 ];
 const contacts = [

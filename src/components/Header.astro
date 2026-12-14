@@ -9,10 +9,10 @@ interface Props {
 const { t, slug = '' } = Astro.props;
 const n = t.nav;
 const links = [
+  ['#prices', n.prices],
   ['#how', n.how],
   ['#lesson', n.lesson],
   ['#about', n.about],
-  ['#prices', n.prices],
   ['#faq', n.faq],
   ['#contact', n.contact],
 ];
@@ -34,7 +34,7 @@ const links = [
         ))}
       </div>
       <a
-        class="inline-flex items-center justify-center min-w-[50px] h-10 xl:h-9 px-[14px] pt-[2.5px] border border-[rgb(244_239_240/0.35)] rounded-full text-[0.9rem] font-medium tracking-[0.02em] text-ink no-underline transition-colors duration-150 ease-[ease] hover:bg-ink hover:border-ink hover:text-night"
+        class="relative inline-flex items-center justify-center min-w-9 h-7 px-2 pt-[1.5px] rounded-md bg-ink/10 text-[0.8rem] font-medium tracking-[0.02em] text-ink no-underline transition duration-200 hover:bg-stage active:bg-stage hover:-translate-y-px active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none after:content-[''] after:absolute after:-inset-x-1 after:-inset-y-2"
         href={t.alternate.path + slug}
         hreflang={t.alternate.lang}
         lang={t.alternate.lang}

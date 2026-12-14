@@ -60,6 +60,7 @@ const en = {
   how: {
     title: 'How it works',
     lead: 'You need a guitar, a phone or laptop, and headphones.',
+    photoAlt: "Max's hands on the guitar, close-up",
     steps: [
       { title: 'Pick a time', text: 'Any free slot in the calendar.' },
       { title: 'Free first lesson', text: '30 minutes: I hear you play and we set a goal.' },
