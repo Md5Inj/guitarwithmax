@@ -34,7 +34,7 @@ const en = {
     lead: "Learn to play the songs you love and understand what you're playing.",
     fact: 'Free 30-minute first lesson',
     book: 'Book a free lesson',
-    photoAlt: 'Max playing guitar on stage with a double bass player and a drummer',
+    photoAlt: 'Guitar teacher Max playing on stage with a double bass player and a drummer',
   },
 
   who: {
@@ -52,7 +52,7 @@ const en = {
   how: {
     title: 'How it works',
     lead: 'You need a guitar, a phone or laptop, and headphones.',
-    photoAlt: 'Online guitar lesson: a teacher in headphones and a student on the laptop screen',
+    photoAlt: 'Online guitar lesson over video call: teacher and student on a laptop screen',
     steps: [
       { title: 'Pick a time', text: 'Any free slot in the calendar.' },
       { title: 'Free first lesson', text: '30 minutes: I hear you play and we set a goal.' },
@@ -84,7 +84,7 @@ const en = {
   },
   about: {
     title: "Hi, I'm Max",
-    photoAlt: 'Max playing guitar on stage',
+    photoAlt: 'Max, guitar teacher, playing on stage',
     stats: [
       { value: '10+', label: 'years on guitar' },
       { value: '100+', label: 'gigs and jams' },
@@ -107,6 +107,7 @@ const en = {
 
   prices: {
     title: 'Price',
+    photoAlt: 'Guitar teacher Max with his guitar, looking at the camera',
     lead: "Pay per lesson or save with a pass. Reschedule for free with 24 hours' notice.",
     items: [
       { title: 'First lesson', price: 'Free', note: '30 minutes', text: "Get to know each other, hear where you are and set a goal. If it's not for you, you don't owe anything." },
@@ -134,7 +135,7 @@ const en = {
   final: {
     title: 'Start with a free 30-minute lesson.',
     text: 'Pick a time in the calendar and tell me what music you want to play. We meet on Zoom.',
-    photoAlt: 'Max playing guitar under stage lights',
+    photoAlt: 'Guitar teacher Max playing under stage lights',
   },
 
   social: {
