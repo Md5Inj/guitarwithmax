@@ -52,7 +52,7 @@ const en = {
   how: {
     title: 'How it works',
     lead: 'You need a guitar, a phone or laptop, and headphones.',
-    photoAlt: 'Max with his guitar, looking at the camera',
+    photoAlt: 'Online guitar lesson: a teacher in headphones and a student on the laptop screen',
     steps: [
       { title: 'Pick a time', text: 'Any free slot in the calendar.' },
       { title: 'Free first lesson', text: '30 minutes: I hear you play and we set a goal.' },

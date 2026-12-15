@@ -10,7 +10,7 @@ import lesson1 from '../assets/photos/lesson-1.webp?url';
 import lesson2 from '../assets/photos/lesson-2.webp?url';
 import lesson3 from '../assets/photos/lesson-3.webp?url';
 import lesson4 from '../assets/photos/lesson-4.webp?url';
-import pricePhoto from '../assets/photos/price.webp?url';
+import onlineLesson from '../assets/photos/online-lesson.webp?url';
 import heroStage from '../assets/photos/hero-stage.webp?url';
 import heroPhone from '../assets/photos/hero-1.webp?url';
 import hero3 from '../assets/photos/hero-3.webp?url';
@@ -71,7 +71,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
     <p class="mt-3 md:mt-5 text-muted max-w-[52ch]">{prices.lead}</p>
     <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-[5fr_7fr]">
       <div class="relative flex items-end min-h-[480px] md:min-h-[620px] lg:min-h-[560px] rounded-[14px] overflow-hidden">
-        <img class="absolute inset-0 size-full object-cover object-[50%_8%]" src={pricePhoto} width="853" height="1170" alt="" loading="lazy">
+        <img class="absolute inset-0 size-full object-cover object-top" src={howPhoto} width="746" height="1089" alt="" loading="lazy">
         <div class="relative w-full px-5 pb-5 pt-24 md:px-7 md:pb-7 md:pt-32 bg-[linear-gradient(to_top,var(--color-night)_8%,rgb(18_17_29/0.75)_50%,transparent)]">
           <h3>{firstLesson.title}</h3>
           <span class="block mt-2 mb-1.5 text-[clamp(3rem,5vw,4.4rem)] font-light tracking-[-0.035em] leading-none">{firstLesson.price}</span>
@@ -121,8 +121,8 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   <div class="wrap">
     <h2 id="how-title" class:list={[h2, 'max-w-none']}>{how.title}</h2>
     <p class="mt-3 md:mt-5 text-muted">{how.lead}</p>
-    <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-[5fr_7fr] min-[1500px]:grid-cols-[4fr_8fr]">
-      <img class="block w-full aspect-square md:aspect-[6/5] lg:aspect-auto lg:h-0 lg:min-h-full object-cover object-top rounded-[14px]" src={howPhoto} width="822" height="1200" alt={how.photoAlt} loading="lazy">
+    <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-2">
+      <img class="block w-full aspect-[3/2] lg:aspect-auto lg:h-0 lg:min-h-full object-cover object-[45%_50%] rounded-[14px]" src={onlineLesson} width="1536" height="1024" alt={how.photoAlt} loading="lazy">
       <ol class="grid gap-3 md:gap-5 md:grid-cols-2">
         {how.steps.map((s, i) => (
           <li class:list={['flex gap-5 md:flex-col md:gap-12 px-5 py-[18px] md:p-7 rounded-[14px] bg-[#252339] border', i === 1 ? 'border-[#f0a45c]' : 'border-transparent']}>
@@ -142,14 +142,14 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   <div class="wrap">
     <h2 id="lesson-title" class={h2.replace('max-w-[12ch]', '')}>{lesson.title}</h2>
     <p class={lead}>{lesson.lead}</p>
-    <ol class="max-md:swipe-row mt-7 md:mt-14 md:grid md:grid-cols-2 md:gap-x-3.5 md:gap-y-10 md:pr-[2.2%] xl:grid-cols-4">
+    <ol class="max-md:swipe-row mt-7 md:mt-14 md:grid md:grid-cols-2 md:gap-10 xl:grid-cols-4">
       {lesson.flow.map((s, i) => (
         <li class="max-md:px-[18px] max-md:pb-5 max-md:rounded-2xl max-md:bg-surface max-md:border max-md:border-line max-md:overflow-hidden">
-          <div class="max-md:h-[200px] max-md:-mx-[18px] max-md:mb-4 md:aspect-[1/1.02] md:-mr-[9%] md:mb-6 max-md:[clip-path:polygon(0_0,100%_0,100%_84%,0_100%)] md:[clip-path:polygon(19%_0,100%_0,81%_100%,0_100%)]">
-            <img class="block size-full object-cover" src={lessonPhotos[i]} width="800" height="800" alt="" loading="lazy">
+          <div class="max-md:h-[270px] max-md:-mx-[18px] md:aspect-[4/5] md:rounded-[14px] overflow-hidden">
+            <img class="block size-full object-cover brightness-[.62]" src={lessonPhotos[i]} width="800" height="800" alt="" loading="lazy">
           </div>
-          <span class="md:hidden block mb-1.5 text-sm font-medium text-sky" aria-hidden="true">{i + 1}/{lesson.flow.length}</span>
-          <h3 class="mb-1.5 md:mb-2 text-ink md:pr-5">{s.title}</h3><p class="text-muted md:pr-5">{s.text}</p>
+          <span class="relative -mt-[22px] mb-3 md:ml-5 md:mb-4 grid place-items-center size-11 rounded-full bg-stage ring-4 ring-surface md:ring-night text-[1.2rem] font-medium leading-none text-ink" aria-hidden="true">{i + 1}</span>
+          <h3 class="mb-1.5 md:mb-2 text-ink">{s.title}</h3><p class="text-muted">{s.text}</p>
         </li>
       ))}
     </ol>
