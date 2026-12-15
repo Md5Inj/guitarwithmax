@@ -30,19 +30,11 @@ const en = {
   },
 
   hero: {
-    title: 'Online guitar lessons where you play from day one.',
+    title: 'Online guitar lessons where you\u00a0play\u00a0from day\u00a0one',
     lead: "Learn to play the songs you love and understand what you're playing.",
-    facts: ['Free 30-minute first lesson', '$30 per hour', 'Over Zoom, from anywhere', 'In English or Russian'],
+    fact: 'Free 30-minute first lesson',
     book: 'Book a free lesson',
-    sliderLabel: 'Photos',
-    showPhoto: 'Show photo',
-    slides: [
-      'Max playing guitar on stage, close-up',
-      'Max on stage with his guitar',
-      'Max playing guitar under stage lights',
-      'Max playing an archtop guitar on stage',
-      'Max performing with a pianist',
-    ],
+    photoAlt: 'Max playing guitar on stage with a double bass player and a drummer',
   },
 
   who: {
@@ -60,7 +52,7 @@ const en = {
   how: {
     title: 'How it works',
     lead: 'You need a guitar, a phone or laptop, and headphones.',
-    photoAlt: "Max's hands on the guitar, close-up",
+    photoAlt: 'Max with his guitar, looking at the camera',
     steps: [
       { title: 'Pick a time', text: 'Any free slot in the calendar.' },
       { title: 'Free first lesson', text: '30 minutes: I hear you play and we set a goal.' },
@@ -92,7 +84,7 @@ const en = {
   },
   about: {
     title: "Hi, I'm Max",
-    photoAlt: 'Max performing with a jazz quartet: piano, guitar, double bass and drums',
+    photoAlt: 'Max playing guitar on stage',
     stats: [
       { value: '10+', label: 'years on guitar' },
       { value: '100+', label: 'gigs and jams' },

@@ -8,6 +8,8 @@ interface Props {
 }
 const { t, slug = '' } = Astro.props;
 const n = t.nav;
+// On the home page the header is see-through while it lies over the first photo.
+const home = !slug;
 const links = [
   ['#prices', n.prices],
   ['#how', n.how],
@@ -17,7 +19,10 @@ const links = [
   ['#contact', n.contact],
 ];
 ---
-<header class="sticky top-0 z-20 bg-[rgb(28_27_43/0.94)] backdrop-blur-[10px] border-b border-[rgb(244_239_240/0.08)] text-ink">
+<header
+  class="sticky top-0 z-20 bg-[rgb(28_27_43/0.94)] backdrop-blur-[10px] border-b border-[rgb(244_239_240/0.08)] text-ink transition-colors duration-200 data-over:bg-transparent data-over:border-transparent data-over:backdrop-blur-none motion-reduce:transition-none"
+  data-over={home ? '' : undefined}
+>
   <div class="wrap relative z-2 flex items-center justify-between gap-2 py-3 xl:py-5">
     <a class="inline-flex items-center gap-2 xs:gap-[10px] font-semibold text-[1.2rem] xs:text-[1.4rem] tracking-[-0.02em] no-underline" href={t.path}>
       <img class="flex-none size-7 xs:size-8" src="/favicon.svg" width="32" height="32" alt="">
@@ -97,9 +102,18 @@ const links = [
   const menu = document.getElementById('mobile-menu')!;
   const backdrop = document.querySelector<HTMLElement>('[data-menu-backdrop]')!;
 
+  const header = document.querySelector('header')!;
+  const over = 'over' in header.dataset;
+  function paintHeader() {
+    if (over) header.toggleAttribute('data-over', window.scrollY < 24 && menu.hidden);
+  }
+  window.addEventListener('scroll', paintHeader, { passive: true });
+  paintHeader();
+
   function setMenu(open: boolean) {
     menu.hidden = !open;
     backdrop.hidden = !open;
+    paintHeader();
     document.documentElement.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
   }
