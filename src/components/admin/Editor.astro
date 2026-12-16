@@ -22,6 +22,7 @@ const languages = ['ru', 'en'] as const;
       <button class="btn" type="button" id="preview">Предпросмотр</button>
       <button class="btn" name="action" value="draft">Сохранить черновик</button>
       <button class="btn primary" name="action" value="publish">{row?.published ? 'Обновить на сайте' : 'Опубликовать'}</button>
+      {row && <button class="btn delete-post" type="button" id="delete-post">Удалить статью</button>}
     </div>
   </div>
   <div class="workspace">
@@ -85,7 +86,6 @@ const languages = ['ru', 'en'] as const;
         <small>Черновик не меняет текст на сайте. Обновление публикует обе версии.</small>
         <button class="danger" name="action" value="unpublish">Снять с публикации</button>
       </div>}
-      {row && <button class="btn delete-post" type="button" id="delete-post">Удалить статью</button>}
     </aside>
   </div>
   <dialog>

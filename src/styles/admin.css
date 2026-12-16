@@ -112,8 +112,9 @@
   .admin a.record { grid-template-columns:1fr; gap:8px }
   .admin a.record > span:not(.chevron) { margin-left:70px }
   .admin .pair { grid-template-columns:1fr }
-  .admin .actions { gap:6px }
-  .admin .actions .primary { flex-grow:1 }
+  .admin .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; width:100% }
+  .admin .actions .btn { padding:10px 4px; min-height:44px; height:100% }
+  .admin .actions .primary:last-child { grid-column:1/-1 }
   .admin #editor > .between { padding-top:0 }
 }
 .admin .md-tools { display:flex; flex-wrap:wrap; gap:4px; background:#f4f6fb; border:1px solid var(--line); padding:6px; border-radius:9px 9px 0 0; margin-top:8px }
@@ -122,5 +123,5 @@
 .admin [data-cmd=bold] { font-weight:700 }
 .admin [data-cmd=italic] { font-style:italic }
 .admin textarea.md-input { font:15px/1.65 ui-monospace,monospace; margin:0; border-radius:0 0 9px 9px }
-.admin .delete-post { width:100%; color:#b02736; border-color:#e7b5b5 }
+.admin .delete-post { color:#b02736; border-color:#e7b5b5 }
 .admin .delete-post:hover { background:#fff0f0; border-color:#b02736 }
