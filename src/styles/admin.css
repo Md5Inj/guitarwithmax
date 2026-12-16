@@ -142,4 +142,6 @@
 .admin .md-source textarea { flex:1; min-width:0 }
 .admin .md-diagrams { flex:0 0 196px; overflow:auto; contain:size; align-self:stretch }
 .admin .md-diagrams .fingerings { margin:0 0 12px }
-.admin .md-live .ProseMirror-selectednode .fingerings svg { outline:2px solid var(--blue) }
+.admin .md-live .ProseMirror-selectednode :is(.fingerings,.strumming) svg { outline:2px solid var(--blue) }
+.admin .md-diagrams:has(.strumming) { flex-basis:40% }
+.admin .md-diagrams .strumming { margin:0 0 12px }

@@ -57,7 +57,7 @@ const languages = ['ru', 'en'] as const;
               {[
                 ['h2','H2','Заголовок'], ['h3','H3','Подзаголовок'], ['bold','B','Жирный'],
                 ['italic','I','Курсив'], ['list','• Список','Список'], ['link','Ссылка','Ссылка'],
-                ['chord','Аппликатура','Вставить схему аккорда'], ['table','Таблица','Вставить таблицу'], ['tab','Табы','Блок табулатуры'],
+                ['chord','Аппликатура','Вставить схему аккорда'], ['strum','Бой','Вставить схему боя'], ['table','Таблица','Вставить таблицу'], ['tab','Табы','Блок табулатуры'],
               ].map(([cmd,label,title]) => <button type="button" data-cmd={cmd} title={title}>{label}</button>)}
             </div>
             <div class="md-rows" hidden>
@@ -68,7 +68,7 @@ const languages = ['ru', 'en'] as const;
             <div class="md-source" hidden>
               <textarea aria-label="Текст Markdown" class="md-input" id={lang+'-body'} name={lang+'_markdown'} rows="23"
               lang={lang} placeholder="## Заголовок раздела">{editorText(copy?.content,lang)}</textarea>
-              <div class="md-diagrams" role="region" aria-label="Аппликатуры" hidden></div>
+              <div class="md-diagrams" role="region" aria-label="Схемы аккордов и боя" hidden></div>
             </div>
           </section>
         );

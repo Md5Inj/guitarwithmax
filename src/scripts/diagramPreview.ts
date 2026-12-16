@@ -1,22 +1,22 @@
 import { Node } from '@tiptap/core';
 import { renderMarkdown } from '../content/markdown';
 
-// Keep a chord group selectable and deletable as one block, with no hidden cells.
-export const chordPreview = Node.create({
-  name: 'chordPreview',
+// Keep a diagram selectable and deletable as one block, with no hidden cells.
+export const diagramPreview = Node.create({
+  name: 'diagramPreview',
   group: 'block',
   atom: true,
   addAttributes() {
     return {
       source: {
         default: '',
-        parseHTML: element => element.getAttribute('data-chord-source'),
+        parseHTML: element => element.getAttribute('data-diagram-source'),
       },
     };
   },
-  parseHTML: () => [{ tag: 'div[data-chord-source]' }],
+  parseHTML: () => [{ tag: 'div[data-diagram-source]' }],
   renderHTML({ node }) {
-    return ['div', { 'data-chord-source': node.attrs.source }];
+    return ['div', { 'data-diagram-source': node.attrs.source }];
   },
   addNodeView() {
     return ({ node, editor, getPos }) => {

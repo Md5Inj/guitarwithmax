@@ -1,3 +1,4 @@
+import { strumming } from './strumming';
 import MarkdownIt from 'markdown-it';
 import { diagrams } from './fingerings';
 
@@ -14,7 +15,7 @@ export function renderMarkdown(text: string, mode: 'article' | 'editable' | 'dia
       if (t.type === 'tr_open') rows.push([]);
       if (t.type === 'inline') rows.at(-1)!.push(t.content.trim());
     }
-    const html = diagrams(rows);
+    const html = diagrams(rows) || strumming(rows);
     if (!html) continue;
     if (mode === 'diagrams') {
       previews.push(html);
@@ -25,9 +26,9 @@ export function renderMarkdown(text: string, mode: 'article' | 'editable' | 'dia
     block.type = 'html_block';
     if (mode === 'editable') {
       const lines = rows.map(row => '| ' + row.join(' | ') + ' |');
-      lines.splice(1, 0, '| --- | --- | --- | --- | --- | --- | --- |');
+      lines.splice(1, 0, '|'+ ' --- |'.repeat(rows[0].length));
       const source = md.utils.escapeHtml(lines.join('\n'));
-      block.content = `<div data-chord-source="${source}"></div>`;
+      block.content = `<div data-diagram-source="${source}"></div>`;
     } else {
       block.content = html;
     }

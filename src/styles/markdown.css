@@ -15,3 +15,5 @@
 .fingerings { display:flex; flex-wrap:wrap; gap:12px; margin:1.25rem 0; align-items:flex-start }
 .fingerings svg { background:#eee; border-radius:8px; max-width:100%; height:auto; flex:none }
 .fingerings path { stroke:#333; fill:none }
+.strumming { display:grid; gap:8px; margin:1.25rem 0 }
+.strumming svg { background:#eee; border-radius:8px; width:100%; max-width:432px; height:auto }
