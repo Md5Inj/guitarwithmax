@@ -1,0 +1,131 @@
+---
+import { db, covers, type Row, type Content } from '../content/blog';
+import { shapes } from '../content/chords';
+import { digest, save, asText } from '../server/editor';
+import '../styles/global.css';
+
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+Astro.response.headers.set('Content-Security-Policy', "frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
+const request = Astro.request;
+const isPost = request.method === 'POST';
+if (isPost && request.headers.get('origin') !== Astro.url.origin) return new Response(null, { status: 403 });
+const token = Astro.cookies.get('blog_session')?.value;
+const hash = token ? await digest(token) : '';
+const loggedIn = hash && await db.prepare('SELECT 1 FROM sessions WHERE digest=? AND expires>?').bind(hash, Date.now()).first();
+const form = isPost ? await request.formData() : null;
+const action = form?.get('action');
+let error = '';
+if (action === 'login') {
+  const key = String(form?.get('key') ?? '').trim();
+  if (key && await db.prepare('SELECT 1 FROM admin_keys WHERE digest=?').bind(await digest(key)).first()) {
+    const session = crypto.randomUUID() + crypto.randomUUID();
+    await db.batch([
+      db.prepare('DELETE FROM sessions WHERE expires<=?').bind(Date.now()),
+      db.prepare('INSERT INTO sessions VALUES (?,?)').bind(await digest(session), Date.now() + 28800000),
+    ]);
+    Astro.cookies.set('blog_session', session, { path: '/admin', httpOnly: true, secure: Astro.url.protocol === 'https:', sameSite: 'strict', maxAge: 28800 });
+    return Astro.redirect('/admin/', 303);
+  }
+  error = 'Неверный ключ.';
+  Astro.response.status = 401;
+}
+if (loggedIn && action === 'logout') {
+  await db.prepare('DELETE FROM sessions WHERE digest=?').bind(hash).run();
+  Astro.cookies.delete('blog_session', { path: '/admin' });
+  return Astro.redirect('/admin/', 303);
+}
+const id = Astro.url.searchParams.get('id');
+const row = loggedIn && id && id !== 'new' ? await db.prepare('SELECT * FROM posts WHERE id=?').bind(id).first<Row>() : null;
+if (loggedIn && id && id !== 'new' && !row) return new Response('404', { status: 404 });
+if (loggedIn && id && form && (action === 'publish' || action === 'draft')) {
+  const result = await save(form, row);
+  if (typeof result === 'number') return Astro.redirect('/admin/?id=' + result + '&saved=1', 303);
+  error = result;
+  Astro.response.status = 422;
+}
+const posts = loggedIn && !id ? (await db.prepare("SELECT id, published, json_extract(content,'$.ru.title') AS title FROM posts ORDER BY id DESC").all<{id:number; published:number; title:string}>()).results : [];
+const content: Content | undefined = row && JSON.parse(row.content) || undefined;
+const value = (name: string, initial?: string | number) => String(form?.get(name) ?? initial ?? '');
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Редактор блога · GuitarWithMax</title>
+</head>
+<body>
+<main class="mx-auto max-w-4xl px-5 py-10">
+  <header class="flex items-center justify-between gap-4 mb-8">
+    <a class="text-xl" href="/admin/">GuitarWithMax / Статьи</a>
+    {loggedIn && <form method="post"><button name="action" value="logout">Выйти</button></form>}
+  </header>
+  {error && <p role="alert" class="mb-5 text-red-300">{error}</p>}
+  {!loggedIn ? (
+    <form method="post" class="max-w-md">
+      <label>Ключ редактора<input name="key" type="password" required autocomplete="current-password" /></label>
+      <button name="action" value="login">Войти</button>
+    </form>
+  ) : !id ? (
+    <>
+      <a class="primary" href="?id=new">+ Новая статья</a>
+      {posts.map(post => <a class="entry" href={'?id=' + post.id}>{post.title}<small>{post.published ? 'На сайте' : 'Черновик'}</small></a>)}
+    </>
+  ) : (
+    <form method="post">
+      <h1 class="text-3xl mb-4">{!row ? 'Новая статья' : row.published ? 'Опубликовано' : 'Черновик'}</h1>
+      {!error && Astro.url.searchParams.has('saved') && <p role="status">Изменения сохранены.</p>}
+      {row?.published && <p><a href={'/ru/blog/' + row.ru_slug + '/'}>Открыть RU ↗</a> · <a href={'/blog/' + row.en_slug + '/'}>Открыть EN ↗</a></p>}
+      <input type="hidden" name="revision" value={value('revision',row?.revision)} />
+      <fieldset class="my-7">
+        <legend>Обложка</legend>
+        <div class="grid grid-cols-4 md:grid-cols-6 gap-2 mt-3">
+          {Array.from(covers).map(([name,url]) => (
+            <label class="relative cursor-pointer">
+              <input type="radio" name="cover" class="peer absolute top-2 left-2" value={name} checked={value('cover',row?.cover ?? 'hero-1') === name}/>
+              <img src={url} alt={name} class="rounded-lg w-full aspect-square object-cover opacity-60 peer-checked:opacity-100 peer-checked:ring-2" />
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label>Аккорды через пробел (необязательно)<input name="chords" value={value('chords', content?.chords?.join(' '))} /></label>
+      <small>Доступны {Object.keys(shapes).join(', ')}</small>
+      {(['ru','en'] as const).map(lang => {
+        const post = content?.[lang];
+        const prefix = lang + '_';
+        return (
+          <fieldset class="mt-10 space-y-4">
+            <legend class="text-2xl mb-4">{lang === 'ru' ? 'Русская версия' : 'English version'}</legend>
+            <label>Заголовок<input required name={prefix+'title'} value={value(prefix+'title',post?.title)} /></label>
+            <label>Адрес после /{lang === 'ru' ? 'ru/' : ''}blog/ (фиксируется при сохранении)
+              <input required readonly={!!row} name={prefix+'slug'} value={value(prefix+'slug',row?.[lang === 'ru' ? 'ru_slug' : 'en_slug'])} placeholder="my-first-song" /></label>
+            <label>Краткое описание<textarea name={prefix+'description'}>{value(prefix+'description',post?.description)}</textarea></label>
+            <div class="flex gap-4"><label class="grow">Категория<input name={prefix+'category'} value={value(prefix+'category',post?.category)} /></label>
+              <label>Минут чтения<input type="number" min="1" max="99" required name={prefix+'minutes'} value={value(prefix+'minutes',post?.reading.split(' ')[0] ?? 2)} /></label></div>
+            <label>Текст статьи
+              <small>Начинайте раздел с ## и пробела. Разделяйте абзацы пустой строкой. Одиночные переносы сохраняют строки табулатуры.</small>
+              <textarea rows="17" name={prefix+'body'} placeholder="## Заголовок раздела">{value(prefix+'body',asText(post))}</textarea>
+            </label>
+          </fieldset>
+        );
+      })}
+      <div class="flex gap-4 flex-wrap mt-6">
+        <button class="primary" name="action" value="publish">{row?.published ? 'Опубликовать изменения' : 'Опубликовать'}</button>
+        <button name="action" value="draft" onclick={row?.published ? "return confirm('Снять обе версии статьи с публикации?')" : undefined}>{row?.published ? 'Снять с публикации' : 'Сохранить черновик'}</button>
+      </div>
+    </form>
+  )}
+</main>
+</body>
+</html>
+<style>
+  a, small { color: #a7d6ff; }
+  small, label { display: block; }
+  input:not([type=radio]), textarea { display:block; width:100%; padding:12px; background:#212031; border:1px solid #49465d; border-radius:8px; margin:6px 0 12px; }
+  button, .primary { display:inline-block; padding:10px 18px; border-radius:12px; cursor:pointer; background:#302e43; }
+  .primary { background:#a7d6ff; color:#12111d; margin-bottom:12px; }
+  .entry { display:flex; gap:12px; justify-content:space-between; border-bottom:1px solid #ffffff25; padding:16px 0; color:inherit; }
+  .entry small { flex-shrink:0; }
+  .entry:hover { color:#a7d6ff; }
+</style>

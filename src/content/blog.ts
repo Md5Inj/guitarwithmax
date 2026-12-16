@@ -1,19 +1,54 @@
-import { articles } from './articles';
-import { articleSlug } from './blog-urls.mjs';
+import { env } from 'cloudflare:workers';
+import type { Lang } from '../config/site';
+import type { shapes } from './chords';
 
+export const db = env.BLOG;
 export const pageSize = 10;
-export const pageCount = Math.ceil(articles.length / pageSize);
 export const listSlug = (page: number) => page === 1 ? 'blog' : 'blog/page/' + page;
+const assets = import.meta.glob('../assets/photos/*.webp', { eager: true, import: 'default', query: '?url' });
+export const covers = new Map(Object.entries(assets).map(([path, url]) =>
+  [path.split('/').pop()!.replace('.webp', ''), String(url)] as const));
 
-export function blogPaths(lang: 'en' | 'ru') {
-  return [
-    ...Array.from({ length: pageCount }, (_, i) => ({
-      params: { slug: i ? 'page/' + (i + 1) : undefined },
-      props: { current: i + 1, article: undefined },
-    })),
-    ...articles.map((article, i) => ({
-      params: { slug: articleSlug(article.slug, lang) },
-      props: { current: Math.floor(i / pageSize) + 1, article },
-    })),
-  ];
+export interface Translation {
+  title: string;
+  description: string;
+  category: string;
+  reading: string;
+  sections: { heading: string; paragraphs: string[] }[];
 }
+export type Content = Record<Lang, Translation> & { chords?: (keyof typeof shapes)[] };
+export interface Row {
+  id: number;
+  en_slug: string;
+  ru_slug: string;
+  cover: string;
+  published: number;
+  revision: number;
+  content: string;
+  modified: string | null;
+}
+function decode(row: Row) {
+  return {
+    ...JSON.parse(row.content) as Content,
+    cover: covers.get(row.cover)!,
+    slugs: { en: row.en_slug, ru: row.ru_slug },
+    modified: row.modified,
+  };
+}
+
+export async function loadBlog(lang: Lang, slug = '') {
+  const match = /^page\/([1-9]\d*)$/.exec(slug);
+  if (slug && !match) {
+    const row = await db.prepare(`SELECT *, (SELECT COUNT(*) FROM posts WHERE published=1 AND id>p.id) AS preceding
+      FROM posts p WHERE published=1 AND ${lang}_slug=?`).bind(slug).first<Row & { preceding: number }>();
+    if (!row) return null;
+    return { article: decode(row), current: Math.floor(row.preceding / pageSize) + 1, visible: [], count: 0 };
+  }
+  const current = match ? Number(match[1]) : 1;
+  if (match && (current < 2 || !Number.isSafeInteger(current * pageSize))) return null;
+  const rows = await db.prepare('SELECT *, COUNT(*) OVER() AS total FROM posts WHERE published=1 ORDER BY id DESC LIMIT ? OFFSET ?')
+    .bind(pageSize, (current - 1) * pageSize).all<Row & { total: number }>();
+  if (match && !rows.results.length) return null;
+  return { current, article: undefined, visible: rows.results.map(decode), count: rows.results[0]?.total ?? 0 };
+}
+export type BlogData = NonNullable<Awaited<ReturnType<typeof loadBlog>>>;
