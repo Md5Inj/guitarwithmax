@@ -49,7 +49,10 @@ const languages = ['ru', 'en'] as const;
               <label>Категория<input name={lang+'_category'} value={post?.category} /></label>
               <label>Минут чтения<input type="number" min="1" max="99" name={lang+'_minutes'} value={post?.reading.split(' ')[0] ?? 2} /></label>
             </div>
-            <div class="between"><label for={lang+'-body'}>Текст · Markdown</label><small data-count></small></div>
+            <div class="between"><div class="md-modes" role="group" aria-label="Режим редактирования">
+              <button type="button" data-mode="live" aria-pressed="true">Визуально</button>
+              <button type="button" data-mode="source" aria-pressed="false">Markdown</button>
+            </div><small data-count></small></div>
             <div class="md-tools" role="group" aria-label="Форматирование">
               {[
                 ['h2','H2','Заголовок'], ['h3','H3','Подзаголовок'], ['bold','B','Жирный'],
@@ -57,9 +60,13 @@ const languages = ['ru', 'en'] as const;
                 ['table','Таблица','Вставить таблицу аккордов'], ['tab','Табы','Блок табулатуры'],
               ].map(([cmd,label,title]) => <button type="button" data-cmd={cmd} title={title}>{label}</button>)}
             </div>
-            <textarea class="md-input" id={lang+'-body'} name={lang+'_markdown'} rows="23"
+            <div class="md-rows" hidden>
+              <button type="button" data-cmd="addRow">Добавить строку</button>
+              <button type="button" data-cmd="removeRow">Удалить строку</button>
+            </div>
+            <div class="md-live"></div>
+            <textarea aria-label="Текст Markdown" class="md-input" id={lang+'-body'} name={lang+'_markdown'} rows="23"
               lang={lang} placeholder="## Заголовок раздела">{editorText(copy?.content,lang)}</textarea>
-            <small>Пустая строка разделяет абзацы. В таблице можно указать любые аккорды и лады.</small>
           </section>
         );
       })}

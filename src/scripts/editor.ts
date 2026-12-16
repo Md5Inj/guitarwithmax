@@ -1,3 +1,8 @@
+import { Editor } from '@tiptap/core';
+import StarterKit from '@tiptap/starter-kit';
+import { Markdown } from '@tiptap/markdown';
+import { TableKit } from '@tiptap/extension-table';
+import { Image } from '@tiptap/extension-image';
 import { renderMarkdown } from '../content/markdown';
 
 const form = document.querySelector<HTMLFormElement>('#editor')!;
@@ -74,7 +79,65 @@ versions.forEach(panel => {
   }
   count();
   input.addEventListener('input', count);
+  const host = panel.querySelector<HTMLElement>('.md-live')!;
+  const modes = panel.querySelectorAll<HTMLButtonElement>('[data-mode]');
+  // Markdown-it terminates every fenced block with a newline. Tiptap adds it back on export.
+  const editorContent = () => renderMarkdown(input.value).replace(/\n<\/code><\/pre>/g, '</code></pre>');
+  const editor = new Editor({
+    element: host,
+    extensions: [
+      StarterKit.configure({ link: { openOnClick: false }, underline: false }),
+      Markdown, TableKit, Image.configure({ inline: true }),
+    ],
+    content: editorContent(),
+    editorProps: { attributes: { class: 'md-body', role: 'textbox', 'aria-label': 'Текст статьи', 'aria-multiline': 'true', lang: panel.dataset.version! } },
+    onUpdate: ({ editor }) => {
+      input.value = editor.getMarkdown();
+      count();
+      changed();
+    },
+  });
+  const rowTools = panel.querySelector<HTMLElement>('.md-rows')!;
+  editor.on('transaction', () => rowTools.hidden = !editor.isActive('table'));
+  input.hidden = true;
+  let sourceChanged = false;
+  input.addEventListener('input', () => sourceChanged = true);
+  modes.forEach(button => button.onclick = () => {
+    const live = button.dataset.mode === 'live';
+    if (live && sourceChanged) {
+      editor.commands.setContent(editorContent(), { emitUpdate: false });
+      sourceChanged = false;
+    }
+    rowTools.hidden = !live || !editor.isActive('table');
+    host.hidden = !live;
+    input.hidden = live;
+    modes.forEach(mode => mode.setAttribute('aria-pressed', String(mode === button)));
+  });
   function format(cmd: string) {
+    if (input.hidden) {
+      const chain = editor.chain().focus();
+      switch (cmd) {
+        case 'h2': return chain.toggleHeading({level: 2}).run();
+        case 'h3': return chain.toggleHeading({level: 3}).run();
+        case 'bold': return chain.toggleBold().run();
+        case 'italic': return chain.toggleItalic().run();
+        case 'list': return chain.toggleBulletList().run();
+        case 'tab': return chain.toggleCodeBlock().run();
+        case 'addRow': return chain.addRowAfter().run();
+        case 'removeRow': return chain.deleteRow().run();
+        case 'table': return chain.insertTable({rows: 3, cols: 7, withHeaderRow: true}).run();
+        case 'link': {
+          const href = prompt('Адрес ссылки', editor.getAttributes('link').href || 'https://')?.trim();
+          if (href === undefined) return;
+          chain.extendMarkRange('link');
+          if (!href) return chain.unsetLink().run();
+          if (editor.state.selection.empty && !editor.isActive('link'))
+            return chain.insertContent({type:'text', text:href, marks:[{type:'link', attrs:{href}}]}).run();
+          return chain.setLink({href}).run();
+        }
+      }
+      return;
+    }
     const start = input.selectionStart, end = input.selectionEnd;
     const selection = input.value.slice(start, end);
     const text = selection || (ru ? 'Текст' : 'Text');

@@ -125,3 +125,16 @@
 .admin textarea.md-input { font:15px/1.65 ui-monospace,monospace; margin:0; border-radius:0 0 9px 9px }
 .admin .delete-post { color:#b02736; border-color:#e7b5b5 }
 .admin .delete-post:hover { background:#fff0f0; border-color:#b02736 }
+.admin .md-modes { display:flex; background:#eef2fa; padding:3px; border-radius:8px }
+.admin .md-modes button { padding:7px 10px; font-size:14px; border-radius:6px; border:0 }
+.admin .md-modes [aria-pressed=true] { background:white; color:var(--blue); box-shadow:0 1px 3px #16234222 }
+.admin .md-live .md-body { padding:18px; min-height:420px; border:1px solid var(--line); border-radius:0 0 9px 9px; font-size:17px }
+.admin .md-live .md-body:focus { outline:2px solid var(--blue); outline-offset:-1px }
+.admin .md-live .md-body > :first-child { margin-top:0 }
+.admin .md-live :is(th,pre) { background:#f3f6fb }
+.admin .md-live :is(th,td) { min-width:2.5em }
+.admin .md-live .selectedCell { background:#dce7ff }
+.admin .md-live pre { white-space:pre }
+.admin .md-input[hidden],.admin .md-live[hidden] { display:none }
+.admin .md-live { min-width:0; contain:inline-size }
+.admin .md-rows button { font-size:14px; padding:8px; color:var(--blue) }
