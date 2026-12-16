@@ -1,36 +1,16 @@
 ---
 import { shapes } from '../content/chords';
+import { chordHelp, diagrams } from '../content/fingerings';
 interface Props {
   lang: 'ru' | 'en';
   chords: readonly (keyof typeof shapes)[];
 }
 const { lang, chords } = Astro.props;
 const ru = lang === 'ru';
+const rows = [['Chord','6','5','4','3','2','1'], ...chords.map(name => [name,...shapes[name]])];
 ---
-<details class="mt-6 rounded-xl border border-line bg-surface px-4">
-  <summary class="cursor-pointer py-4 font-medium">
-    {ru ? 'Как взять аккорды' : 'How to play the chords'} · {chords.join(', ')}
-  </summary>
-  <p>{ru
-    ? 'Читайте строку слева направо, от самой толстой струны (6) к самой тонкой (1). В каждой клетке указан лад для одной струны. Зажмите все указанные лады одновременно.'
-    : 'Read each row from the thickest string (6) to the thinnest (1). Each cell shows the fret for one string. Hold all the fretted notes at once.'}</p>
-  <table class="my-4 w-full text-center tabular-nums">
-    <thead>
-      <tr class="text-muted">
-        <th scope="col">{ru ? 'Струна' : 'String'}</th>
-        {[6,5,4,3,2,1].map(n => <th scope="col">{n}</th>)}
-      </tr>
-    </thead>
-    <tbody>
-      {chords.map(name => (
-        <tr class="border-t border-line">
-          <th scope="row" class="py-2">{name}</th>
-          {shapes[name].split('').map(fret => <td class="px-1">{fret}</td>)}
-        </tr>
-      ))}
-    </tbody>
-  </table>
-  <p class="pb-4">{ru
-    ? '0 — сыграйте струну открытой, без прижатия. x — пропустите её. Лады считайте от головки грифа с колками. Проверьте каждую струну отдельно, затем проведите по ним одним движением. Если используете каподастр, считайте лады от него.'
-    : '0 means play the string open, without pressing it. Skip strings marked x. Count frets from the headstock with the tuning pegs, or from the capo if you use one. Check each string separately, then strum the chord.'}</p>
-</details>
+<section class="mt-6">
+  <h2 class="text-2xl font-medium">{ru ? 'Как взять аккорды' : 'How to play the chords'}</h2>
+  <p class="mt-4">{chordHelp(ru)}</p>
+  <Fragment set:html={diagrams(rows)} />
+</section>

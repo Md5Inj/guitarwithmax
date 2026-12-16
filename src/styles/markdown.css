@@ -12,3 +12,6 @@
 .md-body pre { padding:1rem; border-radius:12px; background:#ffffff0d; overflow-wrap:normal }
 .md-body :is(th,td) { border:1px solid #8997aa66; padding:.45em .7em; white-space:nowrap }
 .md-body img { max-width:100%; height:auto }
+.fingerings { display:flex; flex-wrap:wrap; gap:12px; margin:1.25rem 0; align-items:flex-start }
+.fingerings svg { background:#eee; border-radius:8px; max-width:100%; height:auto; flex:none }
+.fingerings path { stroke:#333; fill:none }

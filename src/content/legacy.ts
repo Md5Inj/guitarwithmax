@@ -1,3 +1,4 @@
+import { chordHelp } from './fingerings';
 import type { Content } from './blog';
 import { shapes } from './chords';
 
@@ -10,8 +11,7 @@ export function editorText(content: Content | undefined, lang: 'ru' | 'en') {
   if (content?.chords?.length) {
     const ru = lang === 'ru';
     blocks.push(ru ? '## Как взять аккорды' : '## How to play the chords',
-      ru ? 'Читайте от толстой шестой струны к тонкой первой. Цифры обозначают лады, 0 — открытая струна, x — пропустите струну.'
-         : 'Read from the thick sixth string to the thin first. Numbers show frets, 0 means open and x means skip the string.',
+      chordHelp(ru),
       ['| ' + (ru ? 'Аккорд' : 'Chord') + ' | 6 | 5 | 4 | 3 | 2 | 1 |',
         '| --- | --- | --- | --- | --- | --- | --- |',
         ...content.chords.map(name => '| ' + name + ' | ' + shapes[name].split('').join(' | ') + ' |'),

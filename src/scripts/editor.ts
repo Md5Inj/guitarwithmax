@@ -1,3 +1,4 @@
+import { chordPreview } from './chordPreview';
 import { Editor } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import { Markdown } from '@tiptap/markdown';
@@ -82,12 +83,12 @@ versions.forEach(panel => {
   const host = panel.querySelector<HTMLElement>('.md-live')!;
   const modes = panel.querySelectorAll<HTMLButtonElement>('[data-mode]');
   // Markdown-it terminates every fenced block with a newline. Tiptap adds it back on export.
-  const editorContent = () => renderMarkdown(input.value).replace(/\n<\/code><\/pre>/g, '</code></pre>');
+  const editorContent = () => renderMarkdown(input.value, true).replace(/\n<\/code><\/pre>/g, '</code></pre>');
   const editor = new Editor({
     element: host,
     extensions: [
       StarterKit.configure({ link: { openOnClick: false }, underline: false }),
-      Markdown, TableKit, Image.configure({ inline: true }),
+      Markdown, chordPreview, TableKit, Image.configure({ inline: true }),
     ],
     content: editorContent(),
     editorProps: { attributes: { class: 'md-body', role: 'textbox', 'aria-label': 'Текст статьи', 'aria-multiline': 'true', lang: panel.dataset.version! } },
@@ -113,6 +114,7 @@ versions.forEach(panel => {
     input.hidden = live;
     modes.forEach(mode => mode.setAttribute('aria-pressed', String(mode === button)));
   });
+  const chordTable = '| ' + (ru ? 'Аккорд' : 'Chord') + ' | 6 | 5 | 4 | 3 | 2 | 1 |\n| --- | --- | --- | --- | --- | --- | --- |\n| A | x | 0 | 2 | 2 | 2 | 0 |';
   function format(cmd: string) {
     if (input.hidden) {
       const chain = editor.chain().focus();
@@ -125,7 +127,8 @@ versions.forEach(panel => {
         case 'tab': return chain.toggleCodeBlock().run();
         case 'addRow': return chain.addRowAfter().run();
         case 'removeRow': return chain.deleteRow().run();
-        case 'table': return chain.insertTable({rows: 3, cols: 7, withHeaderRow: true}).run();
+        case 'chord': return chain.insertContent(renderMarkdown(chordTable, true)).run();
+        case 'table': return chain.insertTable({rows: 3, cols: 3, withHeaderRow: true}).run();
         case 'link': {
           const href = prompt('Адрес ссылки', editor.getAttributes('link').href || 'https://')?.trim();
           if (href === undefined) return;
@@ -145,7 +148,8 @@ versions.forEach(panel => {
     const pieces: Record<string,string> = {
       h2: '## ' + text, h3: '### ' + text,
       list: text.split('\n').map(line => '- ' + line).join('\n'),
-      table: '| ' + (ru ? 'Аккорд' : 'Chord') + ' | 6 | 5 | 4 | 3 | 2 | 1 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Dmaj7 | x | x | 0 | 2 | 2 | 2 |',
+      chord: chordTable,
+      table: '| 1 | 2 | 3 |\n| --- | --- | --- |\n|   |   |   |',
       tab: '~~~\n' + (selection || 'e|-------|\nB|-------|\nG|-------|\nD|-------|\nA|-------|\nE|-------|') + '\n~~~',
     };
     const marker = wrap[cmd];
