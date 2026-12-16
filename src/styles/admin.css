@@ -138,3 +138,7 @@
 .admin .md-input[hidden],.admin .md-live[hidden] { display:none }
 .admin .md-live { min-width:0; contain:inline-size }
 .admin .md-rows button { font-size:14px; padding:8px; color:var(--blue) }
+.admin .md-source:not([hidden]) { display:flex; gap:12px }
+.admin .md-source textarea { flex:1; min-width:0 }
+.admin .md-diagrams { flex:0 0 196px; overflow:auto; contain:size; align-self:stretch }
+.admin .md-diagrams .fingerings { margin:0 0 12px }

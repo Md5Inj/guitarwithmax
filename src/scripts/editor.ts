@@ -83,7 +83,7 @@ versions.forEach(panel => {
   const host = panel.querySelector<HTMLElement>('.md-live')!;
   const modes = panel.querySelectorAll<HTMLButtonElement>('[data-mode]');
   // Markdown-it terminates every fenced block with a newline. Tiptap adds it back on export.
-  const editorContent = () => renderMarkdown(input.value, true).replace(/\n<\/code><\/pre>/g, '</code></pre>');
+  const editorContent = () => renderMarkdown(input.value, 'editable').replace(/\n<\/code><\/pre>/g, '</code></pre>');
   const editor = new Editor({
     element: host,
     extensions: [
@@ -100,9 +100,18 @@ versions.forEach(panel => {
   });
   const rowTools = panel.querySelector<HTMLElement>('.md-rows')!;
   editor.on('transaction', () => rowTools.hidden = !editor.isActive('table'));
-  input.hidden = true;
+  const source = panel.querySelector<HTMLElement>('.md-source')!;
+  const preview = source.querySelector<HTMLElement>('.md-diagrams')!;
+  function updateDiagrams() {
+    const html = renderMarkdown(input.value, 'diagrams');
+    preview.hidden = !html;
+    preview.innerHTML = html;
+  }
   let sourceChanged = false;
-  input.addEventListener('input', () => sourceChanged = true);
+  input.addEventListener('input', () => {
+    sourceChanged = true;
+    updateDiagrams();
+  });
   modes.forEach(button => button.onclick = () => {
     const live = button.dataset.mode === 'live';
     if (live && sourceChanged) {
@@ -111,12 +120,13 @@ versions.forEach(panel => {
     }
     rowTools.hidden = !live || !editor.isActive('table');
     host.hidden = !live;
-    input.hidden = live;
+    source.hidden = live;
+    if (!live) updateDiagrams();
     modes.forEach(mode => mode.setAttribute('aria-pressed', String(mode === button)));
   });
   const chordTable = '| ' + (ru ? 'Аккорд' : 'Chord') + ' | 6 | 5 | 4 | 3 | 2 | 1 |\n| --- | --- | --- | --- | --- | --- | --- |\n| A | x | 0 | 2 | 2 | 2 | 0 |';
   function format(cmd: string) {
-    if (input.hidden) {
+    if (source.hidden) {
       const chain = editor.chain().focus();
       switch (cmd) {
         case 'h2': return chain.toggleHeading({level: 2}).run();
@@ -127,7 +137,7 @@ versions.forEach(panel => {
         case 'tab': return chain.toggleCodeBlock().run();
         case 'addRow': return chain.addRowAfter().run();
         case 'removeRow': return chain.deleteRow().run();
-        case 'chord': return chain.insertContent(renderMarkdown(chordTable, true)).run();
+        case 'chord': return chain.insertContent(renderMarkdown(chordTable, 'editable')).run();
         case 'table': return chain.insertTable({rows: 3, cols: 3, withHeaderRow: true}).run();
         case 'link': {
           const href = prompt('Адрес ссылки', editor.getAttributes('link').href || 'https://')?.trim();

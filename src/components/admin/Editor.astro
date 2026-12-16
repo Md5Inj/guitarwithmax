@@ -65,8 +65,11 @@ const languages = ['ru', 'en'] as const;
               <button type="button" data-cmd="removeRow">Удалить строку</button>
             </div>
             <div class="md-live"></div>
-            <textarea aria-label="Текст Markdown" class="md-input" id={lang+'-body'} name={lang+'_markdown'} rows="23"
+            <div class="md-source" hidden>
+              <textarea aria-label="Текст Markdown" class="md-input" id={lang+'-body'} name={lang+'_markdown'} rows="23"
               lang={lang} placeholder="## Заголовок раздела">{editorText(copy?.content,lang)}</textarea>
+              <div class="md-diagrams" role="region" aria-label="Аппликатуры" hidden></div>
+            </div>
           </section>
         );
       })}
