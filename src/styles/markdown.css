@@ -1,0 +1,14 @@
+.md-body { font-size:1.125rem; line-height:1.65; overflow-wrap:anywhere }
+.md-body > * { margin-top:1em }
+.md-body :is(h1,h2,h3,h4,h5,h6) { margin-top:1.6em; line-height:1.25; font-weight:550 }
+.md-body :is(h1,h2) { font-size:1.5rem }
+.md-body h3 { font-size:1.25rem }
+.md-body ul { list-style:disc; padding-left:1.5em }
+.md-body ol { list-style:decimal; padding-left:1.5em }
+.md-body a { color:#92cff9; text-decoration:underline }
+.admin .md-body a { color:var(--blue) }
+.md-body blockquote { border-left:3px solid #7697bb; padding-left:1em }
+.md-body pre,.md-body table { display:block; max-width:100%; overflow:auto }
+.md-body pre { padding:1rem; border-radius:12px; background:#ffffff0d; overflow-wrap:normal }
+.md-body :is(th,td) { border:1px solid #8997aa66; padding:.45em .7em; white-space:nowrap }
+.md-body img { max-width:100%; height:auto }

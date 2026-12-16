@@ -79,12 +79,9 @@
 .admin #cover { width:100%; aspect-ratio:1.6; object-fit:cover; border-radius:10px }
 .admin summary { color:var(--blue); margin-top:13px }
 .admin .gallery { margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
-.admin .gallery label, .admin .chips label { position:relative; cursor:pointer }
-.admin .gallery input, .admin .chips input { position:absolute; opacity:0 }
+.admin .gallery label { position:relative; cursor:pointer }
+.admin .gallery input { position:absolute; opacity:0 }
 .admin .gallery img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px }
-.admin .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px }
-.admin .chips span { display:block; padding:7px 12px; border:1px solid var(--line); border-radius:9px }
-.admin .chips input:checked + span { background:#edf3ff; border-color:#577ac9; color:var(--blue) }
 .admin .gallery input:checked + img, .admin input:focus-visible + :is(img,span) { outline:2px solid var(--blue); outline-offset:2px }
 .admin .danger { color:#b02736; margin-top:14px }
 .admin dialog { margin:auto; width:min(94%,820px); max-height:90dvh; padding:24px; color:inherit }
@@ -119,3 +116,11 @@
   .admin .actions .primary { flex-grow:1 }
   .admin #editor > .between { padding-top:0 }
 }
+.admin .md-tools { display:flex; flex-wrap:wrap; gap:4px; background:#f4f6fb; border:1px solid var(--line); padding:6px; border-radius:9px 9px 0 0; margin-top:8px }
+.admin .md-tools button { padding:6px 9px; font-size:14px; border-radius:5px }
+.admin .md-tools button:hover { color:var(--blue); background:white }
+.admin [data-cmd=bold] { font-weight:700 }
+.admin [data-cmd=italic] { font-style:italic }
+.admin textarea.md-input { font:15px/1.65 ui-monospace,monospace; margin:0; border-radius:0 0 9px 9px }
+.admin .delete-post { width:100%; color:#b02736; border-color:#e7b5b5 }
+.admin .delete-post:hover { background:#fff0f0; border-color:#b02736 }

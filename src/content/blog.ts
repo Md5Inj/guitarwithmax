@@ -14,7 +14,8 @@ export interface Translation {
   description: string;
   category: string;
   reading: string;
-  sections: { heading: string; paragraphs: string[] }[];
+  markdown?: string;
+  sections?: { heading: string; paragraphs: string[] }[];
 }
 export type Content = Record<Lang, Translation> & { chords?: (keyof typeof shapes)[] };
 export interface Row {

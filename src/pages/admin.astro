@@ -24,6 +24,13 @@ const account = params.has('account');
 const id = account ? null : params.get('id');
 const row = user && id && id !== 'new' ? await db.prepare('SELECT * FROM posts WHERE id=?').bind(id).first<EditorRow>() : null;
 if (user && id && id !== 'new' && !row) return new Response('404', { status: 404 });
+if (user && row && form?.get('action') === 'delete') {
+  const result = await db.prepare('DELETE FROM posts WHERE id=? AND revision=? AND en_slug=? AND ru_slug=?')
+    .bind(row.id, Number(form.get('revision')), form.get('en_slug'), form.get('ru_slug')).run();
+  if (result.meta.changes) return Astro.redirect('/admin/?deleted=1', 303);
+  error = 'Статья изменилась. Удаление отменено. Проверьте последнюю версию.';
+  Astro.response.status = 409;
+}
 const editing = user && id && form && ['publish','draft','unpublish'].includes(String(form.get('action')));
 if (editing && form) {
   const result = await save(form, row, readCopy(form));
@@ -54,6 +61,7 @@ const title = !user ? 'Вход' : account ? 'Профиль' : id ? 'Редак
     </div>
   </header>
   <main class="frame">
+    {user && !id && params.has('deleted') && <p class="notice" role="status">Статья удалена.</p>}
     {error && <p class="notice error" role="alert">{error}</p>}
     {!user ? (
       <div class="login panel">

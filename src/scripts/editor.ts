@@ -1,4 +1,4 @@
-import { shapes } from '../content/chords';
+import { renderMarkdown } from '../content/markdown';
 
 const form = document.querySelector<HTMLFormElement>('#editor')!;
 const state = document.getElementById('state')!;
@@ -52,46 +52,61 @@ function updateSlugs() {
   });
 }
 form.querySelectorAll('.headline').forEach(el => el.addEventListener('input',updateSlugs));
+document.getElementById('delete-post')?.addEventListener('click', () => {
+  const data = new FormData(form);
+  const title = data.get('ru_title') || data.get('en_title') || data.get('en_slug');
+  if (!confirm('Удалить «' + title + '» навсегда? Обе языковые версии и черновик будут удалены без восстановления.')) return;
+  const submit = document.createElement('button');
+  submit.type = 'submit';
+  submit.hidden = true;
+  submit.formNoValidate = true;
+  submit.name = 'action';
+  submit.value = 'delete';
+  form.append(submit);
+  form.requestSubmit(submit);
+});
 versions.forEach(panel => {
-  const list = panel.querySelector<HTMLElement>('.sections')!;
-  function renumber() {
-    list.querySelectorAll('fieldset').forEach((section,i) => {
-      section.querySelector('strong')!.textContent = 'Раздел ' + (i+1);
-      const [up,down,remove] = section.querySelectorAll('button');
-      up.disabled = !i;
-      down.disabled = i === list.childElementCount-1;
-      remove.disabled = list.childElementCount === 1;
-    });
+  const input = panel.querySelector<HTMLTextAreaElement>('.md-input')!;
+  const ru = panel.dataset.version === 'ru';
+  const counter = panel.querySelector<HTMLElement>('[data-count]')!;
+  function count() {
+    counter.textContent = 'Слов · ' + (input.value.match(/[\p{L}\p{N}]+/gu)?.length ?? 0);
   }
-  renumber();
-  panel.querySelector<HTMLButtonElement>('.add')!.onclick = () => {
-    const next = list.firstElementChild!.cloneNode(true) as HTMLElement;
-    next.querySelector('input')!.value = '';
-    next.querySelector('textarea')!.value = '';
-    list.append(next);
-    next.querySelector('input')!.focus();
-    renumber();
-    changed();
-  };
-  list.onclick = e => {
-    const button = (e.target as Element).closest('button');
-    if (!button) return;
-    const section = button.closest('fieldset')!;
-    switch (button.dataset.move) {
-      case 'up': section.previousElementSibling?.before(section); break;
-      case 'down': section.nextElementSibling?.after(section); break;
-      case 'remove':
-        if (!confirm('Удалить этот раздел?')) return;
-        section.remove();
+  count();
+  input.addEventListener('input', count);
+  function format(cmd: string) {
+    const start = input.selectionStart, end = input.selectionEnd;
+    const selection = input.value.slice(start, end);
+    const text = selection || (ru ? 'Текст' : 'Text');
+    const wrap: Record<string, string> = { bold: '**', italic: '*', link: '[' };
+    const pieces: Record<string,string> = {
+      h2: '## ' + text, h3: '### ' + text,
+      list: text.split('\n').map(line => '- ' + line).join('\n'),
+      table: '| ' + (ru ? 'Аккорд' : 'Chord') + ' | 6 | 5 | 4 | 3 | 2 | 1 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Dmaj7 | x | x | 0 | 2 | 2 | 2 |',
+      tab: '~~~\n' + (selection || 'e|-------|\nB|-------|\nG|-------|\nD|-------|\nA|-------|\nE|-------|') + '\n~~~',
+    };
+    const marker = wrap[cmd];
+    const prefix = start && !input.value.slice(0,start).endsWith('\n') ? '\n\n' : '';
+    const insert = marker ? marker + text + (cmd === 'link' ? '](https://)' : marker)
+      : prefix + pieces[cmd] + '\n\n';
+    input.focus();
+    input.setRangeText(insert, start, end, 'end');
+    if (cmd === 'link') input.setSelectionRange(start+text.length+3, start+text.length+11);
+    else if (marker) input.setSelectionRange(start+marker.length, start+marker.length+text.length);
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  panel.querySelectorAll<HTMLButtonElement>('[data-cmd]').forEach(btn => btn.onclick = () => format(btn.dataset.cmd!));
+  input.onkeydown = e => {
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['b','i','k'].includes(key)) {
+      e.preventDefault();
+      format(key === 'b' ? 'bold' : key === 'i' ? 'italic' : 'link');
     }
-    renumber();
-    changed();
   };
 });
 dialog.querySelector('button')!.onclick = () => dialog.close();
 document.getElementById('preview')!.onclick = () => {
-  const panel = form.querySelector<HTMLElement>('[data-version]:not([hidden])')!;
-  const lang = panel.dataset.version!;
+  const lang = form.querySelector<HTMLElement>('[data-version]:not([hidden])')!.dataset.version!;
   const data = new FormData(form);
   const article = dialog.querySelector('article')!;
   article.replaceChildren();
@@ -103,12 +118,10 @@ document.getElementById('preview')!.onclick = () => {
   add('small',data.get(lang+'_category')+' · '+data.get(lang+'_minutes')+(lang==='ru'?' мин':' min'));
   add('h1',String(data.get(lang+'_title')));
   add('p',String(data.get(lang+'_description')));
-  const chords = data.getAll('chords') as (keyof typeof shapes)[];
-  if (chords.length) add('pre',chords.map(c=>c.padEnd(6)+shapes[c].split('').join(' ')).join('\n'));
-  panel.querySelectorAll('fieldset').forEach(section => {
-    add('h2',section.querySelector('input')!.value);
-    section.querySelector('textarea')!.value.split(/\n[ \t]*\n+/).forEach(p => add(p.includes('\n')?'pre':'p',p));
-  });
+  const body = document.createElement('div');
+  body.className = 'md-body';
+  body.innerHTML = renderMarkdown(String(data.get(lang+'_markdown')));
+  article.append(body);
   dialog.showModal();
   dialog.scrollTop = 0;
 };

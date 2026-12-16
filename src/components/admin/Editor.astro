@@ -1,6 +1,7 @@
 ---
 import { covers } from '../../content/blog';
-import { shapes } from '../../content/chords';
+import { editorText } from '../../content/legacy';
+import '../../styles/markdown.css';
 import { readCopy, type EditorRow, type WorkingCopy } from '../../server/editor';
 
 interface Props { row: EditorRow | null; form: FormData | null }
@@ -31,7 +32,6 @@ const languages = ['ru', 'en'] as const;
       </div>
       {languages.map(lang => {
         const post = copy?.content[lang];
-        const sections = post?.sections.length ? post.sections : [{ heading:'', paragraphs:[] }];
         const slug = lang+'_slug';
         return (
           <section data-version={lang} hidden={lang!=='ru'}>
@@ -48,25 +48,17 @@ const languages = ['ru', 'en'] as const;
               <label>Категория<input name={lang+'_category'} value={post?.category} /></label>
               <label>Минут чтения<input type="number" min="1" max="99" name={lang+'_minutes'} value={post?.reading.split(' ')[0] ?? 2} /></label>
             </div>
-            <h2>Разделы статьи</h2>
-            <small>Пустая строка разделяет абзацы. Одиночный перенос сохраняет строки табулатуры.</small>
-            <div class="sections">
-              {sections.map((s,i) => (
-                <fieldset>
-                  <div class="between">
-                    <strong>Раздел {i+1}</strong>
-                    <div class="buttons">
-                      <button type="button" data-move="up" aria-label="Поднять раздел">↑</button>
-                      <button type="button" data-move="down" aria-label="Опустить раздел">↓</button>
-                      <button type="button" data-move="remove">Удалить</button>
-                    </div>
-                  </div>
-                  <input aria-label="Подзаголовок" name={lang+'_heading'} value={s.heading} placeholder="Подзаголовок" />
-                  <textarea rows="7" aria-label="Текст раздела" name={lang+'_text'} placeholder="Текст раздела">{s.paragraphs.join('\n\n')}</textarea>
-                </fieldset>
-              ))}
+            <div class="between"><label for={lang+'-body'}>Текст · Markdown</label><small data-count></small></div>
+            <div class="md-tools" role="group" aria-label="Форматирование">
+              {[
+                ['h2','H2','Заголовок'], ['h3','H3','Подзаголовок'], ['bold','B','Жирный'],
+                ['italic','I','Курсив'], ['list','• Список','Список'], ['link','Ссылка','Ссылка'],
+                ['table','Таблица','Вставить таблицу аккордов'], ['tab','Табы','Блок табулатуры'],
+              ].map(([cmd,label,title]) => <button type="button" data-cmd={cmd} title={title}>{label}</button>)}
             </div>
-            <button type="button" class="btn add">＋ Добавить раздел</button>
+            <textarea class="md-input" id={lang+'-body'} name={lang+'_markdown'} rows="23"
+              lang={lang} placeholder="## Заголовок раздела">{editorText(copy?.content,lang)}</textarea>
+            <small>Пустая строка разделяет абзацы. В таблице можно указать любые аккорды и лады.</small>
           </section>
         );
       })}
@@ -87,21 +79,13 @@ const languages = ['ru', 'en'] as const;
           </div>
         </details>
       </div>
-      <div class="panel">
-        <h2>Аккорды</h2>
-        <small>Выбранные аппликатуры появятся в обеих версиях статьи.</small>
-        <div class="chips">
-          {Object.keys(shapes).map(name => (
-            <label><input type="checkbox" name="chords" value={name} checked={copy?.content.chords?.some(c=>c===name)} /><span>{name}</span></label>
-          ))}
-        </div>
-      </div>
       {row?.published && <div class="panel">
         <h2>Публикация</h2>
         <p><a href={'/ru/blog/'+row.ru_slug+'/'} target="_blank">RU ↗</a> · <a href={'/blog/'+row.en_slug+'/'} target="_blank">EN ↗</a></p>
         <small>Черновик не меняет текст на сайте. Обновление публикует обе версии.</small>
         <button class="danger" name="action" value="unpublish">Снять с публикации</button>
       </div>}
+      {row && <button class="btn delete-post" type="button" id="delete-post">Удалить статью</button>}
     </aside>
   </div>
   <dialog>
