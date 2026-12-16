@@ -1,0 +1,61 @@
+---
+import { covers, db } from '../../content/blog';
+type Summary = { id:number; published:number; hasDraft:number; image:string; ru:string; en:string; category:string };
+const posts = (await db.prepare(`SELECT id, published, draft IS NOT NULL AS hasDraft,
+  coalesce(json_extract(draft,'$.cover'),cover) AS image,
+  json_extract(coalesce(json_extract(draft,'$.content'),content),'$.ru.title') AS ru,
+  json_extract(coalesce(json_extract(draft,'$.content'),content),'$.en.title') AS en,
+  json_extract(coalesce(json_extract(draft,'$.content'),content),'$.ru.category') AS category
+  FROM posts ORDER BY id DESC`).all<Summary>()).results;
+const live = posts.filter(p => p.published).length;
+const drafts = posts.filter(p => !p.published || p.hasDraft).length;
+---
+<div class="between">
+  <h1>Статьи</h1>
+  <a class="btn primary" href="?id=new">＋ Новая статья</a>
+</div>
+<div class="filters">
+  <div class="tabs" aria-label="Статус">
+    {['Все','На сайте','Черновики'].map((name,i) => (
+      <button data-filter={['all','live','draft'][i]} aria-pressed={i===0}>{name} <span>{[posts.length,live,drafts][i]}</span></button>
+    ))}
+  </div>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" aria-label="Поиск статей" placeholder="Название или категория" />
+  </label>
+</div>
+<div class="panel library">
+  <div class="record caption"><span>Название</span><span>Категория</span><span>Статус</span></div>
+  {posts.map(post => (
+    <a class="record" href={'?id='+post.id} data-live={!!post.published} data-draft={!post.published || !!post.hasDraft}>
+      <div class="subject">
+        <img src={covers.get(post.image)} width="76" height="54" alt="" loading="lazy" />
+        <div><strong>{post.ru || post.en}</strong><small>{post.ru && post.en ? post.en : 'Нужен перевод'}</small></div>
+      </div>
+      <span class="category">{post.category || '—'}</span>
+      <span><span class:list={['badge',{green:post.published}]}>{post.hasDraft ? 'Есть правки' : post.published ? 'На сайте' : 'Черновик'}</span></span>
+      <span class="chevron" aria-hidden="true">›</span>
+    </a>
+  ))}
+  <p id="empty" hidden={!!posts.length}>Статей не найдено</p>
+</div>
+<script>
+  const search = document.querySelector<HTMLInputElement>('.search input')!;
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  let filter = 'all';
+  function refresh() {
+    let matches = 0;
+    const query = search.value.toLowerCase().trim();
+    document.querySelectorAll<HTMLElement>('a.record').forEach(row => {
+      row.hidden = (filter !== 'all' && row.dataset[filter] !== 'true') || !row.textContent?.toLowerCase().includes(query);
+      if (!row.hidden) matches++;
+    });
+    document.getElementById('empty')!.hidden = matches > 0;
+  }
+  search.addEventListener('input', refresh);
+  tabs.forEach(tab => tab.onclick = () => {
+    filter = tab.dataset.filter!;
+    tabs.forEach(el => el.setAttribute('aria-pressed',String(tab===el)));
+    refresh();
+  });
+</script>

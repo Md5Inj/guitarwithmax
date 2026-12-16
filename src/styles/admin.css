@@ -1,0 +1,123 @@
+.admin {
+  --blue: #204dc0;
+  --line: #e0e4eb;
+  --muted: #59677d;
+  background: #f5f6f9;
+  color: #172338;
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: visible;
+}
+.admin [hidden] { display:none !important }
+.admin .frame { width:min(1160px,92%); margin:auto }
+.admin .between, .admin .filters { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap }
+.admin .mast { background:white; border-bottom:1px solid var(--line); padding:17px 0 }
+.admin .brand, .admin nav, .admin .actions, .admin .buttons { display:flex; align-items:center; gap:10px }
+.admin .brand { font-size:20px; letter-spacing:-.7px; font-weight:600 }
+.admin nav { gap:28px; color:var(--muted); font-size:14px }
+.admin nav [aria-current], .admin nav a:hover, .admin aside a { color:var(--blue); font-weight:600 }
+.admin main { padding:42px 0 90px }
+.admin h1 { font-size:clamp(28px,4vw,36px); font-weight:600; line-height:1.2 }
+.admin h2 { font-size:19px; font-weight:550; margin-bottom:10px; letter-spacing:-.02em }
+.admin small { display:block; font-size:13px; font-weight:400; color:var(--muted); margin-top:4px }
+.admin .panel, .admin dialog { border-radius:16px; border:1px solid var(--line); background:white; box-shadow:0 3px 8px #18316e05 }
+.admin button, .admin summary { cursor:pointer }
+.admin .btn, .admin .tabs button { display:inline-flex; justify-content:center; align-items:center; border-radius:9px; font-weight:500; line-height:1.2; padding:12px 17px; background:white; border:1px solid #d5dbe6; font-size:14px }
+.admin .btn:hover { border-color:#98a6bf }
+.admin .primary { color:white; background:var(--blue); border-color:var(--blue) }
+.admin .primary:hover { background:#153993 }
+.admin label { display:block; font-size:14px; font-weight:500 }
+.admin input:not([type=checkbox],[type=radio]), .admin textarea {
+  display:block; width:100%; min-width:0; border-radius:9px; padding:11px 13px;
+  border:1px solid #cdd5e0; color:#172338; background:#fff; font-weight:400; font-size:16px; margin-top:7px;
+}
+.admin textarea { line-height:1.63; resize:vertical }
+.admin input:focus, .admin textarea:focus { outline:2px solid #4976db; outline-offset:1px }
+.admin .notice { margin:0 auto 20px; padding:14px 18px; border-radius:10px; max-width:860px; color:#932527; background:#ffebeb }
+.admin .login { display:grid; grid-template-columns:1fr 1fr; overflow:hidden; max-width:860px; margin:6vh auto }
+.admin .login > img { width:100%; height:100%; object-fit:cover; object-position:45% center; min-height:0; max-height:530px }
+.admin .login form,.admin .profile { padding:clamp(24px,4vw,54px); display:grid; align-content:center; gap:22px }
+.admin .eyebrow, .admin .caption { font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted) }
+.admin .eyebrow { color:var(--blue); margin-bottom:-14px }
+.admin .profile { max-width:520px; margin:auto }
+.admin .filters { margin:30px 0 18px }
+.admin .tabs { display:flex; gap:4px; background:#e9ecf2; border-radius:11px; padding:4px; width:fit-content }
+.admin .tabs button { background:transparent; color:var(--muted); border:0; padding:10px 14px; gap:7px }
+.admin .tabs button[aria-pressed=true] { background:white; color:#143c9e; box-shadow:0 1px 5px #0e25531a }
+.admin .tabs span { font-size:12px; opacity:.8 }
+.admin .search { position:relative; width: min(320px,100%) }
+.admin .search svg { position:absolute; top:13px; left:14px; color:var(--muted) }
+.admin .filters input[type=search] { margin:0; padding:10px 12px 10px 41px; font-size:15px }
+.admin .library { overflow:hidden }
+.admin .record { display:grid; grid-template-columns:minmax(0,1fr) 17% 135px 14px; align-items:center; gap:16px; padding:16px 24px }
+.admin .caption { background:#fafbfc; padding-block:14px }
+.admin a.record { border-top:1px solid var(--line) }
+.admin a.record:hover { background:#f6f9ff; color:var(--blue) }
+.admin .subject { display:flex; align-items:center; gap:17px; overflow-wrap:anywhere }
+.admin .subject img { height:54px; width:76px; flex:none; object-fit:cover; border-radius:8px }
+.admin .subject strong { font-weight:550; font-size:16px }
+.admin .badge { display:inline-flex; align-items:center; gap:6px; border-radius:20px; background:#fff2d6; color:#835208; padding:5px 10px; font-size:13px; white-space:nowrap }
+.admin .badge:before { content:''; width:6px; height:6px; background:currentColor; border-radius:50% }
+.admin .green { color:#147353; background:#e5f6ee }
+.admin .category { font-size:14px; color:var(--muted); overflow-wrap:anywhere }
+.admin .chevron { font-size:26px; color:#8490a2 }
+.admin #empty { text-align:center; padding:36px }
+.admin .workspace { display:grid; grid-template-columns:minmax(0,1fr) 310px; gap:22px; align-items:start; margin-top:22px }
+.admin #editor > .between { position:sticky; top:0; padding-block:12px; background:#f5f6f9f7; z-index:3 }
+.admin .actions { flex-wrap:wrap }
+.admin .paper { padding:clamp(18px,3vw,34px) }
+.admin .paper section > label, .admin .pair, .admin fieldset { margin-block:20px }
+.admin .paper textarea.headline { field-sizing:content; min-height:60px; font-weight:550; font-size:20px }
+.admin .address { display:flex; align-items:center; gap:8px; color:var(--muted) }
+.admin .address input[readonly] { background:#f5f6f9; color:var(--muted) }
+.admin .pair { display:grid; grid-template-columns:1fr 130px; gap:14px }
+.admin .paper h2 { margin-top:36px }
+.admin .buttons button { color:var(--blue); padding:4px 8px }
+.admin .buttons button:disabled { color:#adb4c1; cursor:default }
+.admin fieldset { padding-top:18px; border-top:1px solid var(--line) }
+.admin aside .panel { padding:21px; margin-bottom:18px }
+.admin #cover { width:100%; aspect-ratio:1.6; object-fit:cover; border-radius:10px }
+.admin summary { color:var(--blue); margin-top:13px }
+.admin .gallery { margin-top:14px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+.admin .gallery label, .admin .chips label { position:relative; cursor:pointer }
+.admin .gallery input, .admin .chips input { position:absolute; opacity:0 }
+.admin .gallery img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px }
+.admin .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px }
+.admin .chips span { display:block; padding:7px 12px; border:1px solid var(--line); border-radius:9px }
+.admin .chips input:checked + span { background:#edf3ff; border-color:#577ac9; color:var(--blue) }
+.admin .gallery input:checked + img, .admin input:focus-visible + :is(img,span) { outline:2px solid var(--blue); outline-offset:2px }
+.admin .danger { color:#b02736; margin-top:14px }
+.admin dialog { margin:auto; width:min(94%,820px); max-height:90dvh; padding:24px; color:inherit }
+.admin dialog::backdrop { background:#0f183c99 }
+.admin dialog article { max-width:650px; margin:24px auto; overflow-wrap:anywhere }
+.admin dialog article p { margin-top:15px; font-size:18px; line-height:1.65 }
+.admin dialog article h2 { margin-top:30px; font-size:24px }
+.admin dialog pre { padding:16px; overflow:auto; background:#f4f6fb; margin-top:16px }
+@media(max-width:850px) {
+  .admin .workspace { grid-template-columns:1fr }
+  .admin .category, .admin .caption { display:none }
+  .admin a.record { grid-template-columns:1fr auto; padding:15px }
+  .admin .chevron { display:none }
+  .admin #editor > .between { position:static }
+  .admin .gallery { grid-template-columns:repeat(4,1fr) }
+}
+@media(max-width:650px) {
+  .admin main { padding-top:22px }
+  .admin nav { width:100%; justify-content:space-between; gap:6px }
+  .admin .login { grid-template-columns:1fr; margin-top:3vh }
+  .admin .login > img { display:none }
+  .admin .filters { margin:20px 0 12px }
+  .admin .search { width:100% }
+  .admin .tabs button { padding:10px 7px; font-size:13px; gap:4px }
+  .admin .btn { padding:12px; font-size:13px }
+  .admin .subject img { width:58px; height:58px }
+  .admin .subject { gap:12px; align-items:flex-start }
+  .admin .subject strong { font-size:15px }
+  .admin a.record { grid-template-columns:1fr; gap:8px }
+  .admin a.record > span:not(.chevron) { margin-left:70px }
+  .admin .pair { grid-template-columns:1fr }
+  .admin .actions { gap:6px }
+  .admin .actions .primary { flex-grow:1 }
+  .admin #editor > .between { padding-top:0 }
+}

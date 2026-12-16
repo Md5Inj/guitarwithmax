@@ -1,0 +1,114 @@
+---
+import { covers } from '../../content/blog';
+import { shapes } from '../../content/chords';
+import { readCopy, type EditorRow, type WorkingCopy } from '../../server/editor';
+
+interface Props { row: EditorRow | null; form: FormData | null }
+const { row, form } = Astro.props;
+const copy: WorkingCopy | undefined = form ? readCopy(form)
+  : row?.draft ? JSON.parse(row.draft)
+  : row ? { content: JSON.parse(row.content), cover: row.cover } : undefined;
+const status = row?.draft ? 'Есть неопубликованные правки' : row?.published ? 'На сайте' : 'Черновик';
+const languages = ['ru', 'en'] as const;
+---
+<form id="editor" method="post">
+  <input type="hidden" name="revision" value={String(form?.get('revision') ?? row?.revision ?? '')} />
+  <div class="between">
+    <div><h1>{row ? 'Редактор' : 'Новая статья'}</h1>
+      <small role="status" id="state">{!form && Astro.url.searchParams.has('saved') ? 'Сохранено · ' : ''}{status}</small>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="preview">Предпросмотр</button>
+      <button class="btn" name="action" value="draft">Сохранить черновик</button>
+      <button class="btn primary" name="action" value="publish">{row?.published ? 'Обновить на сайте' : 'Опубликовать'}</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <div class="panel paper">
+      <div class="tabs">
+        <button type="button" data-lang="ru" aria-pressed="true">Русский</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      {languages.map(lang => {
+        const post = copy?.content[lang];
+        const sections = post?.sections.length ? post.sections : [{ heading:'', paragraphs:[] }];
+        const slug = lang+'_slug';
+        return (
+          <section data-version={lang} hidden={lang!=='ru'}>
+            <label>Заголовок<textarea class="headline" rows="2" name={lang+'_title'} placeholder="Название статьи">{post?.title}</textarea></label>
+            <label>Адрес страницы
+              <span class="address"><span>{lang==='ru'?'/ru/blog/':'/blog/'}</span>
+                <input name={slug} value={String(form?.get(slug) ?? (lang==='ru'?row?.ru_slug:row?.en_slug) ?? '')}
+                  readonly={!!row} placeholder="nazvanie" />
+              </span>
+            </label>
+            {!row && <small>Адрес закрепится при первом сохранении.</small>}
+            <label>Краткое описание<textarea rows="3" name={lang+'_description'}>{post?.description}</textarea></label>
+            <div class="pair">
+              <label>Категория<input name={lang+'_category'} value={post?.category} /></label>
+              <label>Минут чтения<input type="number" min="1" max="99" name={lang+'_minutes'} value={post?.reading.split(' ')[0] ?? 2} /></label>
+            </div>
+            <h2>Разделы статьи</h2>
+            <small>Пустая строка разделяет абзацы. Одиночный перенос сохраняет строки табулатуры.</small>
+            <div class="sections">
+              {sections.map((s,i) => (
+                <fieldset>
+                  <div class="between">
+                    <strong>Раздел {i+1}</strong>
+                    <div class="buttons">
+                      <button type="button" data-move="up" aria-label="Поднять раздел">↑</button>
+                      <button type="button" data-move="down" aria-label="Опустить раздел">↓</button>
+                      <button type="button" data-move="remove">Удалить</button>
+                    </div>
+                  </div>
+                  <input aria-label="Подзаголовок" name={lang+'_heading'} value={s.heading} placeholder="Подзаголовок" />
+                  <textarea rows="7" aria-label="Текст раздела" name={lang+'_text'} placeholder="Текст раздела">{s.paragraphs.join('\n\n')}</textarea>
+                </fieldset>
+              ))}
+            </div>
+            <button type="button" class="btn add">＋ Добавить раздел</button>
+          </section>
+        );
+      })}
+    </div>
+    <aside>
+      <div class="panel">
+        <h2>Обложка</h2>
+        <img id="cover" src={covers.get(copy?.cover ?? 'hero-1')} alt="Выбранная обложка" />
+        <details>
+          <summary>Сменить фото</summary>
+          <div class="gallery">
+            {Array.from(covers).map(([name,url]) => (
+              <label>
+                <input type="radio" name="cover" value={name} checked={(copy?.cover ?? 'hero-1') === name} />
+                <img src={url} alt={name} />
+              </label>
+            ))}
+          </div>
+        </details>
+      </div>
+      <div class="panel">
+        <h2>Аккорды</h2>
+        <small>Выбранные аппликатуры появятся в обеих версиях статьи.</small>
+        <div class="chips">
+          {Object.keys(shapes).map(name => (
+            <label><input type="checkbox" name="chords" value={name} checked={copy?.content.chords?.some(c=>c===name)} /><span>{name}</span></label>
+          ))}
+        </div>
+      </div>
+      {row?.published && <div class="panel">
+        <h2>Публикация</h2>
+        <p><a href={'/ru/blog/'+row.ru_slug+'/'} target="_blank">RU ↗</a> · <a href={'/blog/'+row.en_slug+'/'} target="_blank">EN ↗</a></p>
+        <small>Черновик не меняет текст на сайте. Обновление публикует обе версии.</small>
+        <button class="danger" name="action" value="unpublish">Снять с публикации</button>
+      </div>}
+    </aside>
+  </div>
+  <dialog>
+    <div class="between"><strong>Предпросмотр</strong><button class="btn" type="button">Закрыть</button></div>
+    <article></article>
+  </dialog>
+</form>
+<script>
+  import '../../scripts/editor';
+</script>
