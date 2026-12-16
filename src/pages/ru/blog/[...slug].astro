@@ -1,0 +1,10 @@
+---
+export const prerender = true;
+import Blog from '../../../components/Blog.astro';
+import { blogPaths } from '../../../content/blog';
+
+export function getStaticPaths() {
+  return blogPaths('ru');
+}
+---
+<Blog lang="ru" {...Astro.props} />

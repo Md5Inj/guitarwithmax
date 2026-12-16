@@ -11,15 +11,16 @@ import '../styles/global.css';
 
 interface Props {
   t: Dictionary;
-  page?: { slug: string; title: string; description: string };
+  page?: { slug: string; alternateSlug?: string; title: string; description: string };
 }
 const { t, page } = Astro.props;
 const slug = page ? `${page.slug}/` : '';
 const title = page ? `${page.title} | ${site.brand}` : t.meta.title;
 const description = page ? page.description : t.meta.description;
 const pageUrl = site.url + t.path + slug;
-const enUrl = `${site.url}/${slug}`;
-const ruUrl = `${site.url}/ru/${slug}`;
+const alternate = page?.alternateSlug ? page.alternateSlug + '/' : slug;
+const enUrl = t.lang === 'en' ? pageUrl : site.url + '/' + alternate;
+const ruUrl = t.lang === 'ru' ? pageUrl : site.url + '/ru/' + alternate;
 const ogImage = site.url + site.ogImage;
 const fonts = [latinFont, cyrillicFont];
 
@@ -81,9 +82,9 @@ const jsonLd = {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
-<Header t={t} slug={slug} />
+<Header t={t} slug={alternate} />
 <slot />
-<Footer t={t} slug={slug} />
+<Footer t={t} slug={alternate} />
 {!page && <BookingEmbed />}
 <Consent t={t} />
 </body>
