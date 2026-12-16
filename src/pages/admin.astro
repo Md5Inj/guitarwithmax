@@ -4,7 +4,6 @@ import { authenticate } from '../server/auth';
 import { save, readCopy, type EditorRow } from '../server/editor';
 import Library from '../components/admin/Library.astro';
 import Editor from '../components/admin/Editor.astro';
-import stage from '../assets/photos/hero-stage.webp?url';
 import '../styles/global.css';
 import '../styles/admin.css';
 
@@ -67,7 +66,6 @@ const title = !user ? 'Вход' : account ? 'Профиль' : id ? 'Редак
           <label>Пароль<input name="password" type="password" required autocomplete="current-password" /></label>
           <button class="btn primary" name="action" value="login">Войти</button>
         </form>
-        <img src={stage} alt="" />
       </div>
     ) : account ? (
       <form class="panel profile" method="post">
