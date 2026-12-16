@@ -1,0 +1,45 @@
+---
+import { site, type Lang } from '../config/site';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const ru = Astro.props.lang === 'ru';
+---
+<section class="article-contact" aria-labelledby="contact-title">
+  <svg class="strings" viewBox="0 0 220 230" fill="none" aria-hidden="true">
+    {Array.from({ length: 6 }, (_, i) => (
+      <path d={`M${70+i*26} -5 C${-28+i*24} 92 ${230-i*21} 120 ${34+i*29} 246`} stroke="currentColor" />
+    ))}
+  </svg>
+  <h2 id="contact-title">{ru ? 'Остались вопросы?' : 'Still have questions?'}</h2>
+  <p>{ru ? 'Напишите мне в Telegram или на почту.' : 'Message me on Telegram or send me an email.'}</p>
+  <div class="links">
+    <a href={site.contacts.telegram} target="_blank" rel="noopener noreferrer">
+      <Icon name="telegram" />Telegram
+    </a>
+    <a href={'mailto:' + site.contacts.email}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+      </svg>
+      {ru ? 'Электронная почта' : 'Email'}
+    </a>
+  </div>
+</section>
+<style>
+  .article-contact {
+    position:relative; isolation:isolate; overflow:hidden; margin-top:3rem;
+    padding:clamp(1.25rem,5vw,2.25rem); border:1px solid #ffffff24; border-radius:1.4rem;
+    background:linear-gradient(115deg,#191a32 10%,#1c2a59 62%,#204caa);
+  }
+  .strings { position:absolute; z-index:-1; right:-2rem; top:0; height:100%; color:#91caff59 }
+  h2 { font-size:clamp(1.5rem,4vw,2rem); font-weight:600; line-height:1.2; letter-spacing:-.03em }
+  p { color:#dce4fb; margin-top:.6rem; line-height:1.5 }
+  .links { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem }
+  a { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; border-radius:2rem;
+    min-height:3rem; padding:.6rem 1.25rem; font-weight:550; border:1px solid #ffffff59; color:white; background:#1b2449 }
+  a:first-child { color:#132962; background:white }
+  a:hover { background:#314785 }
+  a:first-child:hover { background:#d9ebff }
+  a :global(svg) { width:1.25rem; height:1.25rem }
+  @media(max-width:540px) { a { width:100% } .strings { opacity:.35 } }
+</style>

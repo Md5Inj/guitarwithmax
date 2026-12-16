@@ -4,6 +4,7 @@ import { site, type Lang } from '../config/site';
 import { renderMarkdown } from '../content/markdown';
 import '../styles/markdown.css';
 import ChordGuide from './ChordGuide.astro';
+import ArticleContact from './ArticleContact.astro';
 import Base from '../layouts/Base.astro';
 import en from '../i18n/en';
 import ru from '../i18n/ru';
@@ -88,6 +89,7 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
             ))}
           </section>
         ))}
+        {article?.slugs.en === 'how-to-start-learning-guitar' && <ArticleContact lang={lang} />}
         <a class="mt-12 inline-block text-sky hover:underline" href={pageUrl(current)}>← {lang === 'ru' ? 'Все статьи' : 'All articles'}</a>
       </article>
     ) : (
