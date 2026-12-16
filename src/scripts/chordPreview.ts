@@ -1,31 +1,35 @@
-import { Extension } from '@tiptap/core';
-import { Plugin } from '@tiptap/pm/state';
-import { Decoration, DecorationSet } from '@tiptap/pm/view';
-import { diagrams } from '../content/fingerings';
+import { Node } from '@tiptap/core';
+import { renderMarkdown } from '../content/markdown';
 
-// Widgets stay outside the editable document and its Markdown serialization.
-export const chordPreview = Extension.create({
+// Keep a chord group selectable and deletable as one block, with no hidden cells.
+export const chordPreview = Node.create({
   name: 'chordPreview',
-  addProseMirrorPlugins() {
-    return [new Plugin({
-      props: {
-        decorations({doc}) {
-          const widgets:Decoration[] = [];
-          doc.descendants((node,pos) => {
-            if (node.type.name !== 'table') return;
-            const rows = node.content.content.map(row =>
-              row.content.content.map(cell => cell.textContent.trim()));
-            const html = diagrams(rows);
-            if (html) widgets.push(Decoration.widget(pos+node.nodeSize, () => {
-              const preview = document.createElement('div');
-              preview.innerHTML = html;
-              return preview;
-            }, {key:html, side:-1}));
-            return false;
-          });
-          return DecorationSet.create(doc,widgets);
-        },
+  group: 'block',
+  atom: true,
+  addAttributes() {
+    return {
+      source: {
+        default: '',
+        parseHTML: element => element.getAttribute('data-chord-source'),
       },
-    })];
+    };
   },
+  parseHTML: () => [{ tag: 'div[data-chord-source]' }],
+  renderHTML({ node }) {
+    return ['div', { 'data-chord-source': node.attrs.source }];
+  },
+  addNodeView() {
+    return ({ node, editor, getPos }) => {
+      const dom = document.createElement('div');
+      dom.innerHTML = renderMarkdown(node.attrs.source, 'diagrams');
+      dom.onmousedown = event => {
+        const pos = getPos();
+        if (event.button !== 0 || pos === undefined) return;
+        event.preventDefault();
+        editor.chain().focus().setNodeSelection(pos).run();
+      };
+      return { dom };
+    };
+  },
+  renderMarkdown: node => node.attrs?.source ?? '',
 });
