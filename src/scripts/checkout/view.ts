@@ -9,6 +9,7 @@ export function checkoutView(language: string) {
 
   const pay = element<HTMLButtonElement>('pay');
   const dialog = document.querySelector<HTMLDialogElement>('[data-flow]')!;
+  const testMode = dialog.dataset.mode !== 'live';
   const title = element('flow-title');
   const message = element('message');
   const pending = element('pending');
@@ -84,7 +85,10 @@ export function checkoutView(language: string) {
     pending.hidden = true;
     schedule.hidden = true;
     title.textContent = complete ? tr('Все уроки записаны', 'All lessons booked') : tr('Запись на уроки', 'Schedule your lessons');
-    message.textContent = tr('Тестовая оплата подтверждена. Записано ', 'Test payment approved. Booked ') + confirmed.length + ' / ' + progress.total;
+    message.textContent = tr(
+      testMode ? 'Тестовая оплата подтверждена. Записано ' : 'Оплата подтверждена. Записано ',
+      testMode ? 'Test payment approved. Booked ' : 'Payment approved. Booked ',
+    ) + confirmed.length + ' / ' + progress.total;
     list.replaceChildren(...confirmed.map(row => {
       const item = document.createElement('li');
       const start = new Date(row.start);
@@ -99,7 +103,10 @@ export function checkoutView(language: string) {
     } else if (confirmed.length < progress.bookings.length) {
       message.textContent = tr('Запись проверяется. Проверьте приглашение в почте.', 'Booking pending. Check your email for an invitation.');
     } else if (progress.calendarStatus === 'notConfigured') {
-      message.textContent = tr('Оплата подтверждена. Календарь пока не настроен.', 'Payment approved. The calendar is not configured yet.');
+      message.textContent += tr(
+        '. Существующие записи сохранены. Выбор времени для оставшихся уроков пока недоступен.',
+        '. Your existing bookings are saved. Scheduling the remaining lessons is currently unavailable.',
+      );
     } else if (!progress.calLink) {
       message.textContent = tr('Cal.com готовит или проверяет запись…', 'Cal.com is preparing or verifying your booking…');
     } else {

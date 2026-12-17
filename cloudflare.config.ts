@@ -11,6 +11,10 @@ export default defineConfig({
 		env: {
 			ASSETS: bindings.assets(),
 			BLOG: bindings.d1({ id: "4e7c0e81-7ebd-4d8a-ab13-1d58a10de035" }),
+			FLITT_MODE: bindings.secret(),
+			FLITT_MERCHANT_ID: bindings.text('4060589'),
+			FLITT_PAYMENT_KEY: bindings.secret(),
+			CAL_API_KEY: bindings.secret(),
 		},
 		observability: {
 			enabled: true,
