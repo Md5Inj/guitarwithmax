@@ -1,4 +1,5 @@
 ---
+import { site } from '../config/site';
 import { db } from '../content/blog';
 import { authenticate } from '../server/auth';
 import { save, readCopy, type EditorRow } from '../server/editor';
@@ -55,7 +56,7 @@ const title = !user ? 'Вход' : account ? 'Профиль' : id ? 'Редак
       {user && <nav>
         <a href="/admin/" aria-current={!account ? 'page' : undefined}>Статьи</a>
         <a href="?account" aria-current={account ? 'page' : undefined}>Профиль</a>
-        <a href="/ru/blog/" target="_blank" rel="noopener">Блог ↗</a>
+        {site.blogEnabled ? <a href="/ru/blog/" target="_blank" rel="noopener">Блог ↗</a> : <span>Блог временно отключён</span>}
         <form method="post"><button name="action" value="logout">Выйти</button></form>
       </nav>}
     </div>

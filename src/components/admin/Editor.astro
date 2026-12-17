@@ -1,4 +1,5 @@
 ---
+import { site } from '../../config/site';
 import { covers } from '../../content/blog';
 import { editorText } from '../../content/legacy';
 import '../../styles/markdown.css';
@@ -92,7 +93,7 @@ const languages = ['ru', 'en'] as const;
       </div>
       {row?.published && <div class="panel">
         <h2>Публикация</h2>
-        <p><a href={'/ru/blog/'+row.ru_slug+'/'} target="_blank">RU ↗</a> · <a href={'/blog/'+row.en_slug+'/'} target="_blank">EN ↗</a></p>
+        {site.blogEnabled && <p><a href={'/ru/blog/'+row.ru_slug+'/'} target="_blank">RU ↗</a> · <a href={'/blog/'+row.en_slug+'/'} target="_blank">EN ↗</a></p>}
         <small>Черновик не меняет текст на сайте. Обновление публикует обе версии.</small>
         <button class="danger" name="action" value="unpublish">Снять с публикации</button>
       </div>}

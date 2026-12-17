@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import type { Lang } from '../config/site';
+import { site, type Lang } from '../config/site';
 import type { shapes } from './chords';
 
 export const db = env.BLOG;
@@ -35,6 +35,15 @@ function decode(row: Row) {
     slugs: { en: row.en_slug, ru: row.ru_slug },
     modified: row.modified,
   };
+}
+
+export function blogUnavailable(lang: Lang) {
+  if (site.blogEnabled) return;
+  const ru = lang === 'ru';
+  return new Response(ru ? 'Блог временно недоступен.' : 'The blog is temporarily unavailable.', {
+    status: 503,
+    headers: { 'Retry-After': '86400', 'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8' },
+  });
 }
 
 export async function loadBlog(lang: Lang, slug = '') {

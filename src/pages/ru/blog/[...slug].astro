@@ -1,7 +1,9 @@
 ---
 import Blog from '../../../components/Blog.astro';
-import { loadBlog } from '../../../content/blog';
+import { blogUnavailable, loadBlog } from '../../../content/blog';
 
+const paused = blogUnavailable('ru');
+if (paused) return paused;
 const data = await loadBlog('ru', Astro.params.slug);
 if (!data) return new Response('404', { status: 404 });
 ---
