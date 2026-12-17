@@ -31,6 +31,7 @@ export function startCheckout(pay:HTMLButtonElement, selected:()=>HTMLInputEleme
     list.replaceChildren();
     schedule.hidden=leave.hidden=check.hidden=pending.hidden=true;
     if(!dialog.open) dialog.showModal();
+    document.body.classList.add('overflow-hidden');
     if(active){
       if(new URL(active.checkout).origin==='https://pay.flitt.com') resume.href=active.checkout;
       pending.hidden=leave.hidden=check.hidden=false;
@@ -41,6 +42,7 @@ export function startCheckout(pay:HTMLButtonElement, selected:()=>HTMLInputEleme
     clearTimeout(timer);
     calendar.replaceChildren();
     dialog.close();
+    document.body.classList.remove('overflow-hidden');
     pay.hidden=pay.disabled=Boolean(active);
     continueOrder.hidden=!active;
     document.querySelectorAll<HTMLInputElement>('input[name=plan]').forEach(input=>input.disabled=Boolean(active));
@@ -179,3 +181,36 @@ export function startCheckout(pay:HTMLButtonElement, selected:()=>HTMLInputEleme
     resumeOrder();
   });
 }
+
+const pay = document.querySelector<HTMLButtonElement>('#pay')!;
+const status = document.getElementById('status')!;
+const plans = Array.from(document.querySelectorAll<HTMLInputElement>('input[name=plan]'));
+const selected = () => plans.find(input => input.checked)!;
+const storageKey = 'flitt-test-order';
+const isRussian = document.documentElement.lang === 'ru';
+
+function updateOrderSummary() {
+  const { title, count, price } = selected().dataset;
+  const subtotal = Number(count) * Number(plans[0].dataset.price);
+  const discount = subtotal - Number(price);
+
+  document.getElementById('title')!.textContent = title!;
+  document.getElementById('duration')!.textContent = count + ' × 60 ' + (isRussian ? 'мин' : 'min');
+  document.getElementById('subtotal')!.textContent = '$' + subtotal;
+  document.querySelector<HTMLElement>('[data-discount]')!.hidden = discount === 0;
+  document.getElementById('discount')!.textContent = '−$' + discount;
+
+  for (const id of ['price', 'pay-price']) {
+    document.getElementById(id)!.textContent = '$' + price;
+  }
+  status.textContent = '';
+}
+
+for (const input of plans) {
+  input.addEventListener('change', () => {
+    sessionStorage.setItem(storageKey, input.value);
+    updateOrderSummary();
+  });
+}
+
+startCheckout(pay, selected, status, updateOrderSummary, storageKey);
