@@ -60,7 +60,7 @@ export const POST: APIRoute = async ({ url, request }) => {
 
       const total = plan === 'pass8' ? 8 : plan === 'pass4' ? 4 : 1;
       const key = bindings.CAL_API_KEY;
-      const calendar = key ? calCalendar(site.booking.paidEventId, key) : null;
+      const calendar = key ? calCalendar(site.booking.paidEventId, key, site.booking.paid) : null;
       const progress = await schedule(await d1BookingStore(env.BLOG), calendar, data.order, total, data.bookingUid);
       return Response.json(progress);
     }
