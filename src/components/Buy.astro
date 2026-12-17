@@ -48,6 +48,13 @@ const button = 'w-full cursor-pointer rounded-xl bg-stage p-4 font-[550] text-wh
             </label>
           })}
         </fieldset>
+        <p class="mt-6 text-[15px] text-muted">
+          {ru ? 'Впервые у меня?' : 'New here?'}{' '}
+          <a class="text-[#a5c9ff] hover:underline" href={'https://cal.com/'+site.booking.free}>
+            {ru ? 'Записаться на бесплатные 30 минут' : 'Book a free 30-minute lesson'}{' '}
+            <svg class="inline-block size-3.5 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </p>
       </div>
       <aside class="rounded-[20px] border border-line bg-[#1c1c2b] p-[clamp(22px,2.4vw,34px)] shadow-[0_12px_40px_#0002]">
         <h2 class={sectionTitle}>{ru ? 'Ваш заказ' : 'Order summary'}</h2>
