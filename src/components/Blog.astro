@@ -89,7 +89,7 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
             ))}
           </section>
         ))}
-        {article?.slugs.en === 'how-to-start-learning-guitar' && <ArticleContact lang={lang} />}
+        <ArticleContact t={t} />
         <a class="mt-12 inline-block text-sky hover:underline" href={pageUrl(current)}>← {lang === 'ru' ? 'Все статьи' : 'All articles'}</a>
       </article>
     ) : (
