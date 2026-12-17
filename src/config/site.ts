@@ -1,5 +1,5 @@
 export const site = {
-  blogEnabled: false,
+  blogEnabled: true,
   url: 'https://guitarwithmax.com',
   brand: 'GuitarWithMax',
   owner: 'Maksim Ramashka',
