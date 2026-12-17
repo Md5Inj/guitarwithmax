@@ -85,7 +85,7 @@ function startCheckout(view: CheckoutView, store: OrderStore, gateway: CheckoutG
       tab?.close();
       active = null;
       close();
-      status.textContent = tr('Не удалось открыть Flitt. Попробуйте ещё раз.', 'Could not open Flitt. Try again.');
+      view.showError(tr('Не удалось открыть Flitt. Попробуйте ещё раз.', 'Could not open Flitt. Try again.'));
     }
   };
 

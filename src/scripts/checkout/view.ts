@@ -20,6 +20,8 @@ export function checkoutView(language: string) {
   const calendar = element('calendar');
   const list = element('bookings');
   const status = element('status');
+  const toast = element('checkout-toast');
+  let toastTimer = 0;
   const plans = Array.from(document.querySelectorAll<HTMLInputElement>('input[name=plan]'));
   const selected = () => plans.find(input => input.checked)!;
   const day = new Intl.DateTimeFormat(language, { weekday: 'short', day: 'numeric', month: 'short' });
@@ -130,6 +132,11 @@ export function checkoutView(language: string) {
   return {
     pay, continueOrder, leave, check, plans, selected, status, tr,
     setPlan, updateSummary, showPending, showProgress, close, showCalendarError,
+    showError(text: string) {
+      window.clearTimeout(toastTimer);
+      toast.replaceChildren(text);
+      toastTimer = window.setTimeout(() => toast.replaceChildren(), 8000);
+    },
     isOpen: () => dialog.open,
     calendarOpen: () => !schedule.hidden,
     verifyingBooking() {

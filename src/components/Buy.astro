@@ -70,6 +70,7 @@ const button = 'w-full cursor-pointer rounded-xl bg-stage p-4 font-[550] text-wh
     <section class="mt-12 border-t border-line pt-9" id="payment-help" aria-labelledby="social-title">
       <SocialContacts social={t.social} title={ru ? 'Если у вас возникли вопросы или вам не подходят предложенные способы оплаты, напишите мне.' : 'If you have any questions or the available payment methods don’t work for you, please get in touch.'} />
     </section>
+    <div id="checkout-toast" role="alert" class="fixed top-20 right-4 z-[100] max-w-[min(24rem,calc(100vw-2rem))] empty:hidden rounded-xl border border-red-400/40 bg-[#2b1d29] px-4 py-3 text-white shadow-lg"></div>
     <dialog class="m-auto max-h-[90dvh] w-[min(94vw,520px)] overflow-auto rounded-[20px] border border-line bg-[#1b1b2c] p-[clamp(20px,4vw,32px)] text-white backdrop:bg-[#090915cf] backdrop:backdrop-blur-md [&:has(#schedule:not([hidden]))]:w-[min(96vw,1140px)]" aria-labelledby="flow-title" data-flow>
       <h2 id="flow-title" class="mb-2.5 text-[22px] font-[550] leading-tight tracking-[-.02em]"></h2>
       <p role="status" id="message" class="text-[#c7c9dc]"></p>
