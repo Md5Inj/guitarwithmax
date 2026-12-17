@@ -28,7 +28,7 @@ const button = 'w-full cursor-pointer rounded-xl bg-stage p-4 font-[550] text-wh
     <a class="text-[15px] text-[#a5c9ff] hover:underline" href={t.path+'#prices'}>← {ru ? 'К ценам' : 'Back to prices'}</a>
     <div class="mt-[18px] mb-9 flex flex-wrap items-center gap-3.5 max-[820px]:mb-[25px]">
       <h1 class="text-[clamp(32px,4vw,48px)] font-[550]">{ru ? 'Оформление заказа' : 'Checkout'}</h1>
-      <span class:list={["rounded-[7px] px-2.5 py-1 text-[13px] font-medium", live ? "bg-[#67dfbb15] text-[#8fe2c9]" : "bg-[#fec05c14] text-[#f6cb83]"]}>{live ? (ru ? 'Защищённая оплата через Flitt' : 'Secure payment via Flitt') : disabled ? (ru ? 'Приём оплаты скоро начнётся' : 'Payments opening soon') : (ru ? 'Тестовый режим' : 'Test mode')}</span>
+      {(live || disabled) && <span class:list={["rounded-[7px] px-2.5 py-1 text-[13px] font-medium", live ? "bg-[#67dfbb15] text-[#8fe2c9]" : "bg-[#fec05c14] text-[#f6cb83]"]}>{live ? (ru ? 'Защищённая оплата через Flitt' : 'Secure payment via Flitt') : (ru ? 'Приём оплаты скоро начнётся' : 'Payments opening soon')}</span>}
     </div>
     <div class="grid grid-cols-[1.32fr_1fr] items-start gap-[clamp(36px,6vw,88px)] max-[820px]:grid-cols-1 max-[820px]:gap-[26px]">
       <div>
