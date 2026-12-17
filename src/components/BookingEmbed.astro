@@ -1,7 +1,7 @@
 ---
 import { site } from '../config/site';
 ---
-<script is:inline define:vars={{ origin: site.booking.origin }}>
+<script is:inline define:vars={{ origin: site.booking.origin, paidLink: site.booking.paid }}>
   // Cal.com sets cookies, so it loads only when someone reaches for the booking button.
   let started = false, ready = false, failed = false, pending = null;
   const linkOf = (e) => e.target instanceof Element && e.target.closest('[data-cal-link]');
@@ -12,6 +12,7 @@ import { site } from '../config/site';
     if (ready || failed) return;
     failed = true;
     done();
+    document.dispatchEvent(new Event('calendar-unavailable'));
     if (pending) location.href = pending.href;
   };
 
@@ -48,13 +49,7 @@ import { site } from '../config/site';
         p(cal, ar);
       };
     })(window, origin + '/embed/embed.js', 'init');
-    Cal('init', 'free-lesson', { origin });
-    Cal.ns['free-lesson']('ui', {
-      theme: 'dark',
-      cssVarsPerTheme: { dark: { 'cal-brand': '#1845c0' } },
-      hideEventTypeDetails: false,
-      layout: 'month_view',
-    });
+    initCalendar('free-lesson');
     let booked = false;
     ['bookingSuccessful', 'bookingSuccessfulV2'].forEach((action) => Cal.ns['free-lesson']('on', {
       action,
@@ -65,6 +60,38 @@ import { site } from '../config/site';
       },
     }));
   }
+  function initCalendar(namespace) {
+    Cal('init', namespace, { origin });
+    Cal.ns[namespace]('ui', {
+      theme: 'dark',
+      cssVarsPerTheme: { dark: { 'cal-brand': '#1845c0' } },
+      hideEventTypeDetails: false,
+      layout: 'month_view',
+    });
+  }
+
+  let sequence = 0;
+  document.addEventListener('open-paid-calendar', ({detail:element}) => {
+    loadCal();
+    if (failed) {
+      document.dispatchEvent(new Event('calendar-unavailable'));
+      return;
+    }
+    const namespace = 'paid-lesson-' + ++sequence;
+    initCalendar(namespace);
+    const api = Cal.ns[namespace];
+    const current = () => element.isConnected && namespace === 'paid-lesson-' + sequence;
+    api('on', { action:'bookingSuccessfulV2', callback:({detail}) => {
+      if (current() && detail.data.uid) {
+        document.dispatchEvent(new CustomEvent('paid-lesson-booked', {detail:detail.data.uid}));
+      }
+    }});
+    api('on', {action:'linkFailed', callback:() => {
+      if (current()) document.dispatchEvent(new Event('calendar-unavailable'));
+    }});
+    api('inline', {elementOrSelector:element, calLink:paidLink,
+      config:{theme:'dark',layout:'month_view',language:document.documentElement.lang}});
+  });
   document.addEventListener('pointerover', (e) => { if (linkOf(e)) loadCal(); });
   document.addEventListener(
     'click',
