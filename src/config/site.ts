@@ -19,6 +19,8 @@ export const site = {
   booking: {
     origin: 'https://app.cal.com',
     free: 'maxim-romashko-ud3tnl/free-lesson',
+    paid: 'maxim-romashko-ud3tnl/guitar-lesson',
+    paidEventId: 8324883,
   },
   offers: { first: 0, single: 30, pass4: 110, pass8: 210 },
 } as const;

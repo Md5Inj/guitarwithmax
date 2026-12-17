@@ -12,6 +12,7 @@ const n = t.nav;
 const { telegram, instagram, whatsapp } = site.contacts;
 const menu = [
   ['#prices', n.prices],
+  ...(import.meta.env.DEV ? [['buy/', t.lang === 'ru' ? 'Купить уроки' : 'Buy lessons']] : []),
   ['#how', n.how],
   ['#lesson', n.lesson],
   ['#about', n.about],

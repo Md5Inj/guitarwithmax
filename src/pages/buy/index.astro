@@ -1,0 +1,10 @@
+---
+import { env } from 'cloudflare:workers';
+import Buy from '../../components/Buy.astro';
+import t from '../../i18n/en';
+
+export const prerender = false;
+const mode = (env as Env & { FLITT_MODE?: string }).FLITT_MODE;
+const checkoutMode = mode === 'test' || mode === 'live' ? mode : 'disabled';
+---
+<Buy t={t} mode={checkoutMode} />
