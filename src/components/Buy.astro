@@ -45,12 +45,6 @@ const button = 'w-full cursor-pointer rounded-xl bg-stage p-4 font-[550] text-wh
             </label>
           })}
         </fieldset>
-        <div class={card}>
-          <svg class="shrink-0 text-[#9cbcfb]" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg>
-          <div>{ru ? 'Оплата через Flitt' : 'Payment via Flitt'}
-            <small class={detail}>{disabled ? (ru ? 'Страница заказа готова. Приём оплаты включится после активации аккаунта Flitt.' : 'Checkout is ready. Payments will open after the Flitt account is activated.') : ru ? 'Выберите доступный способ оплаты на защищённой странице Flitt. Она откроется в новой вкладке.' : 'Choose an available payment method on Flitt’s secure checkout page. It opens in a new tab.'}</small>
-          </div>
-        </div>
         <p class="mt-6 text-[15px] text-muted">{ru ? 'Впервые у меня?' : 'New here?'} <a class="text-[#a5c9ff] hover:underline" href={'https://cal.com/'+site.booking.free}>{ru ? 'Записаться на бесплатные 30 минут' : 'Book a free 30-minute lesson'} ↗</a></p>
       </div>
       <aside class="rounded-[20px] border border-line bg-[#1c1c2b] p-[clamp(22px,2.4vw,34px)] shadow-[0_12px_40px_#0002]">
