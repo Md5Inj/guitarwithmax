@@ -94,6 +94,12 @@ function startCheckout(view: CheckoutView, store: OrderStore, gateway: CheckoutG
   continueOrder.onclick = () => { if (!resume()) close(); };
   window.addEventListener('focus', () => { if (!paid) void refresh(); });
   window.addEventListener('pageshow', () => {
+    const bookingUid = new URLSearchParams(location.search).get('bookingUid');
+    const restored = store.restore();
+    if (bookingUid && restored && /^[a-zA-Z0-9_-]{1,128}$/.test(bookingUid)) {
+      store.rememberBooking(restored.order, bookingUid);
+      history.replaceState(null, '', location.pathname);
+    }
     const requested = new URLSearchParams(location.search).get('plan');
     view.setPlan(store.restore()?.plan ?? requested ?? store.selectedPlan());
     store.selectPlan(view.selected().value);
@@ -107,17 +113,6 @@ function startCheckout(view: CheckoutView, store: OrderStore, gateway: CheckoutG
     });
   }
 
-  document.addEventListener('calendar-unavailable', () => {
-    if (paid && view.isOpen()) view.showCalendarError('Не удалось загрузить Cal.com. Повторите проверку.', 'Unable to load Cal.com. Please retry.');
-  });
-  document.addEventListener('paid-lesson-booked', event => {
-    if (!active || busy || !paid || !view.isOpen() || !view.calendarOpen()) return;
-    const uid = (event as CustomEvent<string>).detail;
-    if (!uid) return;
-    store.rememberBooking(active.order, uid);
-    view.verifyingBooking();
-    void refresh();
-  });
 }
 
 const language = document.documentElement.lang;

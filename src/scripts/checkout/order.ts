@@ -1,4 +1,4 @@
-export type Order = { plan: string; order: string; checkout: string };
+export type Order = { plan: string; order: string; checkout: string; lang?: string };
 export type Progress = {
   status: string;
   total: number;
@@ -67,7 +67,7 @@ export function browserOrderStore(key: string) {
         const draft = read<Attempt>(attemptKey) ?? { plan, attempt: crypto.randomUUID().replaceAll('-', '') };
         localStorage.setItem(attemptKey, JSON.stringify(draft));
         const result = await gateway.create(draft);
-        const order: Order = { ...result, plan: draft.plan };
+        const order: Order = { ...result, plan: draft.plan, lang: document.documentElement.lang };
         localStorage.setItem(activeKey, JSON.stringify(order));
         return { order, created: true };
       });

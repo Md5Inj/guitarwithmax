@@ -85,8 +85,8 @@ const button = 'w-full cursor-pointer rounded-xl bg-stage p-4 font-[550] text-wh
       </div>
       <ol id="bookings" class="[&_li]:mt-1.5 [&_li]:text-[15px] [&_li]:text-[#8fe2c9]"></ol>
       <div id="schedule" class="mt-4" hidden>
-        <small class:list={["block text-[15px]", live ? "text-[#c7c9dc]" : "text-[#ffd089]"]}>{live ? (ru ? 'Выберите дату и время для каждого оплаченного урока в календаре ниже.' : 'Choose a date and time for each paid lesson in the calendar below.') : (ru ? 'Оплата тестовая. Подтверждение в Cal.com создаст настоящую встречу.' : 'Payment is simulated. Confirming in Cal.com creates a real meeting.')}</small>
-        <div id="calendar" class="mt-3 min-h-[380px] [&_iframe]:min-h-[520px] [&_iframe]:w-full"></div>
+        <small class:list={["block text-[15px]", live ? "text-[#c7c9dc]" : "text-[#ffd089]"]}>{live ? (ru ? 'Для каждого урока откроется защищённая одноразовая ссылка Cal.com.' : 'A secure, single-use Cal.com link will open for each lesson.') : (ru ? 'Оплата тестовая. Бронирование в Cal.com создаст настоящую встречу.' : 'Payment is simulated. Booking in Cal.com creates a real meeting.')}</small>
+        <a id="open-calendar" class="mt-4 flex w-full items-center justify-center rounded-xl bg-stage p-4 text-center font-[550] text-white hover:bg-stage-hover" target="_self" rel="noreferrer" hidden>{ru ? 'Выбрать время в Cal.com ↗' : 'Choose a time in Cal.com ↗'}</a>
       </div>
       <button id="check" class="mt-4 w-full cursor-pointer rounded-xl bg-white/10 p-4 font-[550] text-white hover:bg-white/15 disabled:opacity-60" hidden>{ru?'Проверить статус':'Check status'}</button>
       <button id="leave" class="mt-4 w-full cursor-pointer rounded-xl p-2 text-[#bcd3ff] hover:bg-white/5 disabled:opacity-60" hidden></button>

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import t from '../../i18n/en';
+---
+<Base t={t} page={{ slug: 'buy/booking-return', title: 'Booking confirmed', description: 'Returning to checkout.', noindex: true }}>
+  <main class="mx-auto min-h-[55vh] w-[min(1090px,91%)] py-24 text-center">
+    <h1 class="text-3xl font-semibold">Booking confirmed</h1>
+    <p class="mt-4 text-muted">Returning to your order…</p>
+    <a class="mt-6 inline-block text-[#a5c9ff] underline" href="/buy/">Return to checkout</a>
+  </main>
+  <script src="../../scripts/bookingReturn.ts"></script>
+</Base>
