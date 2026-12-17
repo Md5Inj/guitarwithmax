@@ -9,7 +9,6 @@ export function checkoutView(language: string) {
 
   const pay = element<HTMLButtonElement>('pay');
   const dialog = document.querySelector<HTMLDialogElement>('[data-flow]')!;
-  const testMode = dialog.dataset.mode !== 'live';
   const title = element('flow-title');
   const message = element('message');
   const pending = element('pending');
@@ -85,10 +84,7 @@ export function checkoutView(language: string) {
     pending.hidden = true;
     schedule.hidden = true;
     title.textContent = complete ? tr('Все уроки записаны', 'All lessons booked') : tr('Запись на уроки', 'Schedule your lessons');
-    message.textContent = tr(
-      testMode ? 'Тестовая оплата подтверждена. Записано ' : 'Оплата подтверждена. Записано ',
-      testMode ? 'Test payment approved. Booked ' : 'Payment approved. Booked ',
-    ) + confirmed.length + ' / ' + progress.total;
+    message.textContent = tr('Записано ', 'Booked ') + confirmed.length + ' / ' + progress.total;
     list.replaceChildren(...confirmed.map(row => {
       const item = document.createElement('li');
       const start = new Date(row.start);
