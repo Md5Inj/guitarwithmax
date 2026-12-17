@@ -3,11 +3,11 @@ import Icon from './Icon.astro';
 import { site } from '../config/site';
 import type { Dictionary } from '../i18n/en';
 
-interface Props { social: Dictionary['social']; title?: string; compact?: boolean }
-const { social, title = social.title, compact = false } = Astro.props;
+interface Props { social: Dictionary['social']; title?: string; stacked?: boolean }
+const { social, title = social.title, stacked = false } = Astro.props;
 ---
 <h2 id="social-title" class="text-[clamp(1.75rem,3vw,2.5rem)]">{title}</h2>
-<ul class:list={['mt-5 gap-2 md:mt-8 md:gap-4', compact ? 'flex flex-wrap gap-3' : 'grid md:grid-cols-3']}>
+<ul class:list={['mt-5 grid gap-2 md:mt-8 md:gap-4', stacked ? 'grid-flow-col auto-cols-max overflow-x-auto' : 'md:grid-cols-3']}>
   {[
     { href: site.contacts.telegram, label: 'Telegram', sub: '@maksimramashka_old', icon: 'telegram', badge: 'bg-[#2aabee]' },
     { href: site.contacts.instagram, label: 'Instagram', sub: '@maksimramashka', icon: 'instagram', badge: 'bg-[linear-gradient(45deg,#f9a825,#e1306c_50%,#833ab4)]' },
@@ -15,19 +15,19 @@ const { social, title = social.title, compact = false } = Astro.props;
   ].map((s) => (
     <li>
       <a
-        class:list={['group relative flex items-center rounded-2xl bg-surface border border-line text-ink no-underline transition-colors duration-200 hover:border-sky motion-reduce:transition-none', compact ? 'gap-1.5 px-2 py-2 text-sm sm:gap-2 sm:px-3' : 'gap-4 px-5 py-3 md:p-5']}
+        class="group relative flex items-center gap-4 px-5 py-3 md:p-5 rounded-2xl bg-surface border border-line text-ink no-underline transition-colors duration-200 hover:border-sky motion-reduce:transition-none"
         href={s.href}
         target="_blank"
         rel="noopener"
       >
-        <span class:list={['flex-none grid place-items-center rounded-full text-white', compact ? 'size-6 [&_svg]:size-3.5' : 'size-12 [&_svg]:size-[22px]', s.badge]}>
+        <span class:list={['flex-none grid place-items-center size-12 rounded-full text-white [&_svg]:size-[22px]', s.badge]}>
           <Icon name={s.icon as 'telegram' | 'instagram' | 'whatsapp'} />
         </span>
-        {compact ? <span>{s.label}</span> : <span class="grid gap-0.5 min-w-0">
+        <span class="grid gap-0.5 min-w-0">
           <span class="font-medium text-[1.1rem]">{s.label}</span>
           <span class="text-[0.95rem] text-muted truncate">{s.sub}</span>
-        </span>}
-        {!compact && <svg class="absolute right-5 top-1/2 max-md:-mt-[9px] md:top-5 size-[18px] text-muted transition-[color,transform] duration-200 group-hover:text-sky group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>}
+        </span>
+        <svg class="absolute right-5 top-1/2 max-md:-mt-[9px] md:top-5 size-[18px] text-muted transition-[color,transform] duration-200 group-hover:text-sky group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
       </a>
     </li>
   ))}
