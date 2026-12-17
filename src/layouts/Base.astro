@@ -11,7 +11,7 @@ import '../styles/global.css';
 
 interface Props {
   t: Dictionary;
-  page?: { slug: string; alternateSlug?: string; title: string; description: string };
+  page?: { noindex?: boolean; slug: string; alternateSlug?: string; title: string; description: string };
 }
 const { t, page } = Astro.props;
 const slug = page ? `${page.slug}/` : '';
@@ -61,7 +61,7 @@ const jsonLd = {
 <link rel="alternate" hreflang="ru" href={ruUrl}>
 <link rel="alternate" hreflang="x-default" href={enUrl}>
 <link rel="canonical" href={pageUrl}>
-<meta name="robots" content="index, follow">
+<meta name="robots" content={page?.noindex ? 'noindex, nofollow' : 'index, follow'}>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content={site.brand}>
 <meta property="og:title" content={title}>

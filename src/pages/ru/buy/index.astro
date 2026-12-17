@@ -1,0 +1,9 @@
+---
+import Buy from '../../../components/Buy.astro';
+import t from '../../../i18n/ru';
+
+if (!import.meta.env.DEV || !['localhost','127.0.0.1','[::1]'].includes(Astro.url.hostname)) {
+  return new Response(null, {status:404});
+}
+---
+<Buy t={t} />

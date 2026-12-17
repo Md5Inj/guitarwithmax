@@ -1,0 +1,167 @@
+---
+import SocialContacts from './SocialContacts.astro';
+import BookingEmbed from './BookingEmbed.astro';
+import Base from '../layouts/Base.astro';
+import type { Dictionary } from '../i18n/en';
+import { site } from '../config/site';
+import photo from '../assets/photos/online-lesson.webp?url';
+
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const ru = t.lang === 'ru';
+const description = ru ? 'Индивидуально с Максимом в Zoom. Каждый урок длится 60 минут.' : 'One-on-one guitar lessons with Max on Zoom. Each lesson lasts 60 minutes.';
+const plans = [
+  { id:'single', title:t.prices.items[1].title, count:1 },
+  { id:'pass4', title:ru ? '4 урока' : '4 lessons', count:4 },
+  { id:'pass8', title:ru ? '8 уроков' : '8 lessons', count:8 },
+] as const;
+---
+<Base t={t} page={{slug:'buy',title:ru ? 'Оплата уроков' : 'Buy lessons',description,noindex:true}}>
+  <main>
+    <a class="back" href={t.path+'#prices'}>← {ru ? 'К ценам' : 'Back to prices'}</a>
+    <div class="heading">
+      <h1>{ru ? 'Оформление заказа' : 'Checkout'}</h1>
+      <span class="badge">{ru ? 'Тестовый режим' : 'Test mode'}</span>
+    </div>
+    <div class="checkout">
+      <div>
+        <fieldset>
+          <legend>{ru ? 'Количество уроков' : 'Choose your lessons'}</legend>
+          {plans.map(({id,title,count})=>{
+            const price=site.offers[id];
+            const saving=count*site.offers.single-price;
+            const rate=(price/count).toLocaleString(ru?'ru-RU':'en-US',{minimumFractionDigits:count===1?0:2});
+            return <label>
+              <input type="radio" name="plan" value={id} checked={count===1} data-title={title} data-price={price} data-count={count}/>
+              <span>{title}<small>${rate} {ru ? 'за урок' : 'per lesson'}</small></span>
+              <span class="amount">{saving>0 && <span class="saving">{ru ? 'Скидка' : 'Save'} ${saving}</span>} ${price}</span>
+            </label>
+          })}
+        </fieldset>
+        <div class="method">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg>
+          <div>{ru ? 'Оплата через Flitt' : 'Payment via Flitt'}
+            <small>{ru ? 'Выберите удобный способ оплаты на странице Flitt. Она откроется в новой вкладке.' : 'Choose your preferred payment method on Flitt. The payment page opens in a new tab.'}</small>
+          </div>
+        </div>
+        <p class="trial">{ru ? 'Впервые у меня?' : 'New here?'} <a href={'https://cal.com/'+site.booking.free}>{ru ? 'Записаться на бесплатные 30 минут' : 'Book a free 30-minute lesson'} ↗</a></p>
+      </div>
+      <aside>
+        <h2>{ru ? 'Ваш заказ' : 'Order summary'}</h2>
+        <div class="item">
+          <img src={photo} alt=""/>
+          <div>{ru ? 'Уроки гитары с Максимом' : 'Guitar lessons with Max'}
+            <small>{ru ? 'Индивидуально в Zoom' : 'One-on-one via Zoom'}</small>
+            <small id="duration">1 × 60 {ru ? 'мин' : 'min'}</small>
+          </div>
+        </div>
+        <div class="row"><span id="title">{plans[0].title}</span><span id="subtotal">${site.offers.single}</span></div>
+        <div class="row discount" hidden>{ru ? 'Скидка за абонемент' : 'Package discount'}<span id="discount"></span></div>
+        <div class="row total">{ru ? 'К оплате' : 'Total due'}<span><small>USD</small> <strong id="price" aria-live="polite">${site.offers.single}</strong></span></div>
+        <button id="pay">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+          {ru ? 'Оплатить' : 'Pay'} <span id="pay-price">${site.offers.single}</span>
+        </button>
+        <small class="notice">{ru ? 'Деньги не спишутся. Используйте только' : 'No money will be charged. Use only'} <a href="https://docs.flitt.com/api/testing/" target="_blank" rel="noopener">{ru ? 'тестовые данные Flitt' : 'Flitt test data'}</a>.</small>
+        <button id="continue-order" hidden>{ru ? 'Продолжить заказ' : 'Resume order'}</button>
+        <p role="status" id="status"></p>
+      </aside>
+    </div>
+    <section class="mt-12 border-t border-line pt-9" id="payment-help" aria-labelledby="social-title">
+      <SocialContacts social={t.social} title={ru ? 'Если у вас возникли вопросы или вам не подходят предложенные способы оплаты, напишите мне.' : 'If you have any questions or the available payment methods don’t work for you, please get in touch.'} />
+    </section>
+    <dialog aria-labelledby="flow-title" data-flow>
+      <h2 id="flow-title"></h2>
+      <p role="status" id="message"></p>
+      <div id="pending" hidden>
+        <a id="resume" target="_blank" rel="noopener">{ru?'Открыть форму Flitt снова':'Reopen Flitt checkout'} ↗</a>
+      </div>
+      <ol id="bookings"></ol>
+      <div id="schedule" hidden>
+        <small class="warning">{ru?'Оплата тестовая. Подтверждение в Cal.com создаст настоящую встречу.':'Payment is simulated. Confirming in Cal.com creates a real meeting.'}</small>
+        <div id="calendar"></div>
+      </div>
+      <button id="check" hidden>{ru?'Проверить статус':'Check status'}</button>
+      <button id="leave" hidden></button>
+    </dialog>
+  </main>
+  <BookingEmbed />
+  <script>
+    const ru=document.documentElement.lang==='ru';
+    const pay=document.querySelector<HTMLButtonElement>('#pay')!;
+    const status=document.getElementById('status')!;
+    const plans=document.querySelectorAll<HTMLInputElement>('input[name=plan]');
+    const selected=()=>Array.from(plans).find(input=>input.checked)!;
+    const key='flitt-test-order';
+    function update(){
+      const plan=selected();
+      document.getElementById('title')!.textContent=plan.dataset.title!;
+      document.getElementById('duration')!.textContent=plan.dataset.count+' × 60 '+(ru?'мин':'min');
+      const subtotal=Number(plan.dataset.count)*Number(plans[0].dataset.price);
+      const discount=subtotal-Number(plan.dataset.price);
+      document.getElementById('subtotal')!.textContent='$'+subtotal;
+      document.querySelector<HTMLElement>('.discount')!.hidden=!discount;
+      document.getElementById('discount')!.textContent='−$'+discount;
+      for(const id of ['price','pay-price']) document.getElementById(id)!.textContent='$'+plan.dataset.price;
+      status.textContent='';
+    }
+    plans.forEach(input=>input.onchange=()=>{sessionStorage.setItem(key,input.value); update();});
+    import { startCheckout } from '../scripts/checkout';
+    startCheckout(pay, selected, status, update, key);
+  </script>
+</Base>
+<style>
+  main { width:min(1090px,91%); margin:auto; padding:40px 0 80px; line-height:1.45; font-variant-numeric:tabular-nums }
+  a { color:#a5c9ff; font-size:15px }
+  a:hover { text-decoration:underline }
+  .heading,.row,.item,label,.method,.amount,#pay { display:flex; align-items:center; gap:14px }
+  .heading { margin:18px 0 36px; flex-wrap:wrap }
+  h1 { font-size:clamp(32px,4vw,48px); font-weight:550 }
+  .badge,.saving { font-size:13px; font-weight:500; padding:4px 10px; border-radius:7px; color:#f6cb83; background:#fec05c14 }
+  .checkout { display:grid; grid-template-columns:1.32fr 1fr; gap:clamp(36px,6vw,88px); align-items:start }
+  legend,h2 { font-size:22px; font-weight:550; letter-spacing:-.02em; line-height:1.25; margin-bottom:18px }
+  fieldset { margin-bottom:32px; min-width:0 }
+  label,.method { padding:17px 20px; border-radius:14px; border:1px solid #ffffff24; background:#191925; font-size:18px; font-weight:500 }
+  label { cursor:pointer; transition:background .15s,border-color .15s }
+  label+label { margin-top:10px }
+  label:hover { border-color:#879cc7 }
+  label:has(:checked) { background:#192645; border-color:#75a8ff; box-shadow:inset 0 0 0 1px #75a8ff }
+  input[type=radio] { appearance:none; border:1.5px solid #85859b; border-radius:50%; width:20px; height:20px; flex:none; cursor:pointer }
+  input:checked { background:#84b5ff; border-color:#84b5ff; box-shadow:inset 0 0 0 4px #192645 }
+  .amount { margin-left:auto; font-size:21px; justify-content:end }
+  .saving { background:#67dfbb15; color:#8fe2c9 }
+  small,.trial,#status { display:block; font-size:15px; font-weight:400; color:#b9bbcc; margin-top:3px }
+  .method svg { color:#9cbcfb; flex:none }
+  .trial { margin-top:24px }
+  aside { padding:clamp(22px,2.4vw,34px); border:1px solid #ffffff21; border-radius:20px; background:#1c1c2b; box-shadow:0 12px 40px #0002 }
+  .item { padding:6px 0 24px; border-bottom:1px solid #ffffff20; margin-bottom:22px; font-weight:500 }
+  .item img { width:clamp(100px, 9vw, 132px); height:auto; aspect-ratio:3/2; flex:none; object-fit:cover; border-radius:12px }
+  .row { justify-content:space-between; margin-top:12px; color:#d5d6e0; font-size:16px }
+  .discount { color:#8fe2c9 }
+  #pay[hidden], [hidden] { display:none }
+  .total { border-top:1px solid #ffffff20; padding:18px 0 22px; margin-top:22px; color:white; font-size:19px; font-weight:500 }
+  .total small { display:inline; font-size:14px }
+  strong { font-size:30px; letter-spacing:-.03em }
+  button { width:100%; padding:16px; border-radius:12px; background:#2859df; color:white; font-weight:550; cursor:pointer }
+  #pay { justify-content:center; gap:6px; font-size:18px }
+  #pay svg { margin-right:4px }
+  button:hover { background:#3666fa }
+  button:disabled { opacity:.6 }
+  .notice,.notice a { text-align:center; font-size:14px }
+  .notice,#status:not(:empty),#check { margin-top:16px }
+  dialog { margin:auto; padding:clamp(20px,4vw,32px); width:min(94vw,520px); max-height:90dvh; overflow:auto; background:#1b1b2c; color:white; border:1px solid #ffffff24; border-radius:20px }
+  dialog::backdrop { background:#090915cf; backdrop-filter:blur(6px) }
+  :global(body:has(dialog[data-flow][open])) { overflow:hidden }
+  dialog h2 { margin-bottom:10px }
+  #message { color:#c7c9dc }
+  #pending, #schedule, #leave { margin-top:16px }
+  dialog:has(#schedule:not([hidden])) {width:min(96vw,1140px)}
+  #calendar { margin-top:12px; min-height:380px }
+  #calendar :global(iframe) { width:100%; min-height:520px }
+  .warning { color:#ffd089 }
+  #bookings li { margin-top:7px; color:#8fe2c9; font-size:15px }
+  #leave { background:transparent; color:#bcd3ff; padding:8px }
+  #check { background:#ffffff12 }
+  @media(max-width:820px){ main { max-width:540px; padding:26px 0 50px } .checkout { grid-template-columns:1fr; gap:26px } .heading { margin-bottom:25px } }
+  @media(max-width:520px){ label,.method { padding:14px; gap:10px; font-size:16px } .amount { flex-direction:column-reverse; gap:2px; align-items:end; font-size:18px } .saving { font-size:12px; padding:2px 6px } small { font-size:14px } }
+</style>
