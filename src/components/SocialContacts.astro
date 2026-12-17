@@ -7,7 +7,7 @@ interface Props { social: Dictionary['social']; title?: string; wrapCards?: bool
 const { social, title = social.title, wrapCards = false } = Astro.props;
 ---
 <h2 id="social-title" class="text-[clamp(1.75rem,3vw,2.5rem)]">{title}</h2>
-<ul class:list={['mt-5 gap-2 md:mt-8 md:gap-4', wrapCards ? 'flex flex-wrap' : 'grid md:grid-cols-3']}>
+<ul class:list={['mt-5 gap-2 md:mt-8 md:gap-4', wrapCards ? 'grid grid-cols-1 md:grid-cols-3' : 'grid md:grid-cols-3']}>
   {[
     { href: site.contacts.telegram, label: 'Telegram', sub: '@maksimramashka_old', icon: 'telegram', badge: 'bg-[#2aabee]' },
     { href: site.contacts.instagram, label: 'Instagram', sub: '@maksimramashka', icon: 'instagram', badge: 'bg-[linear-gradient(45deg,#f9a825,#e1306c_50%,#833ab4)]' },
