@@ -1,5 +1,5 @@
 type Order = {plan:string; order:string; checkout:string};
-type Progress = {status:string; total:number; bookings:{start:string;uid:string|null}[]; slots?:string[]};
+type Progress = {status:string; total:number; bookings:{start:string;uid:string|null}[]; calLink?:string; rejected?:boolean; calendarStatus?:string};
 
 export function startCheckout(pay:HTMLButtonElement, selected:()=>HTMLInputElement, status:HTMLElement, update:()=>void, key:string) {
   const lang=document.documentElement.lang;
@@ -20,7 +20,13 @@ export function startCheckout(pay:HTMLButtonElement, selected:()=>HTMLInputEleme
   let active:Order|null=null;
   let busy=false, paid=false, timer=0;
   const storage=key+'-active';
+  const attemptKey=key+'-attempt';
   const restore=():Order|null=>JSON.parse(localStorage.getItem(storage)||'null');
+  function forgetOrder() {
+    if (restore()?.order !== active?.order) return;
+    localStorage.removeItem(storage);
+    localStorage.removeItem(attemptKey);
+  }
   dialog.oncancel=e=>e.preventDefault();
 
   function lock(){
@@ -74,7 +80,7 @@ export function startCheckout(pay:HTMLButtonElement, selected:()=>HTMLInputEleme
     check.hidden=complete;
     schedule.hidden=true;
     if(complete){
-      localStorage.removeItem(storage);
+      forgetOrder();
       active=null;
       leave.textContent=tr('Готово','Done');
       return;
@@ -83,11 +89,24 @@ export function startCheckout(pay:HTMLButtonElement, selected:()=>HTMLInputEleme
       message.textContent=tr('Запись проверяется. Проверьте приглашение в почте перед повторной попыткой.','Booking pending. Check your email for an invitation before trying again.');
       return;
     }
+    if (!progress.calLink) {
+      if (progress.calendarStatus === 'notConfigured') {
+        message.textContent=tr('Оплата подтверждена. Календарь пока не настроен.','Payment approved. The calendar is not configured yet.');
+      } else {
+        message.textContent=tr('Cal.com готовит или проверяет запись…','Cal.com is preparing or verifying your booking…');
+        timer=window.setTimeout(()=>refresh(),5000);
+      }
+      return;
+    }
+    if (progress.rejected) {
+      message.textContent+=tr('. Предыдущая запись не подтверждена. Проверьте календарь и приглашение в почте.',
+        '. Previous booking could not be verified. Check the calendar and your email invitation.');
+    }
     check.hidden=true;
     schedule.hidden=false;
     const mount=document.createElement('div');
     calendar.replaceChildren(mount);
-    document.dispatchEvent(new CustomEvent('open-paid-calendar',{detail:mount}));
+    document.dispatchEvent(new CustomEvent('open-paid-calendar',{detail:{element:mount,calLink:progress.calLink}}));
   }
   document.addEventListener('calendar-unavailable',()=>{
     if(!paid || !dialog.open) return;
@@ -114,10 +133,12 @@ export function startCheckout(pay:HTMLButtonElement, selected:()=>HTMLInputEleme
     try{
       const result:Progress=await api({plan,order,bookingUid});
       if(result.status==='approved'){
-        if(bookingUid) localStorage.removeItem(storage+order);
+        if (bookingUid && (result.rejected || result.bookings.some(booking => booking.uid === bookingUid))) {
+          localStorage.removeItem(storage+order);
+        }
         showBookings(result);
       }else if(['declined','expired','reversed'].includes(result.status)){
-        localStorage.removeItem(storage);
+        forgetOrder();
         active=null;
         close();
         status.textContent=tr('Оплата не прошла. Можно выбрать другой тариф или повторить оплату.','Payment unsuccessful. Choose a different plan or try again.');
@@ -148,19 +169,32 @@ export function startCheckout(pay:HTMLButtonElement, selected:()=>HTMLInputEleme
   continueOrder.onclick=()=>{if(!resumeOrder()) close()};
   pay.onclick=async()=>{
     if(pay.disabled||resumeOrder()) return;
+    if (!navigator.locks) {
+      status.textContent=tr('Обновите браузер, чтобы безопасно открыть оплату.','Update your browser to open checkout safely.');
+      return;
+    }
     const plan=selected().value;
     const tab=window.open('about:blank','_blank');
     if(tab) tab.opener=null;
     lock();
     message.textContent=tr('Открываем Flitt…','Opening Flitt…');
     try{
-      const result=await api({plan});
-      active={plan,order:result.order,checkout:result.checkout};
-      localStorage.setItem(storage,JSON.stringify(active));
-      paid=false;
-      lock();
-      if(tab && !tab.closed) tab.location.replace(result.checkout);
-      refresh();
+      await navigator.locks.request(storage, async () => {
+        active=restore();
+        if (!active) {
+          const saved=JSON.parse(localStorage.getItem(attemptKey) || 'null') as {plan:string; attempt:string} | null;
+          const draft=saved ?? {plan,attempt:crypto.randomUUID().replaceAll('-','')};
+          localStorage.setItem(attemptKey,JSON.stringify(draft));
+          const result=await api(draft);
+          active={plan:draft.plan,order:result.order,checkout:result.checkout};
+          localStorage.setItem(storage,JSON.stringify(active));
+        } else {
+          tab?.close();
+          return;
+        }
+        if(tab && !tab.closed) tab.location.replace(active.checkout);
+      });
+      resumeOrder();
     }catch{
       tab?.close();
       active=null;

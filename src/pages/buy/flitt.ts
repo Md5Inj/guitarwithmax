@@ -1,3 +1,4 @@
+import { env } from 'cloudflare:workers';
 import { schedule } from '../../server/lessonBookings';
 import type { APIRoute } from 'astro';
 import { site } from '../../config/site';
@@ -40,12 +41,25 @@ export const POST: APIRoute = async ({ url, request: incoming }) => {
       }
       return Response.json({ status: result.order_status });
     }
-    const order_id = prefix + crypto.randomUUID().replaceAll('-','');
+    if (typeof data.attempt !== 'string' || !/^[a-f0-9]{32}$/.test(data.attempt)) return new Response(null,{status:400});
+    const order_id = prefix + data.attempt;
+    await env.BLOG.prepare('CREATE TABLE IF NOT EXISTS local_checkout_urls (id TEXT PRIMARY KEY, checkout TEXT NOT NULL)').run();
+    const cache = () => env.BLOG.prepare('SELECT checkout FROM local_checkout_urls WHERE id=?')
+      .bind(order_id).first<{checkout:string}>();
+    const existing = await cache();
+    if (existing) return Response.json({order:order_id, checkout:existing.checkout});
     const result = await request('checkout/url', { merchant_id, order_id, amount, currency:'USD',
-      order_desc: 'GuitarWithMax / ' + plan + ' / TEST', lang:data.lang === 'ru' ? 'ru' : 'en' });
+      order_desc: 'GuitarWithMax / ' + plan + ' / TEST', lang:data.lang === 'ru' ? 'ru' : 'en' })
+      .catch(async error => {
+        const saved = await cache();
+        if (saved) return {checkout_url:saved.checkout};
+        throw error;
+      });
     const checkout = new URL(result.checkout_url);
     if (checkout.origin !== 'https://pay.flitt.com') throw new Error('Unexpected checkout host');
-    return Response.json({ order:order_id, checkout:checkout.href });
+    await env.BLOG.prepare('INSERT OR IGNORE INTO local_checkout_urls(id,checkout) VALUES(?,?)')
+      .bind(order_id,checkout.href).run();
+    return Response.json({order:order_id, checkout:checkout.href});
   } catch (error) {
     console.error('Flitt sandbox', error instanceof Error ? error.message : 'unavailable');
     return Response.json({ error: 'Flitt unavailable' }, {status:502});

@@ -1,7 +1,7 @@
 ---
 import { site } from '../config/site';
 ---
-<script is:inline define:vars={{ origin: site.booking.origin, paidLink: site.booking.paid }}>
+<script is:inline define:vars={{ origin: site.booking.origin }}>
   // Cal.com sets cookies, so it loads only when someone reaches for the booking button.
   let started = false, ready = false, failed = false, pending = null;
   const linkOf = (e) => e.target instanceof Element && e.target.closest('[data-cal-link]');
@@ -71,7 +71,7 @@ import { site } from '../config/site';
   }
 
   let sequence = 0;
-  document.addEventListener('open-paid-calendar', ({detail:element}) => {
+  document.addEventListener('open-paid-calendar', ({ detail: { element, calLink } }) => {
     loadCal();
     if (failed) {
       document.dispatchEvent(new Event('calendar-unavailable'));
@@ -89,7 +89,7 @@ import { site } from '../config/site';
     api('on', {action:'linkFailed', callback:() => {
       if (current()) document.dispatchEvent(new Event('calendar-unavailable'));
     }});
-    api('inline', {elementOrSelector:element, calLink:paidLink,
+    api('inline', {elementOrSelector:element, calLink,
       config:{theme:'dark',layout:'month_view',language:document.documentElement.lang}});
   });
   document.addEventListener('pointerover', (e) => { if (linkOf(e)) loadCal(); });
