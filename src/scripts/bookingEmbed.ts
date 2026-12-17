@@ -1,4 +1,6 @@
 type Command = [name: string, ...args: unknown[]];
+type BookingEvent = CustomEvent<{ data?: { uid?: string } }>;
+type CalendarRequest = CustomEvent<{ element: HTMLElement; calLink: string }>;
 type CalQueue = ((...command: Command) => void) & { q: Command[] };
 type CalAPI = CalQueue & { ns: Record<string, CalQueue>; loaded: boolean };
 
@@ -7,6 +9,8 @@ const origin = document.querySelector<HTMLElement>('[data-cal-origin]')?.dataset
 const freeNamespace = 'free-lesson';
 
 let freeLink: HTMLAnchorElement | null = null;
+let paidCalendar: HTMLElement | null = null;
+let paidSequence = 0;
 let ready = false;
 let unavailable = false;
 let freeBooked = false;
@@ -119,8 +123,43 @@ function openFreeCalendar(event: MouseEvent) {
   });
 }
 
+function openPaidCalendar({ element, calLink }: CalendarRequest['detail']) {
+  const api = loadCal();
+  if (!api) {
+    document.dispatchEvent(new Event('calendar-unavailable'));
+    return;
+  }
+
+  paidCalendar = element;
+  const calendar = initCalendar(api, 'paid-lesson-' + ++paidSequence);
+  const isCurrent = () => paidCalendar === element && element.isConnected;
+
+  calendar('on', {
+    action: 'bookingSuccessfulV2',
+    callback: ({ detail }: BookingEvent) => {
+      const uid = detail.data?.uid;
+      if (isCurrent() && uid) {
+        document.dispatchEvent(new CustomEvent('paid-lesson-booked', { detail: uid }));
+      }
+    },
+  });
+  calendar('on', {
+    action: 'linkFailed',
+    callback: () => {
+      if (isCurrent()) document.dispatchEvent(new Event('calendar-unavailable'));
+    },
+  });
+  calendar('inline', {
+    elementOrSelector: element,
+    calLink,
+    config: { theme: 'dark', layout: 'month_view', language: document.documentElement.lang },
+  });
+}
+
 document.addEventListener('pointerover', event => {
   if (bookingLink(event)) loadCal();
 });
 document.addEventListener('click', openFreeCalendar, true);
+document.addEventListener('open-paid-calendar', event => openPaidCalendar((event as CalendarRequest).detail));
+
 export {};

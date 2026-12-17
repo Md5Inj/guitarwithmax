@@ -18,7 +18,7 @@ export function checkoutView(language: string) {
   const leave = element<HTMLButtonElement>('leave');
   const check = element<HTMLButtonElement>('check');
   const schedule = element('schedule');
-  const calendarLink = element<HTMLAnchorElement>('open-calendar');
+  const calendar = element('calendar');
   const list = element('bookings');
   const status = element('status');
   const plans = Array.from(document.querySelectorAll<HTMLInputElement>('input[name=plan]'));
@@ -58,7 +58,6 @@ export function checkoutView(language: string) {
       ? tr('Завершите оплату в окне Flitt. Проверяем статус автоматически.', 'Complete payment in Flitt. Checking automatically.')
       : tr('Открываем Flitt…', 'Opening Flitt…');
     list.replaceChildren();
-    calendarLink.hidden = true;
     schedule.hidden = true;
     leave.hidden = check.hidden = pending.hidden = !order;
     if (order) {
@@ -70,8 +69,7 @@ export function checkoutView(language: string) {
   }
 
   function close(order: Order | null) {
-    calendarLink.removeAttribute('href');
-    calendarLink.hidden = true;
+    calendar.replaceChildren();
     dialog.close();
     document.body.classList.remove('overflow-hidden');
     lockPlans(Boolean(order));
@@ -118,12 +116,9 @@ export function checkoutView(language: string) {
       }
       check.hidden = true;
       schedule.hidden = false;
-      if (!/^d\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-]+$/.test(progress.calLink)) {
-        showCalendarError('Не удалось открыть ссылку Cal.com. Повторите проверку.', 'Unable to open the Cal.com link. Please retry.');
-      } else {
-        calendarLink.href = 'https://cal.com/' + progress.calLink;
-        calendarLink.hidden = false;
-      }
+      const mount = document.createElement('div');
+      calendar.replaceChildren(mount);
+      document.dispatchEvent(new CustomEvent('open-paid-calendar', { detail: { element: mount, calLink: progress.calLink } }));
     }
     return complete;
   }
@@ -140,6 +135,12 @@ export function checkoutView(language: string) {
     pay, continueOrder, leave, check, plans, selected, status, tr,
     setPlan, updateSummary, showPending, showProgress, close, showCalendarError,
     isOpen: () => dialog.open,
+    calendarOpen: () => !schedule.hidden,
+    verifyingBooking() {
+      calendar.replaceChildren();
+      schedule.hidden = true;
+      message.textContent = tr('Проверяем запись в Cal.com…', 'Checking your Cal.com booking…');
+    },
     setBusy(busy: boolean) {
       check.disabled = leave.disabled = busy;
     },
