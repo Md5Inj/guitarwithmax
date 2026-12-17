@@ -1,4 +1,5 @@
 ---
+import SocialContacts from './SocialContacts.astro';
 import ContactButtons from './ContactButtons.astro';
 import Icon from './Icon.astro';
 import Videos from './Videos.astro';
@@ -30,6 +31,7 @@ const icons = {
 } as const;
 
 const [firstLesson, ...paidLessons] = prices.items;
+const planIds = ['single', 'pass4', 'pass8'];
 // Discount of a pass against the same number of single lessons.
 const saving = (lessons: number, total: number) => `−${Math.floor((1 - total / (lessons * site.offers.single)) * 100)}%`;
 const savings = [null, saving(4, site.offers.pass4), saving(8, site.offers.pass8)];
@@ -91,6 +93,12 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
               <div class="flex-none text-right whitespace-nowrap">
                 <span class="block text-[clamp(2.3rem,3.6vw,3.6rem)] font-light tracking-[-0.035em] leading-none">{p.price}</span>
                 {p.note && <small class="block mt-1.5 text-[0.9rem] text-muted">{p.note}</small>}
+                {import.meta.env.DEV && (
+                  <a class="mt-3 inline-flex min-h-11 items-center justify-center rounded-full bg-stage px-6 text-base font-medium text-white hover:bg-stage-hover"
+                    href={t.path+'buy/?plan='+planIds[i]} aria-label={(t.lang==='ru'?'Купить · ':'Buy · ')+p.title}>
+                    {t.lang === 'ru' ? 'Купить' : 'Buy'}
+                  </a>
+                )}
               </div>
             </li>
           );
@@ -239,32 +247,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
 
 <section class="pb-10 md:pb-16 lg:pb-24 bg-night" aria-labelledby="social-title">
   <div class="wrap">
-    <h2 id="social-title" class="text-[clamp(1.75rem,3vw,2.5rem)]">{social.title}</h2>
-    <ul class="mt-5 md:mt-8 grid gap-2 md:gap-3 md:grid-cols-3 md:gap-4">
-      {[
-        { href: site.contacts.telegram, label: 'Telegram', sub: '@maksimramashka_old', icon: 'telegram', badge: 'bg-[#2aabee]' },
-        { href: site.contacts.instagram, label: 'Instagram', sub: '@maksimramashka', icon: 'instagram', badge: 'bg-[linear-gradient(45deg,#f9a825,#e1306c_50%,#833ab4)]' },
-        { href: site.contacts.whatsapp, label: 'WhatsApp', sub: social.message, icon: 'whatsapp', badge: 'bg-[#25d366]' },
-      ].map((s) => (
-        <li>
-          <a
-            class="group relative flex items-center gap-4 px-5 py-3 md:p-5 rounded-2xl bg-surface border border-line text-ink no-underline transition-colors duration-200 hover:border-sky motion-reduce:transition-none"
-            href={s.href}
-            target="_blank"
-            rel="noopener"
-          >
-            <span class:list={['flex-none grid place-items-center size-12 rounded-full text-white [&_svg]:size-[22px]', s.badge]}>
-              <Icon name={s.icon as 'telegram' | 'instagram' | 'whatsapp'} />
-            </span>
-            <span class="grid gap-0.5 min-w-0">
-              <span class="font-medium text-[1.1rem]">{s.label}</span>
-              <span class="text-[0.95rem] text-muted truncate">{s.sub}</span>
-            </span>
-            <svg class="absolute right-5 top-1/2 max-md:-mt-[9px] md:top-5 size-[18px] text-muted transition-[color,transform] duration-200 group-hover:text-sky group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <SocialContacts social={social} />
   </div>
 </section>
 
