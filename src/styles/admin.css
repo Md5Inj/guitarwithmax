@@ -10,7 +10,7 @@
   overflow-x: visible;
 }
 .admin [hidden] { display:none !important }
-.admin .frame { width:min(1160px,92%); margin:auto }
+.admin .frame { width:calc(100% - clamp(24px, 5vw, 80px)); margin:auto }
 .admin .between, .admin .filters { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap }
 .admin .mast { background:white; border-bottom:1px solid var(--line); padding:17px 0 }
 .admin .brand, .admin nav, .admin .actions, .admin .buttons { display:flex; align-items:center; gap:10px }
