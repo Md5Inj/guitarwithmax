@@ -4,18 +4,14 @@ import type { Dictionary } from '../i18n/en';
 
 interface Props { t: Dictionary }
 const { t } = Astro.props;
-const ru = t.lang === 'ru';
-const title = ru ? 'Вы записаны на пробный урок' : 'Your trial lesson is booked';
-const description = ru
-  ? 'Проверьте почту: там будет приглашение с датой, временем и деталями урока.'
-  : 'Check your email for an invitation with the date, time, and lesson details.';
+const { title, description, backToHome } = t.bookingConfirmation;
 ---
 <Base t={t} page={{ slug: 'booking-confirmed', title, description, noindex: true }}>
   <main class="wrap py-16 text-center md:py-24">
     <h1 class="text-3xl font-semibold md:text-5xl">{title}</h1>
     <p class="mx-auto mt-5 max-w-xl text-lg text-muted">{description}</p>
     <a class="mt-8 inline-block text-sky hover:underline" href={t.path}>
-      {ru ? 'На главную' : 'Back to home'}
+      {backToHome}
     </a>
   </main>
 </Base>
