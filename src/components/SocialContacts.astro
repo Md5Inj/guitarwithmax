@@ -6,7 +6,7 @@ import type { Dictionary } from '../i18n/en';
 interface Props { social: Dictionary['social']; title?: string; wrapCards?: boolean; stacked?: boolean }
 const { social, title = social.title, wrapCards = false, stacked = false } = Astro.props;
 ---
-<h2 id="social-title" class="text-[clamp(1.75rem,3vw,2.5rem)]">{title}</h2>
+<h2 id="social-title" class:list={[stacked ? 'text-lg font-medium leading-snug' : 'text-[clamp(1.75rem,3vw,2.5rem)]']}>{title}</h2>
 <ul class:list={['grid gap-2', stacked ? 'mt-4 grid-cols-1' : 'mt-5 sm:grid-cols-2 md:mt-8 md:gap-4 xl:grid-cols-4']}>
   {[
     { href: site.contacts.telegram, label: 'Telegram', sub: '@maksimramashka_old', icon: 'telegram', badge: 'bg-[#2aabee]' },
