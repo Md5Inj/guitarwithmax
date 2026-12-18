@@ -15,7 +15,7 @@ export const site = {
     email: 'contact@guitarwithmax.com',
     address: '1st Politsia Dead End N5, floor 2, apt. 4a, Samgori district, 0137 Tbilisi, Georgia',
   },
-  analytics: { google: 'G-YFBC0C035H', yandex: 115062791 },
+  analytics: { google: 'G-YFBC0C035H', yandex: 115192215 },
   booking: {
     origin: 'https://app.cal.com',
     free: 'maxim-romashko-ud3tnl/free-lesson',
