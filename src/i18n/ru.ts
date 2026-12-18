@@ -143,6 +143,7 @@ const ru: Dictionary = {
   bookingConfirmation: {
     title: 'Вы записаны на пробный урок',
     description: 'Проверьте почту: там будет приглашение с датой, временем и деталями урока.',
+    contactTitle: 'Если есть вопросы, напишите мне.',
     backToHome: 'На главную',
   },
   social: {
