@@ -51,7 +51,7 @@ import { site } from '../config/site';
     Cal('init', 'free-lesson', { origin });
     Cal.ns['free-lesson']('ui', {
       theme: 'dark',
-      cssVarsPerTheme: { dark: { 'cal-brand': '#1845c0' } },
+      cssVarsPerTheme: { dark: { 'cal-brand': '#1845c0', 'cal-brand-text': '#ffffff' } },
       hideEventTypeDetails: false,
       layout: 'month_view',
     });
@@ -83,3 +83,5 @@ import { site } from '../config/site';
     true,
   );
 </script>
+
+<script src="../scripts/bookingConfirmation.ts"></script>

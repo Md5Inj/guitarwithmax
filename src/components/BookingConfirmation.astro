@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import SocialContacts from './SocialContacts.astro';
+import type { Dictionary } from '../i18n/en';
+
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const { title, description, backToHome, contactTitle } = t.bookingConfirmation;
+---
+<Base t={t} page={{ slug: 'booking-confirmed', title, description, noindex: true }}>
+  <main class="wrap py-12 md:py-20">
+    <div class="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-line bg-surface md:grid-cols-[1fr_minmax(320px,36%)]">
+      <section class="flex flex-col items-start justify-center gap-5 bg-[radial-gradient(ellipse_at_0%_50%,#263968,transparent_65%)] p-6 sm:flex-row sm:items-center sm:justify-start sm:p-10">
+        <Icon name="booking-pick" class="w-[clamp(3rem,8vw,5.9375rem)] shrink-0" />
+        <div class="min-w-0">
+          <h1 class="text-[clamp(1.65rem,3vw,2.5rem)] font-semibold leading-tight">{title}</h1>
+          <p class="mt-4 max-w-[38ch] text-muted">{description}</p>
+          <a class="mt-6 inline-flex items-center gap-2 text-sky hover:underline" href={t.path}>
+            <Icon name="arrow-left" class="size-4 shrink-0" />
+            <span>{backToHome}</span>
+          </a>
+        </div>
+      </section>
+      <aside class="min-w-0 border-t border-line bg-[#191827] p-6 md:border-l md:border-t-0" aria-labelledby="social-title">
+        <SocialContacts social={t.social} title={contactTitle} stacked />
+      </aside>
+    </div>
+  </main>
+</Base>

@@ -138,7 +138,14 @@ const en = {
     photoAlt: 'Guitar teacher Max playing under stage lights',
   },
 
+  bookingConfirmation: {
+    title: 'Your trial lesson is booked',
+    description: 'Check your email for an invitation with the date, time, and lesson details.',
+    contactTitle: 'Any questions? Send me a message.',
+    backToHome: 'Back to home',
+  },
   social: {
+    email: 'Email',
     title: 'Me on social media',
     message: 'Message me',
   },

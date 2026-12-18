@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import club from '../assets/photos/video-club.webp?url';
 import poster1 from '../assets/photos/reel-1.webp?url';
 import duo from '../assets/photos/video-duo.webp?url';
@@ -35,7 +36,7 @@ const groups = [
             <img class:list={['size-full object-cover', 'focus' in v && v.focus]} src={v.poster} width={v.width} height={v.height} alt="" loading="lazy">
             <span class="absolute inset-0 grid place-items-center bg-night/20" aria-hidden="true">
               <span class="grid place-items-center size-[72px] rounded-full bg-ink text-night transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none">
-                <svg class="size-7 translate-x-[2px] group-aria-busy:hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>
+                <Icon name="play" class="size-7 translate-x-[2px] group-aria-busy:hidden" />
                 <span class="hidden group-aria-busy:block size-9 rounded-full border-[3px] border-night/20 border-t-night animate-spin"></span>
               </span>
             </span>

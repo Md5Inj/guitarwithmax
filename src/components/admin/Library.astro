@@ -1,4 +1,5 @@
 ---
+import Icon from '../Icon.astro';
 import { covers, db } from '../../content/blog';
 type Summary = { id:number; published:number; hasDraft:number; image:string; ru:string; en:string; category:string };
 const posts = (await db.prepare(`SELECT id, published, draft IS NOT NULL AS hasDraft,
@@ -20,7 +21,7 @@ const drafts = posts.filter(p => !p.published || p.hasDraft).length;
       <button data-filter={['all','live','draft'][i]} aria-pressed={i===0}>{name} <span>{[posts.length,live,drafts][i]}</span></button>
     ))}
   </div>
-  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <label class="search"><Icon name="search" class="size-[18px] shrink-0" />
     <input type="search" aria-label="Поиск статей" placeholder="Название или категория" />
   </label>
 </div>
