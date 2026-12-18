@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { pageSize, listSlug, type BlogData } from '../content/blog';
 import { site, type Lang } from '../config/site';
 import { renderMarkdown } from '../content/markdown';
@@ -91,7 +92,7 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
         ))}
         <ArticleContact t={t} />
         <a class="mt-12 inline-flex items-center gap-2 text-sky hover:underline" href={pageUrl(current)}>
-          <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+          <Icon name="arrow-left" class="size-4 shrink-0" />
           <span>{lang === 'ru' ? 'Все статьи' : 'All articles'}</span>
         </a>
       </article>

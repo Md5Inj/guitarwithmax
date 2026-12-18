@@ -28,7 +28,7 @@ const { social, title = social.title, wrapCards = false, stacked = false } = Ast
           <span class="truncate font-medium text-[1.1rem]">{s.label}</span>
           <span class="text-[0.95rem] text-muted truncate">{s.sub}</span>
         </span>
-        <svg class:list={['absolute size-[18px] text-muted transition-[color,transform] duration-200 group-hover:text-sky group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none', stacked ? 'right-3 top-1/2 -mt-[9px]' : 'right-5 top-1/2 max-md:-mt-[9px] md:top-5']} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        <Icon name="arrow-up-right" class={['absolute size-[18px] text-muted transition-[color,transform] duration-200 group-hover:text-sky group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none', stacked ? 'right-3 top-1/2 -mt-[9px]' : 'right-5 top-1/2 max-md:-mt-[9px] md:top-5'].join(' ')} />
       </a>
     </li>
   ))}
