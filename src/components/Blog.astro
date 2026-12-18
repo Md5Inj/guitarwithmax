@@ -73,7 +73,7 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
       ))}
     </nav>
     {post ? (
-      <article class="mx-auto max-w-[64rem]">
+      <article class="mx-auto max-w-[64rem]" data-blog-view={article?.slugs[lang]} data-blog-lang={lang}>
         <p class="mt-10 text-muted">{site.brand} · {post.category} · {post.reading}</p>
         <h1 class="mt-3 text-3xl md:text-5xl font-semibold leading-tight">{title}</h1>
         <p class="mt-5 text-xl text-muted">{description}</p>
@@ -203,3 +203,5 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
     ul { grid-template-columns: 1fr; gap: 16px; }
   }
 </style>
+
+<script src="../scripts/blogView.ts"></script>
