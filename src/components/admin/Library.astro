@@ -1,13 +1,21 @@
 ---
 import Icon from '../Icon.astro';
 import { covers, db } from '../../content/blog';
-type Summary = { id:number; published:number; hasDraft:number; image:string; ru:string; en:string; category:string };
+import { createBlogViewsTable } from '../../server/blogViews';
+
+await db.prepare(createBlogViewsTable).run();
+type Summary = { id:number; published:number; hasDraft:number; image:string; ru:string; en:string; category:string; ruViews:number; enViews:number };
 const posts = (await db.prepare(`SELECT id, published, draft IS NOT NULL AS hasDraft,
   coalesce(json_extract(draft,'$.cover'),cover) AS image,
   json_extract(coalesce(json_extract(draft,'$.content'),content),'$.ru.title') AS ru,
   json_extract(coalesce(json_extract(draft,'$.content'),content),'$.en.title') AS en,
-  json_extract(coalesce(json_extract(draft,'$.content'),content),'$.ru.category') AS category
-  FROM posts ORDER BY id DESC`).all<Summary>()).results;
+  json_extract(coalesce(json_extract(draft,'$.content'),content),'$.ru.category') AS category,
+  coalesce(ru_views.views, 0) AS ruViews,
+  coalesce(en_views.views, 0) AS enViews
+  FROM posts
+  LEFT JOIN blog_article_views ru_views ON ru_views.post_id = posts.id AND ru_views.lang = 'ru'
+  LEFT JOIN blog_article_views en_views ON en_views.post_id = posts.id AND en_views.lang = 'en'
+  ORDER BY id DESC`).all<Summary>()).results;
 const live = posts.filter(p => p.published).length;
 const drafts = posts.filter(p => !p.published || p.hasDraft).length;
 ---
@@ -31,7 +39,7 @@ const drafts = posts.filter(p => !p.published || p.hasDraft).length;
     <a class="record" href={'?id='+post.id} data-live={!!post.published} data-draft={!post.published || !!post.hasDraft}>
       <div class="subject">
         <img src={covers.get(post.image)} width="76" height="54" alt="" loading="lazy" />
-        <div><strong>{post.ru || post.en}</strong><small>{post.ru && post.en ? post.en : 'Нужен перевод'}</small></div>
+        <div><strong>{post.ru || post.en}</strong><small>{post.ru && post.en ? post.en : 'Нужен перевод'}</small><small>Просмотры: RU {post.ruViews} · EN {post.enViews}</small></div>
       </div>
       <span class="category">{post.category || '—'}</span>
       <span><span class:list={['badge',{green:post.published}]}>{post.hasDraft ? 'Есть правки' : post.published ? 'На сайте' : 'Черновик'}</span></span>
