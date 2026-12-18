@@ -2,6 +2,15 @@
 import BookingConfirmation from '../components/BookingConfirmation.astro';
 import t from '../i18n/en';
 
-export const prerender = true;
+import { consumeBookingConfirmation } from '../server/bookingConfirmation';
+
+export const prerender = false;
+if (!consumeBookingConfirmation(Astro.cookies, t.path + 'booking-confirmed/')) {
+  return new Response(null, {
+    status: 303,
+    headers: { Location: t.path, 'Cache-Control': 'private, no-store' },
+  });
+}
+Astro.response.headers.set('Cache-Control', 'private, no-store');
 ---
 <BookingConfirmation t={t} />
