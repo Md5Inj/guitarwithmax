@@ -49,7 +49,7 @@ export async function authenticate(request: Request, cookies: AstroCookies, form
   if (action === 'account') {
     const next = field('next');
     if (!/^[a-z0-9._-]{3,48}$/.test(name)) return result(422, 'Введите от 3 до 48 латинских букв, цифр, точек, дефисов или подчёркиваний.');
-    if (next.length < 15 || next.length > 256 || next !== field('repeat')) return result(422, 'Пароли должны совпадать и содержать от 15 до 256 символов.');
+    if (next.length < 11 || next.length > 256 || next !== field('repeat')) return result(422, 'Пароли должны совпадать и содержать от 11 до 256 символов.');
     const salt = crypto.randomUUID();
     const update = await db.prepare('UPDATE editor SET username=?, salt=?, verifier=? WHERE id=1 AND salt=?')
       .bind(name, salt, await derive(next, salt), editor.salt).run();

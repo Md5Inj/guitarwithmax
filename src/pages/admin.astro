@@ -81,9 +81,9 @@ const title = !user ? 'Вход' : account ? 'Профиль' : id ? 'Редак
         <h1>Профиль</h1>
         <label>Логин<input name="username" value={user} autocomplete="username" required /></label>
         <label>Текущий пароль<input name="password" type="password" autocomplete="current-password" required /></label>
-        <label>Новый пароль<input name="next" type="password" autocomplete="new-password" minlength="15" required /></label>
-        <label>Повторите пароль<input name="repeat" type="password" autocomplete="new-password" minlength="15" required /></label>
-        <small>Минимум 15 символов. После изменения потребуется войти заново на всех устройствах.</small>
+        <label>Новый пароль<input name="next" type="password" autocomplete="new-password" minlength="11" required /></label>
+        <label>Повторите пароль<input name="repeat" type="password" autocomplete="new-password" minlength="11" required /></label>
+        <small>Минимум 11 символов. После изменения потребуется войти заново на всех устройствах.</small>
         <button class="btn primary" name="action" value="account">Сохранить</button>
       </form>
     ) : id ? (
