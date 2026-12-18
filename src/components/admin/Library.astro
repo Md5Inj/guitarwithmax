@@ -34,14 +34,16 @@ const drafts = posts.filter(p => !p.published || p.hasDraft).length;
   </label>
 </div>
 <div class="panel library">
-  <div class="record caption"><span>Название</span><span>Категория</span><span>Статус</span></div>
+  <div class="record caption"><span>Название</span><span>Категория</span><span>Просмотры RU</span><span>Просмотры EN</span><span>Статус</span></div>
   {posts.map(post => (
     <a class="record" href={'?id='+post.id} data-live={!!post.published} data-draft={!post.published || !!post.hasDraft}>
       <div class="subject">
         <img src={covers.get(post.image)} width="76" height="54" alt="" loading="lazy" />
-        <div><strong>{post.ru || post.en}</strong><small>{post.ru && post.en ? post.en : 'Нужен перевод'}</small><small>Просмотры: RU {post.ruViews} · EN {post.enViews}</small></div>
+        <div><strong>{post.ru || post.en}</strong><small>{post.ru && post.en ? post.en : 'Нужен перевод'}</small></div>
       </div>
       <span class="category">{post.category || '—'}</span>
+      <span class="views"><small>Просмотры RU</small>{post.ruViews}</span>
+      <span class="views"><small>Просмотры EN</small>{post.enViews}</span>
       <span><span class:list={['badge',{green:post.published}]}>{post.hasDraft ? 'Есть правки' : post.published ? 'На сайте' : 'Черновик'}</span></span>
       <span class="chevron" aria-hidden="true">›</span>
     </a>

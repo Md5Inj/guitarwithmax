@@ -49,7 +49,7 @@
 .admin .search svg { position:absolute; top:13px; left:14px; color:var(--muted) }
 .admin .filters input[type=search] { margin:0; padding:10px 12px 10px 41px; font-size:15px }
 .admin .library { overflow:hidden }
-.admin .record { display:grid; grid-template-columns:minmax(0,1fr) 17% 135px 14px; align-items:center; gap:16px; padding:16px 24px }
+.admin .record { display:grid; grid-template-columns:minmax(0,1fr) 15% 100px 100px 120px 14px; align-items:center; gap:16px; padding:16px 24px }
 .admin .caption { background:#fafbfc; padding-block:14px }
 .admin a.record { border-top:1px solid var(--line) }
 .admin a.record:hover { background:#f6f9ff; color:var(--blue) }
@@ -60,6 +60,8 @@
 .admin .badge:before { content:''; width:6px; height:6px; background:currentColor; border-radius:50% }
 .admin .green { color:#147353; background:#e5f6ee }
 .admin .category { font-size:14px; color:var(--muted); overflow-wrap:anywhere }
+.admin .views { font-variant-numeric:tabular-nums }
+.admin .views small { display:none }
 .admin .chevron { font-size:26px; color:#8490a2 }
 .admin #empty { text-align:center; padding:36px }
 .admin .workspace { display:grid; grid-template-columns:minmax(0,1fr) 310px; gap:22px; align-items:start; margin-top:22px }
@@ -93,7 +95,8 @@
 @media(max-width:850px) {
   .admin .workspace { grid-template-columns:1fr }
   .admin .category, .admin .caption { display:none }
-  .admin a.record { grid-template-columns:1fr auto; padding:15px }
+  .admin a.record { grid-template-columns:minmax(0,1fr) repeat(3,auto); padding:15px }
+  .admin .views small { display:block; color:var(--muted); font-size:12px }
   .admin .chevron { display:none }
   .admin #editor > .between { position:static }
   .admin .gallery { grid-template-columns:repeat(4,1fr) }
