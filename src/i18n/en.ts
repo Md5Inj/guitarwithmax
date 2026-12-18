@@ -141,7 +141,7 @@ const en = {
   bookingConfirmation: {
     title: 'Your trial lesson is booked',
     description: 'Check your email for an invitation with the date, time, and lesson details.',
-    contactTitle: 'Have a question? Get in touch',
+    contactTitle: 'Any questions? Send me a message.',
     backToHome: 'Back to home',
   },
   social: {
