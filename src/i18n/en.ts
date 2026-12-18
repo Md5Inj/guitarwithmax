@@ -145,6 +145,7 @@ const en = {
     backToHome: 'Back to home',
   },
   social: {
+    email: 'Email',
     title: 'Me on social media',
     message: 'Message me',
   },

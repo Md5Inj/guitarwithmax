@@ -147,6 +147,7 @@ const ru: Dictionary = {
     backToHome: 'На главную',
   },
   social: {
+    email: 'Электронная почта',
     title: 'Я в соцсетях',
     message: 'Написать мне',
   },
