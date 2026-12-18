@@ -65,7 +65,7 @@ const button = 'flex-1 min-h-11 px-4 rounded-lg border text-[0.95rem] font-mediu
 
     ymQueue.l = Date.now();
     w.ym = ymQueue;
-    ym(ymId, 'init', { ssr: true, clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false, referrer: document.referrer, url: location.href });
+    ym(ymId, 'init', { ssr: true, clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true, referrer: document.referrer, url: location.href });
     load(`https://mc.yandex.ru/metrika/tag.js?id=${ymId}`);
   }
 
