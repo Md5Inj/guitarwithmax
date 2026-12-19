@@ -64,7 +64,7 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
 ---
 <Base t={t} page={{ slug, alternateSlug, title, description, noindex: Boolean(category) }}>
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />
-  <main class={post ? 'article-layout' : 'magazine'}>
+  <main class={post ? 'wrap article-layout' : 'magazine'}>
     <nav class="crumbs" aria-label={lang === 'ru' ? 'Хлебные крошки' : 'Breadcrumbs'}>
       {crumbs.map((crumb, i) => (
         <>
@@ -145,7 +145,7 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
 </Base>
 
 <style>
-  .article-layout { width: min(96rem, 94%); margin-inline: auto; padding-block: 0.9rem; }
+  .article-layout { padding-block: 0.9rem; }
   @media (min-width: 1024px) { .article-layout { padding-block: 1.5rem; } }
   .crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .65rem; margin-bottom: 1rem; font-size: .875rem; }
   .crumbs a { color: #92cff9; }
