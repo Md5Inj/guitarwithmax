@@ -11,7 +11,7 @@ import en from '../i18n/en';
 import ru from '../i18n/ru';
 
 type Props = BlogData & { lang: Lang };
-const { lang, article, current, visible, count } = Astro.props;
+const { lang, article, current, visible, count, category } = Astro.props;
 const pageCount = Math.ceil(count / pageSize);
 const t = lang === 'ru' ? ru : en;
 const index = lang === 'ru'
@@ -25,7 +25,10 @@ const description = (post ?? index).description + suffix;
 const slug = article ? 'blog/' + article.slugs[lang] : listSlug(current);
 const alternateSlug = article ? 'blog/' + article.slugs[lang === 'ru' ? 'en' : 'ru'] : slug;
 const root = t.path + 'blog/';
-const pageUrl = (n: number) => t.path + listSlug(n) + '/';
+const categoryQuery = (value: string) => '?' + new URLSearchParams({ category: value });
+const categoryUrl = (value: string) => root + categoryQuery(value);
+const pageUrl = (n: number) => t.path + listSlug(n) + '/' + (category ? categoryQuery(category) : '');
+const allArticles = lang === 'ru' ? 'Все статьи' : 'All articles';
 const url = site.url + t.path + slug + '/';
 const crumbs = [
   { name: lang === 'ru' ? 'Главная' : 'Home', path: t.path },
@@ -59,22 +62,26 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
   .filter(n => n === 1 || n === pageCount || Math.abs(n - current) <= 1
     || (current <= 2 && n <= 3) || (current >= pageCount - 1 && n >= pageCount - 2));
 ---
-<Base t={t} page={{ slug, alternateSlug, title, description }}>
+<Base t={t} page={{ slug, alternateSlug, title, description, noindex: Boolean(category) }}>
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />
-  <main class={post ? 'wrap py-12 lg:py-20' : 'magazine'}>
-    <nav class:list={['mb-7 text-sm text-muted', post && 'mx-auto max-w-[64rem]']} aria-label={lang === 'ru' ? 'Хлебные крошки' : 'Breadcrumbs'}>
+  <main class={post ? 'article-layout' : 'magazine'}>
+    <nav class="crumbs" aria-label={lang === 'ru' ? 'Хлебные крошки' : 'Breadcrumbs'}>
       {crumbs.map((crumb, i) => (
         <>
-          {i > 0 && <span aria-hidden="true"> / </span>}
+          {i > 0 && <span class="crumb-separator" aria-hidden="true">/</span>}
           {i === crumbs.length - 1
             ? <span aria-current="page">{crumb.name}</span>
-            : <a class="hover:underline" href={crumb.path}>{crumb.name}</a>}
+            : <a href={crumb.path}>{crumb.name}</a>}
         </>
       ))}
     </nav>
     {post ? (
-      <article class="mx-auto max-w-[64rem]" data-blog-view={article?.slugs[lang]} data-blog-lang={lang}>
-        <p class="mt-10 text-muted">{site.brand} · {post.category} · {post.reading}</p>
+      <article class="min-w-0" data-blog-view={article?.slugs[lang]} data-blog-lang={lang}>
+        <div class="flex flex-wrap items-center gap-3 text-muted">
+          <span>{site.brand}</span>
+          {post.category && <a class="category-chip" href={categoryUrl(post.category)}>{post.category}</a>}
+          <span>{post.reading}</span>
+        </div>
         <h1 class="mt-3 text-3xl md:text-5xl font-semibold leading-tight">{title}</h1>
         <p class="mt-5 text-xl text-muted">{description}</p>
         {article?.chords && <ChordGuide lang={lang} chords={article.chords} />}
@@ -91,25 +98,26 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
           </section>
         ))}
         <ArticleContact t={t} />
-        <a class="mt-12 inline-flex items-center gap-2 text-sky hover:underline" href={pageUrl(current)}>
+        <a class="mt-4 inline-flex items-center gap-2 text-sky hover:underline" href={pageUrl(current)}>
           <Icon name="arrow-left" class="size-4 shrink-0" />
-          <span>{lang === 'ru' ? 'Все статьи' : 'All articles'}</span>
+          <span>{allArticles}</span>
         </a>
       </article>
     ) : (
       <>
         <div class="intro">
-          <h1>{title}</h1>
+          <h1>{category || title}</h1>
+          {category && <a class="category-chip" href={root}>{allArticles}</a>}
           <span>{count} {noun}</span>
         </div>
         <ul>
           {visible.map((item, i) => (
             <li>
-              <a href={root + item.slugs[lang] + '/'}>
+              {item[lang].category && <a class="category-chip card-chip" href={categoryUrl(item[lang].category)}>{item[lang].category}</a>}
+              <a class="article-link" href={root + item.slugs[lang] + '/'}>
                 <img src={item.cover} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
                 <div class="copy">
                   <div class="meta">
-                    <span>{item[lang].category}</span>
                     <span>{item[lang].reading} <span aria-hidden="true">↗</span></span>
                   </div>
                   <h2>{item[lang].title}</h2>
@@ -137,14 +145,25 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
 </Base>
 
 <style>
-  .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 40px; gap: 4px; }
+  .article-layout { width: min(96rem, 94%); margin-inline: auto; padding-block: 0.9rem; }
+  @media (min-width: 1024px) { .article-layout { padding-block: 1.5rem; } }
+  .crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .65rem; margin-bottom: 1rem; font-size: .875rem; }
+  .crumbs a { color: #92cff9; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumb-separator { color: #8c86a3; }
+  .crumbs [aria-current] { color: var(--color-ink); }
+  .category-chip { display: inline-flex; align-items: center; padding: .25rem .7rem; border: 1px solid #455b82; border-radius: 999px; background: #222c45; color: #b7d9ff; font-size: .875rem; font-weight: 500; text-decoration: none; }
+  .category-chip:is(:hover, :focus-visible) { background: #33466d; color: white; }
+  .card-chip { position: absolute; z-index: 1; inset: .75rem auto auto .75rem; }
+  .magazine li { position: relative; }
+  .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 12px; gap: 4px; }
   .pagination a { display: grid; place-items: center; width: clamp(32px, 9vw, 44px); height: 44px; border-radius: 12px; text-decoration: none; }
   .pagination a:hover { background: #29283b; }
   .pagination a[aria-current] { color: #12111d; background: #92cff9; }
   .magazine {
-    width: min(1140px, 91%);
+    width: min(1710px, 94%);
     margin: auto;
-    padding: 42px 0 80px;
+    padding: 13px 0 24px;
     line-height: 1.5;
   }
   .intro, .meta {
@@ -156,7 +175,7 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
     font-size: 14px;
   }
   .intro { margin-bottom: 32px; flex-wrap: wrap; }
-  .meta > span:first-child { color: #92cff9; font-weight: 500; }
+
   .magazine :is(h1, h2) {
     font-weight: 550;
     letter-spacing: -.04em;
@@ -165,7 +184,7 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
   }
   .intro h1 { font-size: clamp(38px, 5vw, 70px); color: var(--color-ink); }
   ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 38px 24px; }
-  li a { display: block; overflow: hidden; border-radius: 16px; text-decoration: none; }
+  li .article-link { display: block; overflow: hidden; border-radius: 16px; text-decoration: none; }
   li img {
     width: 100%;
     height: 220px;
@@ -177,7 +196,7 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
   .copy h2 { font-size: 26px; margin-top: 16px; }
   .copy p { color: #c0bbcc; margin-top: 14px; }
   li:first-child { grid-column: 1 / -1; }
-  li:first-child a {
+  li:first-child .article-link {
     display: grid;
     grid-template-columns: 54% 46%;
     background: #212031;
@@ -185,18 +204,18 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
   li:first-child img { height: 100%; min-height: 370px; }
   li:first-child .copy { padding: 9%; }
   li:first-child h2 { font-size: clamp(30px, 3vw, 44px); }
-  li a:is(:hover, :focus-visible) h2 { color: #92cff9; }
+  li .article-link:is(:hover, :focus-visible) h2 { color: #92cff9; }
   @media (prefers-reduced-motion: no-preference) {
     li img { transition: transform .45s; }
-    li a:hover img { transform: scale(1.035); }
+    li .article-link:hover img { transform: scale(1.035); }
   }
   @media (max-width: 800px) {
     ul { grid-template-columns: repeat(2, 1fr); }
-    li:first-child a { display: block; }
+    li:first-child .article-link { display: block; }
     li:first-child img { height: 260px; min-height: 0; }
     li:first-child .copy { padding: 24px; }
     .copy h2 { font-size: 23px; }
-    .magazine { padding-top: 26px; }
+    .magazine { padding-top: 8px; }
     .intro { margin-bottom: 26px; }
   }
   @media (max-width: 580px) {

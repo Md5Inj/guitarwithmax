@@ -46,19 +46,21 @@ export function blogUnavailable(lang: Lang) {
   });
 }
 
-export async function loadBlog(lang: Lang, slug = '') {
+export async function loadBlog(lang: Lang, slug = '', category = '') {
   const match = /^page\/([1-9]\d*)$/.exec(slug);
   if (slug && !match) {
     const row = await db.prepare(`SELECT *, (SELECT COUNT(*) FROM posts WHERE published=1 AND id>p.id) AS preceding
       FROM posts p WHERE published=1 AND ${lang}_slug=?`).bind(slug).first<Row & { preceding: number }>();
     if (!row) return null;
-    return { article: decode(row), current: Math.floor(row.preceding / pageSize) + 1, visible: [], count: 0 };
+    return { category: '', article: decode(row), current: Math.floor(row.preceding / pageSize) + 1, visible: [], count: 0 };
   }
   const current = match ? Number(match[1]) : 1;
   if (match && (current < 2 || !Number.isSafeInteger(current * pageSize))) return null;
-  const rows = await db.prepare('SELECT *, COUNT(*) OVER() AS total FROM posts WHERE published=1 ORDER BY id DESC LIMIT ? OFFSET ?')
-    .bind(pageSize, (current - 1) * pageSize).all<Row & { total: number }>();
+  const rows = await db.prepare(`SELECT *, COUNT(*) OVER() AS total FROM posts
+    WHERE published=1 AND (? = '' OR json_extract(content, '$.${lang}.category') = ?)
+    ORDER BY id DESC LIMIT ? OFFSET ?`)
+    .bind(category, category, pageSize, (current - 1) * pageSize).all<Row & { total: number }>();
   if (match && !rows.results.length) return null;
-  return { current, article: undefined, visible: rows.results.map(decode), count: rows.results[0]?.total ?? 0 };
+  return { current, category, article: undefined, visible: rows.results.map(decode), count: rows.results[0]?.total ?? 0 };
 }
 export type BlogData = NonNullable<Awaited<ReturnType<typeof loadBlog>>>;

@@ -4,7 +4,7 @@ import { blogUnavailable, loadBlog } from '../../content/blog';
 
 const paused = blogUnavailable('en');
 if (paused) return paused;
-const data = await loadBlog('en', Astro.params.slug);
+const data = await loadBlog('en', Astro.params.slug, Astro.url.searchParams.get('category')?.trim() ?? '');
 if (!data) return new Response('404', { status: 404 });
 ---
 <Blog lang="en" {...data} />
