@@ -152,8 +152,30 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
   .crumbs a:hover { text-decoration: underline; }
   .crumb-separator { color: #8c86a3; }
   .crumbs [aria-current] { color: var(--color-ink); }
-  .category-chip { display: inline-flex; align-items: center; padding: .25rem .7rem; border: 1px solid #455b82; border-radius: 999px; background: #222c45; color: #b7d9ff; font-size: .875rem; font-weight: 500; text-decoration: none; }
-  .category-chip:is(:hover, :focus-visible) { background: #33466d; color: white; }
+  .category-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 2rem;
+    padding: .3rem .8rem;
+    border: 1px solid #5765a0;
+    border-radius: 999px;
+    background: #222b4d;
+    color: #e2e8ff;
+    font-size: .8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+  .category-chip::before {
+    content: '';
+    flex: none;
+    width: .4rem;
+    height: .4rem;
+    border-radius: 50%;
+    background: #a6baff;
+  }
+  .category-chip:is(:hover, :focus-visible) { border-color: #a6baff; background: #333f70; color: white; }
   .card-chip { position: absolute; z-index: 1; inset: .75rem auto auto .75rem; }
   .magazine li { position: relative; }
   .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 12px; gap: 4px; }
