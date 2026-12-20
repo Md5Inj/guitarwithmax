@@ -41,16 +41,17 @@ export async function save(form: FormData, row: EditorRow | null, copy: WorkingC
     if (!post.markdown) return label + 'Введите текст статьи.';
   }
   try {
+    const now = new Date().toISOString();
     let statement;
     if (row?.published && action === 'draft') {
-      statement = db.prepare('UPDATE posts SET draft=?, revision=revision+1 WHERE id=? AND revision=?')
-        .bind(JSON.stringify(copy), row.id, revision);
+      statement = db.prepare('UPDATE posts SET draft=?, last_edited_at=?, revision=revision+1 WHERE id=? AND revision=?')
+        .bind(JSON.stringify(copy), now, row.id, revision);
     } else {
-      const values = [cover, JSON.stringify(content), published, new Date().toISOString()];
+      const values = [cover, JSON.stringify(content), published, published ? now : null, now, now];
       statement = row
-        ? db.prepare('UPDATE posts SET cover=?,content=?,published=?,modified=?,draft=NULL,revision=revision+1 WHERE id=? AND revision=?')
+        ? db.prepare('UPDATE posts SET cover=?,content=?,published=?,published_at=COALESCE(published_at,?),modified=?,last_edited_at=?,draft=NULL,revision=revision+1 WHERE id=? AND revision=?')
           .bind(...values, row.id, revision)
-        : db.prepare('INSERT INTO posts(cover,content,published,modified,en_slug,ru_slug) VALUES(?,?,?,?,?,?)')
+        : db.prepare('INSERT INTO posts(cover,content,published,published_at,modified,last_edited_at,en_slug,ru_slug) VALUES(?,?,?,?,?,?,?,?)')
           .bind(...values, en, ru);
     }
     const result = await statement.run();

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1047" height="170" viewBox="0 0 698 113" role="img" aria-labelledby="title">
+<title id="title">Jingle Bells: four-bar opening of the chorus, with beat counts</title>
+<rect width="698" height="113" fill="#fff"/>
+<g fill="none" stroke="#202020" stroke-width=".75">
+<path d="M10 33H680"/>
+<path d="M10 45H680"/>
+<path d="M10 57H680"/>
+<path d="M10 69H680"/>
+<path d="M10 81H680"/>
+<path d="M10 93H680"/>
+<path d="M10 33V93M680 33V93" stroke-width="1.1"/>
+<path d="M204 33V93M364 33V93M534 33V93" stroke-width="1.1"/>
+</g>
+<rect x="17" y="35" width="17" height="51" fill="#fff"/>
+<text x="25" y="46" fill="#111" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">T</text>
+<text x="25" y="61" fill="#111" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="25" y="76" fill="#111" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="64" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">1</text>
+<text x="104" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">2</text>
+<text x="144" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">3</text>
+<text x="184" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">4</text>
+<text x="224" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">1</text>
+<text x="264" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">2</text>
+<text x="304" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">3</text>
+<text x="344" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">4</text>
+<text x="384" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">1</text>
+<text x="424" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">2</text>
+<text x="464" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">3</text>
+<text x="504" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">4</text>
+<text x="544" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">1</text>
+<text x="584" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">2</text>
+<text x="624" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">3</text>
+<text x="664" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">4</text>
+<text x="524" y="15" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">&amp;</text>
+<rect x="58.5" y="27" width="11" height="12" fill="#fff"/>
+<text x="64" y="33" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">0</text>
+<rect x="98.5" y="27" width="11" height="12" fill="#fff"/>
+<text x="104" y="33" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">0</text>
+<rect x="138.5" y="27" width="11" height="12" fill="#fff"/>
+<text x="144" y="33" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">0</text>
+<rect x="218.5" y="27" width="11" height="12" fill="#fff"/>
+<text x="224" y="33" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">0</text>
+<rect x="258.5" y="27" width="11" height="12" fill="#fff"/>
+<text x="264" y="33" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">0</text>
+<rect x="298.5" y="27" width="11" height="12" fill="#fff"/>
+<text x="304" y="33" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">0</text>
+<rect x="378.5" y="27" width="11" height="12" fill="#fff"/>
+<text x="384" y="33" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">0</text>
+<rect x="418.5" y="27" width="11" height="12" fill="#fff"/>
+<text x="424" y="33" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">3</text>
+<rect x="458.5" y="39" width="11" height="12" fill="#fff"/>
+<text x="464" y="45" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">1</text>
+<rect x="518.5" y="39" width="11" height="12" fill="#fff"/>
+<text x="524" y="45" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">3</text>
+<rect x="538.5" y="27" width="11" height="12" fill="#fff"/>
+<text x="544" y="33" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">0</text>
+</svg>

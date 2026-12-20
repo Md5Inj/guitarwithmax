@@ -1,11 +1,40 @@
 import { strumming } from './strumming';
 import MarkdownIt from 'markdown-it';
 import { diagrams } from './fingerings';
+import { articleHeadingId, type ArticleHeading } from './articleHeadings';
 
 const md = new MarkdownIt({ html: false });
-export function renderMarkdown(text: string, mode: 'article' | 'editable' | 'diagrams' = 'article') {
+md.renderer.rules.heading_open = (tokens, index, options, _env, renderer) => {
+  const opening = renderer.renderToken(tokens, index, options);
+  const id = tokens[index].attrGet('id');
+  return id ? opening + `<a class="heading-anchor" href="#${encodeURIComponent(id)}">` : opening;
+};
+md.renderer.rules.heading_close = (tokens, index, options, _env, renderer) => {
+  const closing = renderer.renderToken(tokens, index, options);
+  return tokens[index - 2]?.attrGet('id') ? '</a>' + closing : closing;
+};
+export function renderArticleMarkdown(text: string) {
+  const headings: ArticleHeading[] = [];
+  const html = renderMarkdown(text, 'article', headings);
+  return { html, headings };
+}
+
+export function renderMarkdown(text: string, mode: 'article' | 'editable' | 'diagrams' = 'article', headings?: ArticleHeading[]) {
   const previews: string[] = [];
   const tokens = md.parse(text, {});
+  if (headings) {
+    const used = new Set<string>();
+    for (const [index, token] of tokens.entries()) {
+      if (token.type !== 'heading_open' || (token.tag !== 'h2' && token.tag !== 'h3')) continue;
+      const title = tokens[index + 1]?.children?.map(child => child.content).join('').trim();
+      if (!title) continue;
+      const id = articleHeadingId(title, used);
+      token.attrSet('id', id);
+      const inline = tokens[index + 1];
+      inline.children = inline.children?.filter(child => child.type !== 'link_open' && child.type !== 'link_close') ?? null;
+      headings.push({ id, title, level: token.tag === 'h2' ? 2 : 3 });
+    }
+  }
   for (let i=0; i<tokens.length; i++) {
     if (tokens[i].type !== 'table_open') continue;
     const rows:string[][] = [];

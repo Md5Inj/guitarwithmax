@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="159" height="63" viewBox="0 0 106 42" role="img" aria-labelledby="title">
+<title id="title">Jingle Bells variation: B string fret 1 to fret 3 with a hammer-on</title>
+<rect width="106" height="42" fill="#fff"/>
+<g fill="none" stroke="#202020" stroke-width=".75">
+<path d="M10 22H88"/>
+</g>
+<path d="M30 14 Q52.0 0 74 14" fill="none" stroke="#111" stroke-width="1.15"/>
+<rect x="22.5" y="16" width="11" height="12" fill="#fff"/>
+<text x="28" y="22" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">1</text>
+<rect x="70.5" y="16" width="11" height="12" fill="#fff"/>
+<text x="76" y="22" text-anchor="middle" dominant-baseline="central" fill="#111" font-family="Arial,sans-serif" font-size="13" font-weight="600">3</text>
+</svg>

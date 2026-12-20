@@ -144,6 +144,7 @@ const en = {
     contactTitle: 'Any questions? Send me a message.',
     backToHome: 'Back to home',
   },
+  blogContents: 'In this article',
   social: {
     email: 'Email',
     title: 'Me on social media',

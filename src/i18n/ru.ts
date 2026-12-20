@@ -146,6 +146,7 @@ const ru: Dictionary = {
     contactTitle: 'Есть вопросы? Напишите мне',
     backToHome: 'На главную',
   },
+  blogContents: 'В этой статье',
   social: {
     email: 'Электронная почта',
     title: 'Я в соцсетях',

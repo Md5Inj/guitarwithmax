@@ -27,6 +27,8 @@ export interface Row {
   revision: number;
   content: string;
   modified: string | null;
+  published_at: string | null;
+  last_edited_at: string | null;
 }
 function decode(row: Row) {
   return {
@@ -34,6 +36,7 @@ function decode(row: Row) {
     cover: covers.get(row.cover)!,
     slugs: { en: row.en_slug, ru: row.ru_slug },
     modified: row.modified,
+    publishedAt: row.published_at,
   };
 }
 
