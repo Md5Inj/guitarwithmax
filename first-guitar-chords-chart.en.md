@@ -1,10 +1,8 @@
-# First Guitar Chords: 8 Chord Shapes for Beginners
+# First Guitar Chords: Eight Shapes for Beginners
 
-Start with Em (E minor): it takes only two fingers, and you can strum all six strings. This guide covers Em, E, Am, A, D, C and G, plus a short F shape that does not require a full barre.
+Start with Em (E minor). It takes only two fingers, and you can strum all six strings. Below are eight beginner chord shapes: seven open-position chords and a short three-string version of F.
 
-## Chord diagrams
-
-The strings run from left to right, from the sixth and thickest to the first and thinnest. A number shows the fret; the number after the colon shows the finger: 1 index, 2 middle, 3 ring and 4 little finger. Zero means play the string open. X means skip it.
+## Beginner chord shapes
 
 | Chord | 6 | 5 | 4 | 3 | 2 | 1 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,40 +15,45 @@ The strings run from left to right, from the sixth and thickest to the first and
 | G | 3:3 | 2:2 | 0 | 0 | 0 | 3:4 |
 | F | x | x | 3:3 | 2:2 | 1:1 | x |
 
-The letters name the notes: E, A, D, C, G and F. A small **m** means minor: Am is A minor and Em is E minor. A chord without **m** is major.
+The letters name the chords. E is pronounced “E,” A “A,” D “D,” C “C,” G “G” and F “F.” A small **m** means minor: for example, Am is A minor. With no **m**, the chord is major, so A is A major.
 
-## How to play Em
+If chord diagrams are new to you, first read [how to read guitar chord diagrams](/blog/how-to-read-guitar-chord-diagrams/). That guide explains strings, frets, and the marks for open strings and strings to skip.
 
-Place your middle finger on the fifth string at the second fret. Place your ring finger on the fourth string at the second fret. Leave the other strings open and strum all six from the thickest to the thinnest.
+## How to read the Em diagram and place your fingers
 
-Then pick each string one at a time. If one sounds muted, check whether a nearby finger is touching it. Curl your fingers and press with the fingertip, close to the metal fret wire on the guitar-body side of the space.
+Picture the guitar upright, with the neck pointing up and the strings facing you. That is how the diagram is arranged: the leftmost line is the sixth, thickest string, and the rightmost line is the first, thinnest string. The spaces between the horizontal lines are frets. Fret one is just below the thick top line.
 
-## How to play F without a full barre
+Both dots on the Em diagram are on fret two. The number inside a dot tells you which finger to use: 1 is your index finger, 2 your middle finger, 3 your ring finger and 4 your little finger.
 
-This F shape uses only three fretted strings: put your ring finger on the fourth string at fret 3, your middle finger on the third string at fret 2, and your index finger on the second string at fret 1. Skip the first, fifth and sixth strings. Start your strum on the fourth string and play only strings 4, 3 and 2. They sound the notes F, A and C, which make an F chord.
+1. Use your middle finger to press the fifth string at fret two.
+2. Use your ring finger to press the neighbouring fourth string at the same fret.
+3. Strum all the strings from the sixth to the first. The **O** marks above the other four strings mean to play them open.
+
+Now pick each string separately. If the third string sounds muted, keep your ring finger on the fourth string and curl it a little more: the side of your finger may be touching the neighbouring string. Try the third string again. You will hear whether it rings clearly.
+
+## How to play F using three strings
+
+In this shape, press only three strings: use your ring finger on the fourth string at fret three, your middle finger on the third string at fret two, and your index finger on the second string at fret one. Skip the first, fifth and sixth strings. Start your strum on the fourth string and play only strings 4, 3 and 2. They sound F, A and C, the three notes of an F chord.
 
 ## Which string to start on
 
-Strings marked X are not part of the chord, so avoid them when you strum. Start on these strings for the shapes above:
+The X marks on D mean to skip the two leftmost strings and start on the fourth. The circle above it means it is open: play it even though no finger presses it.
 
-| Chord | Start on | Strings to play |
+| Starting string | Chords | Strings to play |
 | --- | --- | --- |
-| Em, E, G | 6th | sixth through first |
-| Am, A, C | 5th | fifth through first |
-| D | 4th | fourth through first |
-| F | 4th | fourth, third and second |
+| Sixth | Em, E, G | All six |
+| Fifth | Am, A, C | Fifth through first |
+| Fourth | D, F | Fourth through first for D; only 4, 3 and 2 for F |
 
-## Practise changing chords
+## How to change between chords
 
-Play Em, then add your index finger to the third string at fret 1. Keep your middle and ring fingers where they are: you are now playing E. Move between Em and E a few times by lifting and replacing your index finger.
+Play **Em**, then add your index finger to the third string at fret one. Keep your middle and ring fingers where they are. Strum all six strings again: you are now playing **E**. Lift and replace your index finger a few times to hear the difference between E minor and E major.
 
-Next, play Am and move to C. Keep your index and middle fingers in place. Move your ring finger from the third string at fret 2 to the fifth string at fret 3. Start both strums on the fifth string.
-
-Once those changes feel clearer, add F. Do not try to strum all six strings: play only the three fretted strings in this shape. First practise moving your fingers without a beat, then add a steady count.
+Next, play **Am**. Your index finger is on the second string at fret one; your middle and ring fingers are on the fourth and third strings at fret two. Start on the fifth string. To move to **C**, move only your ring finger from the third string to the fifth string at fret three. Strum from the fifth string again. Listen to the lowest note: Am has the open fifth string, while C has that same string pressed at fret three.
 
 ## Songs to practise
 
-Bob Dylan’s **Knockin’ on Heaven’s Door** uses G, D, Am and C. The Beatles’ **Let It Be** uses C, G, Am and F, among other chords. Open a chord chart and practise the changes at a comfortable speed. Some versions use a different key or fingering, or require a capo.
+Bob Dylan’s **Knockin’ on Heaven’s Door** can be played with G, D, Am and C. The Beatles’ **Let It Be** uses C, G, Am and F, among other chords. Open the chord chart and practise changing between the chords at a comfortable pace. Different versions may use another key or fingering, or require a capo.
 
 - [Knockin’ on Heaven’s Door chords on Ultimate Guitar](https://tabs.ultimate-guitar.com/tab/bob-dylan/knockin-on-heavens-door-chords-66559)
 - [Let It Be chords on Ultimate Guitar](https://tabs.ultimate-guitar.com/tab/the-beatles/let-it-be-chords-60690)
