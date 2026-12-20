@@ -10,8 +10,14 @@ let highlightTimer: number | undefined;
 function stopPendingHighlight() {
   if (scrollFallback !== undefined) window.clearTimeout(scrollFallback);
   window.removeEventListener('scrollend', finishScroll);
+  window.removeEventListener('scroll', scheduleFallback);
   document.removeEventListener('scrollend', finishScroll);
   scrollFallback = undefined;
+}
+
+function scheduleFallback() {
+  if (scrollFallback !== undefined) window.clearTimeout(scrollFallback);
+  scrollFallback = window.setTimeout(finishScroll, 180);
 }
 
 function flashHeading(heading: HTMLElement) {
@@ -55,8 +61,9 @@ for (const link of articleLinks) {
     pendingHeading = heading;
     window.addEventListener('scrollend', finishScroll, { once: true });
     document.addEventListener('scrollend', finishScroll, { once: true });
-    // Keep a fallback for browsers that do not emit `scrollend`.
-    scrollFallback = window.setTimeout(finishScroll, 1800);
+    window.addEventListener('scroll', scheduleFallback, { passive: true });
+    // Keep a debounce fallback for browsers that do not emit `scrollend`.
+    scrollFallback = window.setTimeout(finishScroll, 500);
   });
 }
 
