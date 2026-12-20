@@ -14,7 +14,6 @@ const button = 'flex-1 min-h-11 px-4 rounded-lg border text-[0.95rem] font-mediu
   aria-labelledby="consent-title"
   data-consent
   data-ga={site.analytics.google}
-  data-gtm={site.analytics.googleTagManager}
   data-ym={site.analytics.yandex}
   hidden
 >
@@ -32,7 +31,6 @@ const button = 'flex-1 min-h-11 px-4 rounded-lg border text-[0.95rem] font-mediu
   const KEY = 'consent';
   const banner = document.querySelector<HTMLElement>('[data-consent]')!;
   const id = banner.dataset.ga!;
-  const gtmId = banner.dataset.gtm!;
   const ymId = Number(banner.dataset.ym);
   const w = window as unknown as Record<string, unknown> & { dataLayer?: unknown[] };
   let choice: string | null = null;
@@ -60,11 +58,10 @@ const button = 'flex-1 min-h-11 px-4 rounded-lg border text-[0.95rem] font-mediu
   function start() {
     if (on || location.hostname !== 'guitarwithmax.com') return;
     on = true;
-    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' });
+    gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' });
     gtag('js', new Date());
     gtag('config', id);
     load(`https://www.googletagmanager.com/gtag/js?id=${id}`);
-    load(`https://www.googletagmanager.com/gtm.js?id=${gtmId}`);
 
     ymQueue.l = Date.now();
     w.ym = ymQueue;
