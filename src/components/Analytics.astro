@@ -1,0 +1,70 @@
+---
+import { site } from '../config/site';
+---
+
+<span hidden data-site-analytics data-ga={site.analytics.google} data-ym={site.analytics.yandex}></span>
+
+<script>
+  const config = document.querySelector<HTMLElement>('[data-site-analytics]');
+  const id = config?.dataset.ga;
+  const ymId = Number(config?.dataset.ym);
+  const w = window as unknown as Record<string, unknown> & { dataLayer?: unknown[] };
+
+  function gtag(..._args: unknown[]) {
+    (w.dataLayer ??= []).push(arguments);
+  }
+
+  type Ym = { (...args: unknown[]): void; a?: unknown[]; l?: number };
+  const ymQueue: Ym = function () { (ymQueue.a ??= []).push(arguments); };
+
+  function load(src: string) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = src;
+    document.head.append(script);
+  }
+
+  // Keep local and preview visits out of production analytics.
+  if (id && ymId && location.hostname === 'guitarwithmax.com') {
+    w.ym = ymQueue;
+    ymQueue.l = Date.now();
+
+    gtag('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+    });
+    gtag('js', new Date());
+    gtag('config', id);
+    load(`https://www.googletagmanager.com/gtag/js?id=${id}`);
+
+    ymQueue(ymId, 'init', {
+      ssr: true,
+      clickmap: true,
+      trackLinks: true,
+      accurateTrackBounce: true,
+      webvisor: true,
+      referrer: document.referrer,
+      url: location.href,
+    });
+    load(`https://mc.yandex.ru/metrika/tag.js?id=${ymId}`);
+
+    const track = (name: string, params = {}) => {
+      gtag('event', name, params);
+      ymQueue(ymId, 'reachGoal', name, params);
+    };
+
+    document.addEventListener('lesson-booked', () => track('book_lesson'));
+    document.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest?.('a');
+      if (!link) return;
+      if (link.dataset.calLink) return track('open_calendar');
+
+      const method = /^https:\/\/(t\.me|wa\.me|(?:www\.)?instagram\.com)\//.exec(link.href)?.[1]
+        ?? (link.protocol === 'mailto:' ? 'email' : '');
+      const names: Record<string, string> = { 't.me': 'telegram', 'wa.me': 'whatsapp', email: 'email' };
+      if (method && !link.dataset.video) track('contact', { method: names[method] ?? 'instagram' });
+    }, true);
+  }
+</script>

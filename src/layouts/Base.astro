@@ -1,7 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Consent from '../components/Consent.astro';
+import Analytics from '../components/Analytics.astro';
 import BookingEmbed from '../components/BookingEmbed.astro';
 import type { Dictionary } from '../i18n/en';
 import { site } from '../config/site';
@@ -58,7 +58,7 @@ const jsonLd = {
 <script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
   gtag('js', new Date());
 </script>
 <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${site.analytics.googleTagManager}`}></script>
@@ -94,6 +94,6 @@ const jsonLd = {
 <slot />
 <Footer t={t} slug={alternate} />
 {!page && <BookingEmbed />}
-<Consent t={t} />
+<Analytics />
 </body>
 </html>

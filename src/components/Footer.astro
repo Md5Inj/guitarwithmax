@@ -42,7 +42,6 @@ const heading = 'text-[0.95rem] font-medium text-ink mb-1 xl:mb-[14px]';
         <h3 class={heading}>{t.footer.infoTitle}</h3>
         <ul class="grid xl:gap-[10px]">
           {legalSlugs.map((s) => <li><a class={link} href={`${t.path}${s}/`}>{legal[t.lang as 'en' | 'ru'][s].short}</a></li>)}
-          <li><button type="button" class={`${link} cursor-pointer`} data-consent-open>{t.consent.settings}</button></li>
         </ul>
       </nav>
       <div>
