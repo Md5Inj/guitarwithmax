@@ -1,5 +1,3 @@
-# Christmas and New Year Guitar Songs: Chords and Lyrics
-
 Here are six Christmas and New Year songs for guitar: **Jingle Bells**, **Silent Night**, **Deck the Halls**, **Auld Lang Syne**, **Carol of the Bells**, and **Last Christmas**. Chords are placed above the lyrics where they change. Each song includes a strumming pattern.
 
 The **↓** arrow means a downstroke, from the thickest string toward the thinnest. **↑** means an upstroke. See [how to read guitar chord diagrams](/blog/how-to-read-guitar-chord-diagrams/) for open chord shapes.
