@@ -8,8 +8,9 @@ Strumming pattern in 4/4:
 
 | Count | 1 | & | 2 | & | 3 | & | 4 | & |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pattern | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ |
-Alternate downstrokes and upstrokes on every eighth note. Count “1 and 2 and 3 and 4 and.”
+| Pattern | ↓ | — | ↓ | ↑ | ↓ | — | ↓ | ↑ |
+
+Play clear downstrokes on beats 1, 2, 3, and 4. Add a light upstroke between beats 2 and 3.
 
 ```text
 G                         C
@@ -65,8 +66,9 @@ Strumming pattern in 3/4:
 
 | Count | 1 | & | 2 | & | 3 | & |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pattern | ↓ | — | ↓ | ↑ | ↓ | — |
-Use this gentle waltz feel. Make beat one a little stronger, then add a light upstroke between beats two and three.
+| Pattern | ↓ | — | ↓ | — | ↓ | — |
+
+This is a calm waltz. Play one soft downstroke on each of the three beats and emphasize beat one.
 
 ```text
 D                 A7       D
@@ -115,8 +117,9 @@ Strumming pattern in 4/4 with upstrokes:
 
 | Count | 1 | & | 2 | & | 3 | & | 4 | & |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pattern | ↓ | — | ↓ | ↑ | ↓ | — | ↓ | ↑ |
-Keep the strum buoyant: down on beats one, two, three, and four, with upstrokes after beats two and four.
+| Pattern | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ |
+
+Play steady eighth notes, alternating down and up. Give the first beat of each bar a little more weight.
 
 ```text
 G                    Em
@@ -178,7 +181,8 @@ Strumming pattern in 3/4:
 | Count | 1 | & | 2 | & | 3 | & |
 | --- | --- | --- | --- | --- | --- | --- |
 | Pattern | ↓ | — | ↓ | ↑ | ↓ | ↑ |
-Keep a relaxed waltz pulse. Emphasize beat one and play beats two and three more lightly.
+
+Keep a waltz pulse: play beat one down, then add light upstrokes between beats two and three.
 
 ```text
 G                 D7       G
@@ -243,8 +247,9 @@ Strumming pattern in 3/4:
 
 | Count | 1 | & | 2 | & | 3 | & |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pattern | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ |
-Alternate downstrokes and upstrokes on every eighth note. Make the first stroke slightly stronger and keep the others lighter.
+| Pattern | ↓ | ↑ | ↓ | — | ↓ | — |
+
+Keep a steady three-beat pulse. Play down and up on beat one, then leave more space between the next strokes.
 
 ```text
 Em
@@ -324,6 +329,7 @@ Strumming pattern in 4/4:
 | Count | 1 | & | 2 | & | 3 | & | 4 | & |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Pattern | ↓ | — | ↓ | ↑ | — | ↑ | ↓ | ↑ |
+
 Try down, down up, up, down up. Count “1 and 2 and 3 and 4 and,” and keep your strumming hand moving through the rests.
 
 ```text
