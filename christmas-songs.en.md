@@ -63,7 +63,7 @@ Then hitch him to an open sleigh and crack, you'll take the lead.
 Strumming pattern in 3/4:
 
 | Count | 1 | 2 | 3 |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | Pattern | ↓ | ↓ | ↓ |
 
 ```text
@@ -173,7 +173,7 @@ Fa la la la la, la la la la.
 Strumming pattern in 3/4:
 
 | Count | 1 | 2 | 3 |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | Pattern | ↓ | ↓ | ↓ |
 
 ```text
