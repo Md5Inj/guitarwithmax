@@ -3,7 +3,7 @@ const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '
 export function strumming([header, ...rows]: string[][]) {
   if (!header || !/^(сч[её]т|count)$/i.test(header[0]) || !rows.length) return '';
   const beats = header.slice(1);
-  if (![4, 8].includes(beats.length) || beats.some(b => !b)) return '';
+  if (![3, 4, 6, 8].includes(beats.length) || beats.some(b => !b)) return '';
   const width = 432;
   const step = 400 / beats.length;
   const bars = [];
@@ -15,7 +15,7 @@ export function strumming([header, ...rows]: string[][]) {
     const y = hasChords ? 75 : 52;
     const columns = marks.map((match, i) => {
       const [, chord, stroke] = match!;
-      const offbeat = beats.length === 8 && i % 2;
+      const offbeat = (beats.length === 6 || beats.length === 8) && i % 2;
       const arrow = /[↓↑]/.test(stroke)
         ? `<path d="M0 -15V15 M-10 5L0 15L10 5" transform="rotate(${stroke === '↑' ? 180 : 0})" stroke="#262626" stroke-width="4"/>`
         : '<path d="M-7 0H7" stroke="#777" stroke-width="3"/>';
