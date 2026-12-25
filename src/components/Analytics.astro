@@ -2,12 +2,14 @@
 import { site } from '../config/site';
 ---
 
-<span hidden data-site-analytics data-ga={site.analytics.google} data-ym={site.analytics.yandex}></span>
+<span hidden data-site-analytics data-ga={site.analytics.google} data-ym={site.analytics.yandex}
+  data-logrocket={site.analytics.logrocket}></span>
 
 <script>
   const config = document.querySelector<HTMLElement>('[data-site-analytics]');
   const id = config?.dataset.ga;
   const ymId = Number(config?.dataset.ym);
+  const logrocketId = config?.dataset.logrocket;
   const w = window as unknown as Record<string, unknown> & { dataLayer?: unknown[] };
 
   function gtag(..._args: unknown[]) {
@@ -26,6 +28,21 @@ import { site } from '../config/site';
 
   // Keep local and preview visits out of production analytics.
   if (id && ymId && location.hostname === 'guitarwithmax.com') {
+    if (logrocketId) {
+      void import('logrocket').then(({ default: LogRocket }) => {
+        LogRocket.init(logrocketId, {
+          shouldCaptureIP: false,
+          dom: { inputSanitizer: true },
+          network: {
+            requestSanitizer: (request) => ({ ...request, headers: {}, body: null }),
+            responseSanitizer: (response) => ({ ...response, headers: {}, body: null }),
+          },
+        });
+      }).catch(() => {
+        // Analytics must not interrupt the site if the recording SDK fails to load.
+      });
+    }
+
     w.ym = ymQueue;
     ymQueue.l = Date.now();
 
