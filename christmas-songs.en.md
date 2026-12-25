@@ -4,11 +4,12 @@ The **↓** arrow means a downstroke, from the thickest string toward the thinne
 
 ## Jingle Bells
 
-Strumming pattern:
+Strumming pattern in 4/4:
 
-| Count | 1 | 2 | 3 | 4 |
-| --- | --- | --- | --- | --- |
-| Pattern | ↓ | ↓ | ↓ | ↓ |
+| Count | 1 | & | 2 | & | 3 | & | 4 | & |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Pattern | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ |
+Alternate downstrokes and upstrokes on every eighth note. Count “1 and 2 and 3 and 4 and.”
 
 ```text
 G                         C
@@ -62,9 +63,10 @@ Then hitch him to an open sleigh and crack, you'll take the lead.
 
 Strumming pattern in 3/4:
 
-| Count | 1 | 2 | 3 |
-| --- | --- | --- | --- |
-| Pattern | ↓ | ↓ | ↓ |
+| Count | 1 | & | 2 | & | 3 | & |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pattern | ↓ | — | ↓ | ↑ | ↓ | — |
+Use this gentle waltz feel. Make beat one a little stronger, then add a light upstroke between beats two and three.
 
 ```text
 D                 A7       D
@@ -109,11 +111,12 @@ Jesus, Lord, at Thy birth.
 
 ## Deck the Halls
 
-Strumming pattern with upstrokes:
+Strumming pattern in 4/4 with upstrokes:
 
 | Count | 1 | & | 2 | & | 3 | & | 4 | & |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Pattern | ↓ | — | ↓ | ↑ | ↓ | — | ↓ | ↑ |
+Keep the strum buoyant: down on beats one, two, three, and four, with upstrokes after beats two and four.
 
 ```text
 G                    Em
@@ -172,9 +175,10 @@ Fa la la la la, la la la la.
 
 Strumming pattern in 3/4:
 
-| Count | 1 | 2 | 3 |
-| --- | --- | --- | --- |
-| Pattern | ↓ | ↓ | ↓ |
+| Count | 1 | & | 2 | & | 3 | & |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pattern | ↓ | — | ↓ | ↑ | ↓ | ↑ |
+Keep a relaxed waltz pulse. Emphasize beat one and play beats two and three more lightly.
 
 ```text
 G                 D7       G
@@ -235,11 +239,12 @@ For auld lang syne.
 
 ## Carol of the Bells
 
-Strumming pattern:
+Strumming pattern in 3/4:
 
-| Count | 1 | 2 | 3 | 4 |
-| --- | --- | --- | --- | --- |
-| Pattern | ↓ | ↓ | ↓ | ↓ |
+| Count | 1 | & | 2 | & | 3 | & |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pattern | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ |
+Alternate downstrokes and upstrokes on every eighth note. Make the first stroke slightly stronger and keep the others lighter.
 
 ```text
 Em
@@ -314,11 +319,12 @@ Ding, dong, ding, dong
 
 ## Last Christmas
 
-Strumming pattern:
+Strumming pattern in 4/4:
 
-| Count | 1 | 2 | 3 | 4 |
-| --- | --- | --- | --- | --- |
-| Pattern | ↓ | ↓ | ↓ | ↓ |
+| Count | 1 | & | 2 | & | 3 | & | 4 | & |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Pattern | ↓ | — | ↓ | ↑ | — | ↑ | ↓ | ↑ |
+Try down, down up, up, down up. Count “1 and 2 and 3 and 4 and,” and keep your strumming hand moving through the rests.
 
 ```text
 [Intro]
