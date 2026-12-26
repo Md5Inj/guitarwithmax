@@ -1,21 +1,62 @@
 import { site, type Lang } from '../config/site';
+import { formatApproxGbp, formatUsd, formatUsdPerGbp } from '../lib/pricing';
+
+export function termsPriceList(lang: Lang, showGbp: boolean) {
+  const { single, pass4, pass8 } = site.offers;
+  const usd = (amount: number) => formatUsd(amount, lang);
+  if (!showGbp) {
+    return lang === 'ru'
+      ? [`Разовый урок: ${usd(single)}`, `Абонемент на 4 урока: ${usd(pass4)}`, `Абонемент на 8 уроков: ${usd(pass8)}`]
+      : [`Single lesson: ${usd(single)}`, `Pass for 4 lessons: ${usd(pass4)}`, `Pass for 8 lessons: ${usd(pass8)}`];
+  }
+  return lang === 'ru'
+    ? [
+        `Разовый урок: ${usd(single)} / ${formatApproxGbp(single)}`,
+        `Абонемент на 4 урока: ${usd(pass4)} / ${formatApproxGbp(pass4)}`,
+        `Абонемент на 8 уроков: ${usd(pass8)} / ${formatApproxGbp(pass8)}`,
+        `Суммы в фунтах приблизительные, из расчёта около 1 GBP = ${formatUsdPerGbp('ru')}. Оплата проходит в долларах.`,
+      ]
+    : [
+        `Single lesson: ${usd(single)} / ${formatApproxGbp(single)}`,
+        `Pass for 4 lessons: ${usd(pass4)} / ${formatApproxGbp(pass4)}`,
+        `Pass for 8 lessons: ${usd(pass8)} / ${formatApproxGbp(pass8)}`,
+        `GBP amounts are approximate, at about 1 GBP = ${formatUsdPerGbp()}. Lessons are charged in USD.`,
+      ];
+}
 
 export const legalSlugs = ['terms', 'refunds', 'delivery', 'privacy'] as const;
 export type LegalSlug = (typeof legalSlugs)[number];
 
-interface LegalPage {
+export interface LegalPage {
   title: string;
   short: string;
   description: string;
-  sections: { title: string; text?: string[]; list?: string[] }[];
+  sections: { id?: 'prices'; title: string; text?: string[]; list?: string[] }[];
+}
+
+export interface LegalContact {
+  title: string;
+  seller: string;
+  address: string;
+  phone: string;
+  email: string;
 }
 
 interface LegalTexts extends Record<LegalSlug, LegalPage> {
   updated: string;
-  contact: { title: string; seller: string; address: string; phone: string; email: string };
+  contact: LegalContact;
 }
 
-const { single, pass4, pass8 } = site.offers;
+export function resolveLegalPage(lang: Lang, slug: LegalSlug, showGbp: boolean) {
+  const texts = legal[lang];
+  const page = texts[slug];
+  const sections = slug === 'terms'
+    ? page.sections.map((section) => (section.id === 'prices' ? { ...section, list: termsPriceList(lang, showGbp) } : section))
+    : page.sections;
+  return { page: { ...page, sections }, updated: texts.updated, contact: texts.contact };
+}
+
+const { single, pass4 } = site.offers;
 
 const en: LegalTexts = {
   updated: 'Last updated: 26 December 2026',
@@ -33,7 +74,7 @@ const en: LegalTexts = {
     sections: [
       { title: 'Who provides the lessons', text: [`Lessons are provided by individual entrepreneur ${site.owner}, registered in Georgia. By booking or paying for a lesson you agree to these terms.`] },
       { title: 'What you get', text: ['One-on-one online guitar lessons over Zoom, in English or Russian. The first lesson lasts 30 minutes and is free. A paid lesson lasts one hour.'] },
-      { title: 'Prices', list: [`Single lesson: $${single}`, `Pass for 4 lessons: $${pass4}`, `Pass for 8 lessons: $${pass8}`] },
+      { id: 'prices', title: 'Prices', list: termsPriceList('en', false) },
       { title: 'Payment', text: ['Lessons and passes are paid for in advance. The price you see before paying is the price you pay. Your bank may add its own fee for currency conversion.'] },
       { title: 'Passes', text: ['A pass is valid for one year from the day of payment. It is personal and cannot be passed on to another student.'] },
       { title: 'Rescheduling and cancelling', text: ["You can reschedule or cancel a lesson with at least 24 hours' notice at no cost. If you cancel later or don't come, the lesson counts as used. If I have to cancel, you choose between a new time and a full refund."] },
@@ -48,7 +89,7 @@ const en: LegalTexts = {
     description: 'When and how GuitarWithMax refunds single guitar lessons and lesson passes.',
     sections: [
       { title: 'Single lesson', list: ["Cancelled with at least 24 hours' notice: full refund or a new time, your choice.", "Cancelled later, or you didn't come: no refund.", 'Cancelled by me: full refund or a new time, your choice.'] },
-      { title: 'Passes', text: [`You can return a pass at any time within its one-year term. Lessons already used are counted at the single price of $${single}, and the rest is refunded.`, `For example, you paid $${pass4} for 4 lessons and used one. The refund is $${pass4} − $${single} = $${pass4 - single}.`, 'When the year is over, unused lessons expire and are not refunded.'] },
+      { title: 'Passes', text: [`You can return a pass at any time within its one-year term. Lessons already used are counted at the single price of ${formatUsd(single)}, and the rest is refunded.`, `For example, you paid ${formatUsd(pass4)} for 4 lessons and used one. The refund is ${formatUsd(pass4)} − ${formatUsd(single)} = ${formatUsd(pass4 - single)}.`, 'When the year is over, unused lessons expire and are not refunded.'] },
       { title: 'How to ask for a refund', text: [`Write to ${site.contacts.email} with your name and the date of payment. I refund the money within 7 days, to the same card or account you paid from. Your bank may take a few more days to show it.`] },
     ],
   },
@@ -95,7 +136,7 @@ const ru: LegalTexts = {
     sections: [
       { title: 'Кто проводит уроки', text: [`Уроки проводит индивидуальный предприниматель ${site.owner}, зарегистрированный в Грузии. Записываясь на урок или оплачивая его, вы соглашаетесь с этими условиями.`] },
       { title: 'Что вы получаете', text: ['Индивидуальные онлайн-уроки гитары в Zoom, на русском или английском. Первый урок длится 30 минут и бесплатный. Платный урок длится час.'] },
-      { title: 'Цены', list: [`Разовый урок: $${single}`, `Абонемент на 4 урока: $${pass4}`, `Абонемент на 8 уроков: $${pass8}`] },
+      { id: 'prices', title: 'Цены', list: termsPriceList('ru', false) },
       { title: 'Оплата', text: ['Уроки и абонементы оплачиваются заранее. Вы платите ту цену, которую видите перед оплатой. Ваш банк может взять свою комиссию за конвертацию валюты.'] },
       { title: 'Абонементы', text: ['Абонемент действует год со дня оплаты. Он личный, передать его другому ученику нельзя.'] },
       { title: 'Перенос и отмена', text: ['Перенести или отменить урок можно бесплатно, если предупредить хотя бы за 24 часа. Если отменить позже или не прийти, урок считается проведённым. Если урок отменяю я, вы выбираете: новое время или полный возврат.'] },
@@ -110,7 +151,7 @@ const ru: LegalTexts = {
     description: 'Когда и как GuitarWithMax возвращает деньги за разовые уроки гитары и абонементы.',
     sections: [
       { title: 'Разовый урок', list: ['Отменили хотя бы за 24 часа: полный возврат или новое время, на ваш выбор.', 'Отменили позже или не пришли: деньги не возвращаются.', 'Урок отменил я: полный возврат или новое время, на ваш выбор.'] },
-      { title: 'Абонементы', text: [`Вернуть абонемент можно в любой момент в течение года, пока он действует. Проведённые уроки считаются по цене разового, $${single}, остальное возвращается.`, `Например, вы заплатили $${pass4} за 4 урока и провели один. Вернётся $${pass4} − $${single} = $${pass4 - single}.`, 'Когда год заканчивается, неиспользованные уроки сгорают, и деньги за них не возвращаются.'] },
+      { title: 'Абонементы', text: [`Вернуть абонемент можно в любой момент в течение года, пока он действует. Проведённые уроки считаются по цене разового, ${formatUsd(single, 'ru')}, остальное возвращается.`, `Например, вы заплатили ${formatUsd(pass4, 'ru')} за 4 урока и провели один. Вернётся ${formatUsd(pass4, 'ru')} − ${formatUsd(single, 'ru')} = ${formatUsd(pass4 - single, 'ru')}.`, 'Когда год заканчивается, неиспользованные уроки сгорают, и деньги за них не возвращаются.'] },
       { title: 'Как вернуть деньги', text: [`Напишите на ${site.contacts.email}, укажите имя и дату оплаты. Я верну деньги в течение 7 дней на ту же карту или счёт, с которых вы платили. Банк может зачислять их ещё несколько дней.`] },
     ],
   },

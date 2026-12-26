@@ -1,16 +1,12 @@
 ---
-export const prerender = true;
+export const prerender = false;
 import Base from '../layouts/Base.astro';
 import Legal from '../components/Legal.astro';
-import t from '../i18n/en';
-import { legal, legalSlugs, type LegalSlug } from '../i18n/legal';
+import { getLegalView } from '../lib/page-data';
 
-export function getStaticPaths() {
-  return legalSlugs.map((slug) => ({ params: { slug } }));
-}
-const slug = Astro.params.slug as LegalSlug;
-const { title, description } = legal.en[slug];
+const view = getLegalView('en', Astro.params.slug, Astro.locals.showGbp);
+if (!view) return new Response('404', { status: 404 });
 ---
-<Base t={t} page={{ slug, title, description }}>
-  <Legal lang="en" slug={slug} />
+<Base t={view.t} page={{ slug: view.slug, title: view.title, description: view.description }}>
+  <Legal page={view.page} updated={view.updated} contact={view.contact} />
 </Base>

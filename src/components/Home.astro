@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import Videos from './Videos.astro';
 import { site } from '../config/site';
 import type { Dictionary } from '../i18n/en';
+import type { HomePrices } from '../i18n/prices';
 import aboutPhoto from '../assets/photos/about.webp?url';
 import firstLessonPhoto from '../assets/photos/first-lesson.webp?url';
 import lesson1 from '../assets/photos/lesson-1.webp?url';
@@ -17,9 +18,10 @@ import hero3 from '../assets/photos/hero-3.webp?url';
 
 interface Props {
   t: Dictionary;
+  prices: HomePrices;
 }
-const { t } = Astro.props;
-const { hero, who, how, lesson, play, about, prices, faq, final, social } = t;
+const { t, prices } = Astro.props;
+const { hero, who, how, lesson, play, about, faq, final, social } = t;
 
 const lessonPhotos = [lesson1, lesson2, lesson3, lesson4];
 
@@ -29,10 +31,7 @@ const icons = {
   facts: ['languages', 'guitar', 'music'],
 } as const;
 
-const [firstLesson, ...paidLessons] = prices.items;
-// Discount of a pass against the same number of single lessons.
-const saving = (lessons: number, total: number) => `−${Math.floor((1 - total / (lessons * site.offers.single)) * 100)}%`;
-const savings = [null, saving(4, site.offers.pass4), saving(8, site.offers.pass8)];
+const { firstLesson, paidLessons } = prices;
 
 const section = 'py-10 md:py-24 lg:py-32';
 const split = 'wrap grid gap-6 md:gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16';
@@ -64,97 +63,6 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   </div>
 </main>
 </div>
-
-<section class:list={[section, 'bg-surface']} id="prices" aria-labelledby="prices-title">
-  <div class="wrap">
-    <h2 id="prices-title" class={h2}>{prices.title}</h2>
-    <p class="mt-3 md:mt-5 text-muted max-w-[52ch]">{prices.lead}</p>
-    <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-[5fr_7fr]">
-      <div class="relative flex items-end min-h-[480px] md:min-h-[620px] lg:min-h-[560px] rounded-[14px] overflow-hidden">
-        <img class="absolute inset-x-0 top-0 md:-top-[7%] w-full h-full md:h-[107%] object-cover object-top max-md:scale-[1.35] max-md:origin-[50%_6%]" src={firstLessonPhoto} width="1086" height="1358" alt={prices.photoAlt} loading="lazy">
-        <div class="relative w-full px-5 pb-5 pt-24 md:px-7 md:pb-7 md:pt-32 bg-[linear-gradient(to_top,var(--color-night)_8%,rgb(18_17_29/0.75)_50%,transparent)]">
-          <h3>{firstLesson.title}</h3>
-          <span class="block mt-2 mb-1.5 text-[clamp(3rem,5vw,4.4rem)] font-light tracking-[-0.035em] leading-none">{firstLesson.price}</span>
-          <small class="text-[0.9rem]">{firstLesson.note}</small>
-          <p class="mt-3 text-[0.97rem] leading-[1.5] text-ink/85 max-w-[40ch]">{firstLesson.text}</p>
-        </div>
-      </div>
-      <ul class="grid gap-3 md:gap-5">
-        {paidLessons.map((p, i) => {
-          const best = i === paidLessons.length - 1;
-          return (
-            <li class:list={['flex items-center justify-between gap-4 md:gap-7 px-5 py-[18px] md:px-8 md:py-7 rounded-[14px] bg-[#252339] border', best ? 'border-[#f0a45c]' : 'border-transparent']}>
-              <div>
-                <h3>{p.title}{savings[i] && <b class="ml-2 text-[0.82rem] font-semibold whitespace-nowrap text-[#f0a45c]">{savings[i]}</b>}</h3>
-                <p class="mt-1.5 md:mt-2 text-[0.97rem] leading-[1.5] max-w-[40ch] text-muted">{p.text}</p>
-              </div>
-              <div class="flex-none text-right whitespace-nowrap">
-                <span class="block text-[clamp(2.3rem,3.6vw,3.6rem)] font-light tracking-[-0.035em] leading-none">{p.price}</span>
-                {p.note && <small class="block mt-1.5 text-[0.9rem] text-muted">{p.note}</small>}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class:list={[section, 'bg-night']} id="who" aria-labelledby="who-title">
-  <div class={split}>
-    <div>
-      <h2 id="who-title" class={h2}>{who.title}</h2>
-      <p class={lead}>{who.lead}</p>
-    </div>
-    <ul class="max-md:swipe-row">
-      {who.rows.map((r, i) => (
-        <li class="grid gap-[6px] content-start md:grid-cols-[36px_1fr] md:gap-x-6 max-md:p-5 max-md:rounded-xl max-md:bg-surface max-md:border md:py-[26px] md:border-b border-line md:first:pt-0">
-          <Icon name={icons.who[i]} class="size-8 md:size-9 md:row-span-2 max-md:mb-2 text-sky" />
-          <h3>{r.title}</h3><p class="text-muted max-w-[52ch]">{r.text}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<section class:list={[section, 'bg-surface']} id="how" aria-labelledby="how-title">
-  <div class="wrap">
-    <h2 id="how-title" class:list={[h2, 'max-w-none']}>{how.title}</h2>
-    <p class="mt-3 md:mt-5 text-muted">{how.lead}</p>
-    <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-2">
-      <img class="block w-full aspect-[3/2] lg:aspect-auto lg:h-0 lg:min-h-full object-cover object-[45%_50%] rounded-[14px]" src={onlineLesson} width="1536" height="1024" alt={how.photoAlt} loading="lazy">
-      <ol class="grid gap-3 md:gap-5 md:grid-cols-2">
-        {how.steps.map((s, i) => (
-          <li class:list={['flex gap-5 md:flex-col md:gap-12 px-5 py-[18px] md:p-7 rounded-[14px] bg-[#252339] border', i === 1 ? 'border-[#f0a45c]' : 'border-transparent']}>
-            <span class:list={['flex-none w-7 text-[2.3rem] md:text-[3.4rem] font-light tracking-[-0.035em] leading-none', i === 1 && 'text-[#f0a45c]']} aria-hidden="true">{i + 1}</span>
-            <div>
-              <h3>{s.title}</h3>
-              <p class="mt-1 md:mt-2 text-muted">{s.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class:list={[section, 'bg-night']} id="lesson" aria-labelledby="lesson-title">
-  <div class="wrap">
-    <h2 id="lesson-title" class={h2.replace('max-w-[12ch]', '')}>{lesson.title}</h2>
-    <p class={lead}>{lesson.lead}</p>
-    <ol class="max-md:swipe-row mt-7 md:mt-14 md:grid md:grid-cols-2 md:gap-10 xl:grid-cols-4">
-      {lesson.flow.map((s, i) => (
-        <li class="max-md:px-[18px] max-md:pb-5 max-md:rounded-2xl max-md:bg-surface max-md:border max-md:border-line max-md:overflow-hidden">
-          <div class="max-md:h-[270px] max-md:-mx-[18px] md:aspect-[4/5] md:rounded-[14px] overflow-hidden">
-            <img class="block size-full object-cover brightness-[.62]" src={lessonPhotos[i]} width="800" height="800" alt="" loading="lazy">
-          </div>
-          <span class="relative -mt-[22px] mb-3 md:ml-5 md:mb-4 grid place-items-center size-11 rounded-full bg-stage ring-4 ring-surface md:ring-night text-[1.2rem] font-medium leading-none text-ink" aria-hidden="true">{i + 1}</span>
-          <h3 class="mb-1.5 md:mb-2 text-ink">{s.title}</h3><p class="text-muted">{s.text}</p>
-        </li>
-      ))}
-    </ol>
-  </div>
-</section>
 
 <section class:list={[section, 'bg-surface']} id="about" aria-labelledby="about-title">
   <div class={split}>
@@ -204,6 +112,99 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
     <h2 id="play-title" class:list={[h2, 'max-w-none']}>{play.title}</h2>
     <p class="mt-3 md:mt-5 text-muted max-w-[60ch]">{play.lead}</p>
     <Videos labels={play.labels} class="mt-6 md:mt-12" />
+  </div>
+</section>
+
+<section class:list={[section, 'bg-surface']} id="who" aria-labelledby="who-title">
+  <div class={split}>
+    <div>
+      <h2 id="who-title" class={h2}>{who.title}</h2>
+      <p class={lead}>{who.lead}</p>
+    </div>
+    <ul class="max-md:swipe-row">
+      {who.rows.map((r, i) => (
+        <li class="grid gap-[6px] content-start md:grid-cols-[36px_1fr] md:gap-x-6 max-md:p-5 max-md:rounded-xl max-md:bg-night max-md:border md:py-[26px] md:border-b border-line md:first:pt-0">
+          <Icon name={icons.who[i]} class="size-8 md:size-9 md:row-span-2 max-md:mb-2 text-sky" />
+          <h3>{r.title}</h3><p class="text-muted max-w-[52ch]">{r.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class:list={[section, 'bg-night']} id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title" class:list={[h2, 'max-w-none']}>{how.title}</h2>
+    <p class="mt-3 md:mt-5 text-muted">{how.lead}</p>
+    <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-2">
+      <img class="block w-full aspect-[3/2] lg:aspect-auto lg:h-0 lg:min-h-full object-cover object-[45%_50%] rounded-[14px]" src={onlineLesson} width="1536" height="1024" alt={how.photoAlt} loading="lazy">
+      <ol class="grid gap-3 md:gap-5 md:grid-cols-2">
+        {how.steps.map((s, i) => (
+          <li class:list={['flex gap-5 md:flex-col md:gap-12 px-5 py-[18px] md:p-7 rounded-[14px] bg-[#252339] border', i === 1 ? 'border-[#f0a45c]' : 'border-transparent']}>
+            <span class:list={['flex-none w-7 text-[2.3rem] md:text-[3.4rem] font-light tracking-[-0.035em] leading-none', i === 1 && 'text-[#f0a45c]']} aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{s.title}</h3>
+              <p class="mt-1 md:mt-2 text-muted">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class:list={[section, 'bg-surface']} id="lesson" aria-labelledby="lesson-title">
+  <div class="wrap">
+    <h2 id="lesson-title" class={h2.replace('max-w-[12ch]', '')}>{lesson.title}</h2>
+    <p class={lead}>{lesson.lead}</p>
+    <ol class="max-md:swipe-row mt-7 md:mt-14 md:grid md:grid-cols-2 md:gap-10 xl:grid-cols-4">
+      {lesson.flow.map((s, i) => (
+        <li class="max-md:px-[18px] max-md:pb-5 max-md:rounded-2xl max-md:bg-night max-md:border max-md:border-line max-md:overflow-hidden">
+          <div class="max-md:h-[270px] max-md:-mx-[18px] md:aspect-[4/5] md:rounded-[14px] overflow-hidden">
+            <img class="block size-full object-cover brightness-[.62]" src={lessonPhotos[i]} width="800" height="800" alt="" loading="lazy">
+          </div>
+          <span class="relative -mt-[22px] mb-3 md:ml-5 md:mb-4 grid place-items-center size-11 rounded-full bg-stage ring-4 ring-night md:ring-surface text-[1.2rem] font-medium leading-none text-ink" aria-hidden="true">{i + 1}</span>
+          <h3 class="mb-1.5 md:mb-2 text-ink">{s.title}</h3><p class="text-muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class:list={[section, 'bg-night']} id="prices" aria-labelledby="prices-title">
+  <div class="wrap">
+    <h2 id="prices-title" class={h2}>{prices.title}</h2>
+    <p class="mt-3 md:mt-5 text-muted max-w-[52ch]">{prices.lead}</p>
+    {prices.fxNote && <p class="mt-2 text-[0.95rem] text-muted max-w-[52ch]">{prices.fxNote}</p>}
+    <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-[5fr_7fr]">
+      <div class="relative flex items-end min-h-[480px] md:min-h-[620px] lg:min-h-[560px] rounded-[14px] overflow-hidden">
+        <img class="absolute inset-x-0 top-0 md:-top-[7%] w-full h-full md:h-[107%] object-cover object-top max-md:scale-[1.35] max-md:origin-[50%_6%]" src={firstLessonPhoto} width="1086" height="1358" alt={prices.photoAlt} loading="lazy">
+        <div class="relative w-full px-5 pb-5 pt-24 md:px-7 md:pb-7 md:pt-32 bg-[linear-gradient(to_top,var(--color-night)_8%,rgb(18_17_29/0.75)_50%,transparent)]">
+          <h3>{firstLesson.title}</h3>
+          <span class="block mt-2 mb-1.5 text-[clamp(3rem,5vw,4.4rem)] font-light tracking-[-0.035em] leading-none">{firstLesson.price}</span>
+          <small class="text-[0.9rem]">{firstLesson.note}</small>
+          <p class="mt-3 text-[0.97rem] leading-[1.5] text-ink/85 max-w-[40ch]">{firstLesson.text}</p>
+        </div>
+      </div>
+      <ul class="grid gap-3 md:gap-5">
+        {paidLessons.map((p) => {
+          return (
+            <li class:list={['flex items-center justify-between gap-4 md:gap-7 px-5 py-[18px] md:px-8 md:py-7 rounded-[14px] bg-[#252339] border', p.best ? 'border-[#f0a45c]' : 'border-transparent']}>
+              <div>
+                <h3>{p.title}{p.saving && <b class="ml-2 text-[0.82rem] font-semibold whitespace-nowrap text-[#f0a45c]">{p.saving}</b>}</h3>
+                <p class="mt-1.5 md:mt-2 text-[0.97rem] leading-[1.5] max-w-[40ch] text-muted">{p.text}</p>
+              </div>
+              <div class="flex-none text-right max-w-[46%] sm:max-w-none sm:whitespace-nowrap">
+                <span class="block text-[clamp(2.3rem,3.6vw,3.6rem)] font-light tracking-[-0.035em] leading-none">{p.price}</span>
+                {p.gbp && <span class="block mt-1 text-[1.05rem] md:text-[1.2rem] font-light tracking-[-0.02em] text-muted">{p.gbp}</span>}
+                {p.note && <small class="block mt-1.5 text-[0.9rem] text-muted">{p.note}</small>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+    <ContactButtons book={prices.book} class="mt-6 md:mt-10" />
   </div>
 </section>
 

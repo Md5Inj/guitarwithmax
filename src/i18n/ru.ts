@@ -1,4 +1,5 @@
-import { formatUsd, passLessonPrice, site } from '../config/site';
+import { site } from '../config/site';
+import { formatApproxGbp, formatUsd, formatUsdPerGbp, passLessonPrice } from '../lib/pricing';
 import type { Dictionary } from './en';
 
 const { single, pass4, pass8 } = site.offers;
@@ -114,11 +115,13 @@ const ru: Dictionary = {
     title: 'Цена',
     photoAlt: 'Преподаватель гитары Максим с гитарой смотрит в камеру',
     lead: 'Оплата за урок или абонемент со скидкой. Перенести урок можно бесплатно, если предупредить за 24 часа.',
+    fxNote: `Суммы в фунтах приблизительные, из расчёта около 1 GBP = ${formatUsdPerGbp('ru')}. Оплата проходит в долларах.`,
+    book: 'Записаться на бесплатный урок на 30 минут',
     items: [
-      { title: 'Первый урок', price: 'Бесплатно', note: '30 минут', text: 'Знакомимся, слушаю, как вы играете, ставим цель. Не подойдёт, ничего не должны.' },
-      { title: 'Разовый урок', price: formatUsd(single, 'ru'), note: 'за час', text: 'Часовой урок, заметки и табы, связь между уроками.' },
-      { title: 'Абонемент на 4 урока', price: formatUsd(pass4, 'ru'), note: `${formatUsd(passLessonPrice(4), 'ru')} за урок`, text: 'Четыре часовых урока. Удобно заниматься раз в неделю.' },
-      { title: 'Абонемент на 8 уроков', price: formatUsd(pass8, 'ru'), note: `${formatUsd(passLessonPrice(8), 'ru')} за урок`, text: 'Восемь часовых уроков: два раза в неделю или на более долгий срок.' },
+      { offer: 'first', title: 'Первый урок', price: 'Бесплатно', gbp: '', note: '30 минут', gbpNote: '', text: 'Знакомимся, слушаю, как вы играете, ставим цель. Не подойдёт, ничего не должны.' },
+      { offer: 'single', title: 'Разовый урок', price: formatUsd(single, 'ru'), gbp: formatApproxGbp(single), note: 'за час', gbpNote: '', text: 'Часовой урок, заметки и табы, связь между уроками.' },
+      { offer: 'pass4', title: 'Абонемент на 4 урока', price: formatUsd(pass4, 'ru'), gbp: formatApproxGbp(pass4), note: `${formatUsd(passLessonPrice(4), 'ru')} за урок`, gbpNote: `${formatUsd(passLessonPrice(4), 'ru')} / ${formatApproxGbp(passLessonPrice(4))} за урок`, text: 'Четыре часовых урока. Удобно заниматься раз в неделю.' },
+      { offer: 'pass8', title: 'Абонемент на 8 уроков', price: formatUsd(pass8, 'ru'), gbp: formatApproxGbp(pass8), note: `${formatUsd(passLessonPrice(8), 'ru')} за урок`, gbpNote: `${formatUsd(passLessonPrice(8), 'ru')} / ${formatApproxGbp(passLessonPrice(8))} за урок`, text: 'Восемь часовых уроков: два раза в неделю или на более долгий срок.' },
     ],
   },
 

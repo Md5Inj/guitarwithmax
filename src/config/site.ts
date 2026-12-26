@@ -26,16 +26,8 @@ export const site = {
     free: 'maxim-romashko-ud3tnl/free-lesson',
   },
   offers: { first: 0, single: 30, pass4: 110, pass8: 210 },
+  // Display rate only: lessons are charged in USD.
+  usdPerGbp: 1.28,
 } as const;
 
 export type Lang = 'en' | 'ru';
-
-export function formatUsd(amount: number, lang: Lang = 'en') {
-  const rounded = Math.round(amount * 100) / 100;
-  const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
-  return '$' + (lang === 'ru' ? text.replace('.', ',') : text);
-}
-
-export function passLessonPrice(lessons: 4 | 8) {
-  return site.offers[lessons === 4 ? 'pass4' : 'pass8'] / lessons;
-}

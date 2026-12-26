@@ -1,9 +1,11 @@
 ---
-export const prerender = true;
+export const prerender = false;
 import Base from '../../layouts/Base.astro';
 import Home from '../../components/Home.astro';
-import t from '../../i18n/ru';
+import { getHomeView } from '../../lib/page-data';
+
+const { t, prices } = getHomeView('ru', Astro.locals.showGbp);
 ---
 <Base t={t}>
-  <Home t={t} />
+  <Home t={t} prices={prices} />
 </Base>

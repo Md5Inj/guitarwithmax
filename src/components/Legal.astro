@@ -1,13 +1,13 @@
 ---
-import { site, type Lang } from '../config/site';
-import { legal, type LegalSlug } from '../i18n/legal';
+import { site } from '../config/site';
+import type { LegalContact, LegalPage } from '../i18n/legal';
 
 interface Props {
-  lang: Lang;
-  slug: LegalSlug;
+  page: LegalPage;
+  updated: string;
+  contact: LegalContact;
 }
-const { lang, slug } = Astro.props;
-const { updated, contact, [slug]: page } = legal[lang];
+const { page, updated, contact } = Astro.props;
 const { phone, email, address, whatsapp } = site.contacts;
 const h2 = 'text-[1.5rem] leading-[1.25] font-normal tracking-[-0.02em]';
 const link = 'whitespace-nowrap text-ink underline underline-offset-4 decoration-sky hover:text-sky';
