@@ -1,4 +1,4 @@
-import { formatUsd, passLessonPrice, site } from '../config/site';
+import { formatApproxGbp, formatUsd, passLessonPrice, site } from '../config/site';
 
 const { single, pass4, pass8 } = site.offers;
 
@@ -109,15 +109,28 @@ const en = {
     facts: ['Lessons in English and Russian', 'Acoustic, classical and electric guitar', 'Chords and tabs, no sheet music required'],
   },
 
+  reviews: {
+    title: 'Student reviews',
+    lead: 'Placeholder cards for layout. Replace each quote, name and detail with a real student review before publishing.',
+    placeholder: 'Placeholder',
+    items: [
+      { quote: 'Placeholder review 1. Paste a short quote from a real student here.', name: 'Placeholder name 1', detail: 'Placeholder · replace with the student and lesson type' },
+      { quote: 'Placeholder review 2. Paste a short quote from a real student here.', name: 'Placeholder name 2', detail: 'Placeholder · replace with the student and lesson type' },
+      { quote: 'Placeholder review 3. Paste a short quote from a real student here.', name: 'Placeholder name 3', detail: 'Placeholder · replace with the student and lesson type' },
+    ],
+  },
+
   prices: {
     title: 'Price',
     photoAlt: 'Guitar teacher Max with his guitar, looking at the camera',
     lead: "Pay per lesson or save with a pass. Reschedule for free with 24 hours' notice.",
+    fxNote: 'GBP amounts are approximate, at about 1 GBP = $1.28. Lessons are charged in USD.',
+    book: 'Book a free 30-minute first lesson',
     items: [
-      { title: 'First lesson', price: 'Free', note: '30 minutes', text: "Get to know each other, hear where you are and set a goal. If it's not for you, you don't owe anything." },
-      { title: 'Single lesson', price: formatUsd(single), note: 'per hour', text: 'A one-hour lesson with notes, tabs and messaging between lessons.' },
-      { title: 'Pass: 4 lessons', price: formatUsd(pass4), note: `${formatUsd(passLessonPrice(4))} per lesson`, text: 'Four one-hour lessons. A good rhythm of one lesson a week.' },
-      { title: 'Pass: 8 lessons', price: formatUsd(pass8), note: `${formatUsd(passLessonPrice(8))} per lesson`, text: 'Eight one-hour lessons, for two lessons a week or a longer stretch.' },
+      { title: 'First lesson', price: 'Free', gbp: '', note: '30 minutes', text: "Get to know each other, hear where you are and set a goal. If it's not for you, you don't owe anything." },
+      { title: 'Single lesson', price: formatUsd(single), gbp: formatApproxGbp(single), note: 'per hour', text: 'A one-hour lesson with notes, tabs and messaging between lessons.' },
+      { title: 'Pass: 4 lessons', price: formatUsd(pass4), gbp: formatApproxGbp(pass4), note: `${formatUsd(passLessonPrice(4))} / ${formatApproxGbp(passLessonPrice(4))} per lesson`, text: 'Four one-hour lessons. A good rhythm of one lesson a week.' },
+      { title: 'Pass: 8 lessons', price: formatUsd(pass8), gbp: formatApproxGbp(pass8), note: `${formatUsd(passLessonPrice(8))} / ${formatApproxGbp(passLessonPrice(8))} per lesson`, text: 'Eight one-hour lessons, for two lessons a week or a longer stretch.' },
     ],
   },
 
