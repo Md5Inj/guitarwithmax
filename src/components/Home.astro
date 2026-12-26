@@ -148,9 +148,6 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
         })}
       </ul>
     </div>
-    <div data-prices-book>
-      <ContactButtons book={prices.book} class="mt-6 md:mt-10" />
-    </div>
   </div>
 </section>
 
@@ -305,14 +302,12 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
 
   const sticky = document.querySelector<HTMLElement>('[data-sticky-cta]');
   const hero = document.querySelector('main');
-  const pricesBook = document.querySelector('[data-prices-book] [data-cal-link]');
   const contact = document.getElementById('contact');
-  if (sticky && hero && pricesBook && contact) {
+  if (sticky && hero && contact) {
     let heroVisible = true;
-    let pricesBookVisible = false;
     let contactVisible = false;
     const paintSticky = () => {
-      const show = !heroVisible && !pricesBookVisible && !contactVisible && !document.documentElement.classList.contains('menu-open');
+      const show = !heroVisible && !contactVisible && !document.documentElement.classList.contains('menu-open');
       sticky.toggleAttribute('data-open', show);
       sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
     };
@@ -320,10 +315,6 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
       heroVisible = entry.isIntersecting;
       paintSticky();
     }).observe(hero);
-    new IntersectionObserver(([entry]) => {
-      pricesBookVisible = entry.isIntersecting;
-      paintSticky();
-    }).observe(pricesBook);
     new IntersectionObserver(([entry]) => {
       contactVisible = entry.isIntersecting;
       paintSticky();
