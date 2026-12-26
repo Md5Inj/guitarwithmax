@@ -46,10 +46,10 @@ const en = {
     title: "Who it's for",
     lead: 'Every lesson is built around you, not around a fixed course.',
     rows: [
-      { title: 'Complete beginners', text: "Never held a guitar? We start with posture, the first chords and a simple song. Within a few weeks you'll be playing it." },
-      { title: 'Self-taught players who hit a wall', text: 'You know chords from YouTube, but it sounds stiff. We fix technique and work on rhythm and timing.' },
-      { title: 'Adults coming back to music', text: 'You played years ago or always wanted to. Flexible schedule, no exams, no pressure.' },
-      { title: 'Teens from 12', text: "Rock, pop and fingerstyle on songs they already love. That's what keeps them practising." },
+      { icon: 'sprout' as const, title: 'Complete beginners', text: "Never held a guitar? We start with posture, the first chords and a simple song. Within a few weeks you'll be playing it." },
+      { icon: 'trending-up' as const, title: 'Self-taught players who hit a wall', text: 'You know chords from YouTube, but it sounds stiff. We fix technique and work on rhythm and timing.' },
+      { icon: 'rotate-ccw' as const, title: 'Adults coming back to music', text: 'You played years ago or always wanted to. Flexible schedule, no exams, no pressure.' },
+      { icon: 'headphones' as const, title: 'Teens from 12', text: "Rock, pop and fingerstyle on songs they already love. That's what keeps them practising." },
     ],
   },
 
@@ -59,10 +59,10 @@ const en = {
     lead: 'You need a guitar, a phone or laptop, and headphones.',
     photoAlt: 'Online guitar lesson over video call: teacher and student on a laptop screen',
     steps: [
-      { title: 'Pick a time', text: 'Any free slot in the calendar.' },
-      { title: 'Free first lesson', text: '30 minutes: I hear you play and we set a goal.' },
-      { title: 'Your own plan', text: 'Songs, techniques and a realistic timeline.' },
-      { title: 'Regular lessons', text: 'An hour each. Notes and tabs afterwards, and you can message me between lessons.' },
+      { id: 'pick-time', title: 'Pick a time', text: 'Any free slot in the calendar.' },
+      { id: 'free-lesson', featured: true, title: 'Free first lesson', text: '30 minutes: I hear you play and we set a goal.' },
+      { id: 'plan', title: 'Your own plan', text: 'Songs, techniques and a realistic timeline.' },
+      { id: 'regular', title: 'Regular lessons', text: 'An hour each. Notes and tabs afterwards, and you can message me between lessons.' },
     ],
   },
 
@@ -70,10 +70,10 @@ const en = {
     title: 'What a lesson looks like',
     lead: 'Every lesson is built around a song you want to play.',
     flow: [
-      { title: 'Pick a song', text: 'You choose a song you love: pop, rock, blues, jazz, bossa nova or fingerstyle. It becomes our material for the next few lessons.' },
-      { title: 'Work it out by ear', text: 'We figure it out together instead of just copying tabs. Your ear gets better with every song.' },
-      { title: "See how it's built", text: 'Chords, rhythm and the theory behind them, in plain words, so you understand what you play.' },
-      { title: 'Play it in time', text: 'We play it through until it sounds like music: steady rhythm, clean changes, no stopping at every mistake.' },
+      { photo: 'lesson-1' as const, title: 'Pick a song', text: 'You choose a song you love: pop, rock, blues, jazz, bossa nova or fingerstyle. It becomes our material for the next few lessons.' },
+      { photo: 'lesson-2' as const, title: 'Work it out by ear', text: 'We figure it out together instead of just copying tabs. Your ear gets better with every song.' },
+      { photo: 'lesson-3' as const, title: "See how it's built", text: 'Chords, rhythm and the theory behind them, in plain words, so you understand what you play.' },
+      { photo: 'lesson-4' as const, title: 'Play it in time', text: 'We play it through until it sounds like music: steady rhythm, clean changes, no stopping at every mistake.' },
     ],
   },
 
@@ -107,7 +107,11 @@ const en = {
     ],
     more: 'More about me',
     goal: "Each lesson is planned around your goal, whether that's playing around a campfire, accompanying your own singing or joining a band.",
-    facts: ['Lessons in English and Russian', 'Acoustic, classical and electric guitar', 'Chords and tabs, no sheet music required'],
+    facts: [
+      { icon: 'languages' as const, text: 'Lessons in English and Russian' },
+      { icon: 'guitar' as const, text: 'Acoustic, classical and electric guitar' },
+      { icon: 'music' as const, text: 'Chords and tabs, no sheet music required' },
+    ],
   },
 
   prices: {
