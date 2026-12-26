@@ -1,84 +1,22 @@
 ---
 import Icon from './Icon.astro';
-import { pageSize, listSlug, type BlogData } from '../content/blog';
-import { site, type Lang } from '../config/site';
-import { renderArticleMarkdown } from '../content/markdown';
-import { articleHeadingId } from '../content/articleHeadings';
 import '../styles/markdown.css';
 import ChordGuide from './ChordGuide.astro';
 import ArticleContact from './ArticleContact.astro';
 import Base from '../layouts/Base.astro';
-import en from '../i18n/en';
-import ru from '../i18n/ru';
+import type { BlogView } from '../lib/blog-view';
 
-type Props = BlogData & { lang: Lang };
-const { lang, article, current, visible, count, category } = Astro.props;
-const pageCount = Math.ceil(count / pageSize);
-const t = lang === 'ru' ? ru : en;
-const index = lang === 'ru'
-  ? { title: 'Блог о гитаре', description: 'Как выбрать первую гитару, разучивать песни и планировать занятия.' }
-  : { title: 'Guitar blog', description: 'How to choose your first guitar, learn songs and plan your practice.' };
-const post = article?.[lang];
-const rendered = post?.markdown !== undefined ? renderArticleMarkdown(post.markdown) : null;
-const usedHeadingIds = new Set<string>();
-const sections = rendered ? [] : (post?.sections ?? []).map(section => ({
-  ...section, id: articleHeadingId(section.heading, usedHeadingIds),
-}));
-const headings = rendered?.headings.filter(heading => heading.level === 2) ?? sections.map(section => ({
-  id: section.id, title: section.heading,
-}));
-const label = lang === 'ru' ? 'Страница' : 'Page';
-const suffix = !post && current > 1 ? ' — ' + label + ' ' + current : '';
-const title = (post ?? index).title + suffix;
-const description = (post ?? index).description + suffix;
-const slug = article ? 'blog/' + article.slugs[lang] : listSlug(current);
-const alternateSlug = article ? 'blog/' + article.slugs[lang === 'ru' ? 'en' : 'ru'] : slug;
-const root = t.path + 'blog/';
-const categoryQuery = (value: string) => '?' + new URLSearchParams({ category: value });
-const categoryUrl = (value: string) => root + categoryQuery(value);
-const pageUrl = (n: number) => t.path + listSlug(n) + '/' + (category ? categoryQuery(category) : '');
-const allArticles = lang === 'ru' ? 'Все статьи' : 'All articles';
-const url = site.url + t.path + slug + '/';
-const crumbs = [
-  { name: lang === 'ru' ? 'Главная' : 'Home', path: t.path },
-  { name: lang === 'ru' ? 'Блог' : 'Blog', path: root },
-];
-if (post || current > 1) crumbs.push({ name: post ? title : label + ' ' + current, path: t.path + slug + '/' });
-const graph = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: crumbs.map(({ name, path }, i) => ({
-        '@type': 'ListItem', name, position: i + 1, item: site.url + path,
-      })),
-    },
-    ...(article && post ? [{
-      '@type': 'Article',
-      headline: title, description, url, mainEntityOfPage: url, inLanguage: lang,
-      articleSection: post.category,
-      image: new URL(article.cover, site.url).href,
-      author: { '@type': 'Organization', name: site.brand, url: site.url + t.path },
-      datePublished: article.publishedAt ?? undefined,
-      dateModified: article.modified ?? undefined,
-    }] : []),
-  ],
-};
-const publishedLabel = article?.publishedAt
-  ? new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { dateStyle: 'long', timeZone: 'Asia/Tbilisi' }).format(new Date(article.publishedAt))
-  : null;
-const forms = { one: 'статья', few: 'статьи', many: 'статей', other: 'статей' };
-const noun = lang === 'ru'
-  ? forms[new Intl.PluralRules('ru').select(count) as keyof typeof forms]
-  : count === 1 ? 'article' : 'articles';
-const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
-  .filter(n => n === 1 || n === pageCount || Math.abs(n - current) <= 1
-    || (current <= 2 && n <= 3) || (current >= pageCount - 1 && n >= pageCount - 2));
+type Props = BlogView;
+const {
+  t, lang, article, post, category, count, title, description, slug, alternateSlug,
+  root, crumbs, jsonLd, publishedLabel, headings, rendered, sections, noun,
+  backHref, categoryHref, items, pagination,
+} = Astro.props;
 ---
-<Base t={t} page={{ slug, alternateSlug, title, description, noindex: Boolean(category) }}>
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />
+<Base t={t} page={{ slug, alternateSlug, title, description }}>
+  <script slot="head" is:inline type="application/ld+json" set:html={jsonLd} />
   <main class={post ? 'wrap article-layout' : 'wrap magazine'}>
-    <nav class="crumbs" aria-label={lang === 'ru' ? 'Хлебные крошки' : 'Breadcrumbs'}>
+    <nav class="crumbs" aria-label={t.blog.breadcrumbs}>
       {crumbs.map((crumb, i) => (
         <>
           {i > 0 && <span class="crumb-separator" aria-hidden="true">/</span>}
@@ -92,7 +30,7 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
       <article class="min-w-0" data-blog-view={article?.slugs[lang]} data-blog-lang={lang}>
         <header class="article-heading">
           <div class="flex flex-wrap items-center gap-3 text-sm text-muted">
-            {post.category && <a class="category-chip" href={categoryUrl(post.category)}>{post.category}</a>}
+            {post.category && <a class="category-chip" href={categoryHref}>{post.category}</a>}
             <span>{post.reading}</span>
             {publishedLabel && <time datetime={article?.publishedAt ?? undefined}>{publishedLabel}</time>}
           </div>
@@ -130,45 +68,45 @@ const pages = Array.from({ length: pageCount }, (_, i) => i + 1)
           </div>
         </div>
         <ArticleContact t={t} />
-        <a class="mt-4 inline-flex items-center gap-2 text-sky hover:underline" href={pageUrl(current)}>
+        <a class="mt-4 inline-flex items-center gap-2 text-sky hover:underline" href={backHref}>
           <Icon name="arrow-left" class="size-4 shrink-0" />
-          <span>{allArticles}</span>
+          <span>{t.blog.allArticles}</span>
         </a>
       </article>
     ) : (
       <>
         <div class="intro">
           <h1>{category || title}</h1>
-          {category && <a class="category-chip" href={root}>{allArticles}</a>}
+          {category && <a class="category-chip" href={root}>{t.blog.allArticles}</a>}
           <span>{count} {noun}</span>
         </div>
         <ul>
-          {visible.map((item, i) => (
+          {items.map(item => (
             <li>
-              {item[lang].category && <a class="category-chip card-chip" href={categoryUrl(item[lang].category)}>{item[lang].category}</a>}
-              <a class="article-link" href={root + item.slugs[lang] + '/'}>
-                <img src={item.cover} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+              {item.category && <a class="category-chip card-chip" href={item.categoryHref}>{item.category}</a>}
+              <a class="article-link" href={item.href}>
+                <img src={item.cover} alt="" loading={item.eager ? 'eager' : 'lazy'} />
                 <div class="copy">
                   <div class="meta">
-                    <span>{item[lang].reading} <span aria-hidden="true">↗</span></span>
+                    <span>{item.reading} <span aria-hidden="true">↗</span></span>
                   </div>
-                  <h2>{item[lang].title}</h2>
-                  <p>{item[lang].description}</p>
+                  <h2>{item.title}</h2>
+                  <p>{item.description}</p>
                 </div>
               </a>
             </li>
           ))}
         </ul>
-        {pageCount > 1 && (
-          <nav class="pagination" aria-label={lang === 'ru' ? 'Страницы блога' : 'Blog pages'}>
-            {current > 1 && <a rel="prev" href={pageUrl(current - 1)} aria-label={lang === 'ru' ? 'Назад' : 'Previous'}>←</a>}
-            {pages.map((n, i) => (
+        {pagination && (
+          <nav class="pagination" aria-label={t.blog.pages}>
+            {pagination.prev && <a rel="prev" href={pagination.prev} aria-label={t.blog.previous}>←</a>}
+            {pagination.pages.map(page => (
               <>
-                {i > 0 && n - pages[i - 1] > 1 && <span aria-hidden="true">…</span>}
-                <a href={pageUrl(n)} aria-label={label + ' ' + n} aria-current={n === current ? 'page' : undefined}>{n}</a>
+                {page.ellipsis && <span aria-hidden="true">…</span>}
+                <a href={page.href} aria-label={page.label} aria-current={page.current ? 'page' : undefined}>{page.n}</a>
               </>
             ))}
-            {current < pageCount && <a rel="next" href={pageUrl(current + 1)} aria-label={lang === 'ru' ? 'Вперёд' : 'Next'}>→</a>}
+            {pagination.next && <a rel="next" href={pagination.next} aria-label={t.blog.next}>→</a>}
           </nav>
         )}
       </>

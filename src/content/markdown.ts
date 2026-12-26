@@ -1,5 +1,6 @@
 import { strumming } from './strumming';
 import MarkdownIt from 'markdown-it';
+import type { Token } from 'markdown-it';
 import { diagrams } from './fingerings';
 import { articleHeadingId, type ArticleHeading } from './articleHeadings';
 
@@ -19,9 +20,24 @@ export function renderArticleMarkdown(text: string) {
   return { html, headings };
 }
 
+// The article page already renders the post title as <h1>. Drop a leading body
+// title and demote any later "#" so the page cannot emit a second <h1>.
+function normalizeArticleHeadings(tokens: Token[]) {
+  if (tokens[0]?.type === 'heading_open' && tokens[0].tag === 'h1'
+    && tokens[1]?.type === 'inline' && tokens[2]?.type === 'heading_close') {
+    tokens.splice(0, 3);
+  }
+  for (const token of tokens) {
+    if ((token.type === 'heading_open' || token.type === 'heading_close') && token.tag === 'h1') {
+      token.tag = 'h2';
+    }
+  }
+}
+
 export function renderMarkdown(text: string, mode: 'article' | 'editable' | 'diagrams' = 'article', headings?: ArticleHeading[]) {
   const previews: string[] = [];
   const tokens = md.parse(text, {});
+  if (mode === 'article') normalizeArticleHeadings(tokens);
   if (headings) {
     const used = new Set<string>();
     for (const [index, token] of tokens.entries()) {
