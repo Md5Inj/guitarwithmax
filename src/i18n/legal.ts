@@ -1,4 +1,5 @@
-import { formatApproxGbp, formatUsd, formatUsdPerGbp, site, type Lang } from '../config/site';
+import { site, type Lang } from '../config/site';
+import { formatApproxGbp, formatUsd, formatUsdPerGbp } from '../lib/pricing';
 
 export function termsPriceList(lang: Lang, showGbp: boolean) {
   const { single, pass4, pass8 } = site.offers;

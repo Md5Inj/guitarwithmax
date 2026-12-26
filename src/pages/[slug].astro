@@ -2,19 +2,11 @@
 export const prerender = false;
 import Base from '../layouts/Base.astro';
 import Legal from '../components/Legal.astro';
-import t from '../i18n/en';
-import { applyCountryPriceHeaders, showGbpForCountry } from '../config/site';
-import { legal, legalSlugs, resolveLegalPage, type LegalSlug } from '../i18n/legal';
+import { getLegalView } from '../lib/page-data';
 
-const slug = Astro.params.slug as LegalSlug;
-if (!legalSlugs.includes(slug)) {
-  return new Response('404', { status: 404 });
-}
-const { title, description } = legal.en[slug];
-const showGbp = showGbpForCountry(Astro.request.headers.get('CF-IPCountry'));
-applyCountryPriceHeaders(Astro.response.headers);
-const doc = resolveLegalPage('en', slug, showGbp);
+const view = getLegalView('en', Astro.params.slug, Astro.locals.showGbp);
+if (!view) return new Response('404', { status: 404 });
 ---
-<Base t={t} page={{ slug, title, description }}>
-  <Legal page={doc.page} updated={doc.updated} contact={doc.contact} />
+<Base t={view.t} page={{ slug: view.slug, title: view.title, description: view.description }}>
+  <Legal page={view.page} updated={view.updated} contact={view.contact} />
 </Base>

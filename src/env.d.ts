@@ -29,3 +29,9 @@ declare module 'cloudflare:workers' {
 interface SubtleCrypto {
   timingSafeEqual(a: ArrayBuffer | ArrayBufferView, b: ArrayBuffer | ArrayBufferView): boolean;
 }
+
+declare namespace App {
+  interface Locals {
+    showGbp: boolean;
+  }
+}

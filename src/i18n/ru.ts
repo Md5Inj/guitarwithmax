@@ -1,4 +1,5 @@
-import { formatApproxGbp, formatUsd, formatUsdPerGbp, passLessonPrice, site } from '../config/site';
+import { site } from '../config/site';
+import { formatApproxGbp, formatUsd, formatUsdPerGbp, passLessonPrice } from '../lib/pricing';
 import type { Dictionary } from './en';
 
 const { single, pass4, pass8 } = site.offers;

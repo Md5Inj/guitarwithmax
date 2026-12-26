@@ -2,13 +2,10 @@
 export const prerender = false;
 import Base from '../../layouts/Base.astro';
 import Home from '../../components/Home.astro';
-import t from '../../i18n/ru';
-import { resolveHomePrices } from '../../i18n/prices';
-import { applyCountryPriceHeaders, showGbpForCountry } from '../../config/site';
+import { getHomeView } from '../../lib/page-data';
 
-const showGbp = showGbpForCountry(Astro.request.headers.get('CF-IPCountry'));
-applyCountryPriceHeaders(Astro.response.headers);
+const { t, prices } = getHomeView('ru', Astro.locals.showGbp);
 ---
 <Base t={t}>
-  <Home t={t} prices={resolveHomePrices(t.prices, showGbp)} />
+  <Home t={t} prices={prices} />
 </Base>
