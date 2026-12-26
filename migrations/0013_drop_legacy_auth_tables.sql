@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS admin_keys;
+DROP TABLE IF EXISTS sessions;

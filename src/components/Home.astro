@@ -23,12 +23,11 @@ interface Props {
 const { t, prices } = Astro.props;
 const { hero, who, how, lesson, play, about, faq, final, social } = t;
 
-const lessonPhotos = [lesson1, lesson2, lesson3, lesson4];
-
-const icons = {
-  who: ['sprout', 'trending-up', 'rotate-ccw', 'headphones'],
-  flow: ['music', 'ear', 'lightbulb', 'metronome'],
-  facts: ['languages', 'guitar', 'music'],
+const lessonPhotos = {
+  'lesson-1': lesson1,
+  'lesson-2': lesson2,
+  'lesson-3': lesson3,
+  'lesson-4': lesson4,
 } as const;
 
 const { firstLesson, paidLessons } = prices;
@@ -100,7 +99,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
       >{about.more}</button>
       <p data-more class="max-md:hidden data-open:block max-md:order-3 text-muted max-w-[54ch]">{about.goal}</p>
       <ul data-more class="max-md:hidden data-open:block max-md:order-3 mt-6 md:mt-10 border-t border-line">
-        {about.facts.map((f, i) => <li class="flex items-center gap-4 py-3 md:py-[14px] border-b border-line"><Icon name={icons.facts[i]} class="size-6 flex-none text-sky" />{f}</li>)}
+        {about.facts.map((f) => <li class="flex items-center gap-4 py-3 md:py-[14px] border-b border-line"><Icon name={f.icon} class="size-6 flex-none text-sky" />{f.text}</li>)}
       </ul>
       </div>
     </div>
@@ -122,9 +121,9 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
       <p class={lead}>{who.lead}</p>
     </div>
     <ul class="max-md:swipe-row">
-      {who.rows.map((r, i) => (
+      {who.rows.map((r) => (
         <li class="grid gap-[6px] content-start md:grid-cols-[36px_1fr] md:gap-x-6 max-md:p-5 max-md:rounded-xl max-md:bg-night max-md:border md:py-[26px] md:border-b border-line md:first:pt-0">
-          <Icon name={icons.who[i]} class="size-8 md:size-9 md:row-span-2 max-md:mb-2 text-sky" />
+          <Icon name={r.icon} class="size-8 md:size-9 md:row-span-2 max-md:mb-2 text-sky" />
           <h3>{r.title}</h3><p class="text-muted max-w-[52ch]">{r.text}</p>
         </li>
       ))}
@@ -140,8 +139,8 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
       <img class="block w-full aspect-[3/2] lg:aspect-auto lg:h-0 lg:min-h-full object-cover object-[45%_50%] rounded-[14px]" src={onlineLesson} width="1536" height="1024" alt={how.photoAlt} loading="lazy">
       <ol class="grid gap-3 md:gap-5 md:grid-cols-2">
         {how.steps.map((s, i) => (
-          <li class:list={['flex gap-5 md:flex-col md:gap-12 px-5 py-[18px] md:p-7 rounded-[14px] bg-[#252339] border', i === 1 ? 'border-[#f0a45c]' : 'border-transparent']}>
-            <span class:list={['flex-none w-7 text-[2.3rem] md:text-[3.4rem] font-light tracking-[-0.035em] leading-none', i === 1 && 'text-[#f0a45c]']} aria-hidden="true">{i + 1}</span>
+          <li class:list={['flex gap-5 md:flex-col md:gap-12 px-5 py-[18px] md:p-7 rounded-[14px] bg-[#252339] border', s.featured ? 'border-[#f0a45c]' : 'border-transparent']}>
+            <span class:list={['flex-none w-7 text-[2.3rem] md:text-[3.4rem] font-light tracking-[-0.035em] leading-none', s.featured && 'text-[#f0a45c]']} aria-hidden="true">{i + 1}</span>
             <div>
               <h3>{s.title}</h3>
               <p class="mt-1 md:mt-2 text-muted">{s.text}</p>
@@ -161,7 +160,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
       {lesson.flow.map((s, i) => (
         <li class="max-md:px-[18px] max-md:pb-5 max-md:rounded-2xl max-md:bg-night max-md:border max-md:border-line max-md:overflow-hidden">
           <div class="max-md:h-[270px] max-md:-mx-[18px] md:aspect-[4/5] md:rounded-[14px] overflow-hidden">
-            <img class="block size-full object-cover brightness-[.62]" src={lessonPhotos[i]} width="800" height="800" alt="" loading="lazy">
+            <img class="block size-full object-cover brightness-[.62]" src={lessonPhotos[s.photo]} width="800" height="800" alt="" loading="lazy">
           </div>
           <span class="relative -mt-[22px] mb-3 md:ml-5 md:mb-4 grid place-items-center size-11 rounded-full bg-stage ring-4 ring-night md:ring-surface text-[1.2rem] font-medium leading-none text-ink" aria-hidden="true">{i + 1}</span>
           <h3 class="mb-1.5 md:mb-2 text-ink">{s.title}</h3><p class="text-muted">{s.text}</p>
