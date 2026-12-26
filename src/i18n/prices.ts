@@ -17,7 +17,6 @@ export type HomePrices = {
   title: string;
   photoAlt: string;
   lead: string;
-  fxNote: string;
   items: HomePriceItem[];
   firstLesson: HomePriceItem;
   paidLessons: (HomePriceItem & { best: boolean })[];
@@ -43,7 +42,6 @@ export function resolveHomePrices(prices: Dictionary['prices'], showGbp: boolean
     title: prices.title,
     photoAlt: prices.photoAlt,
     lead: prices.lead,
-    fxNote: showGbp ? prices.fxNote : '',
     items,
     firstLesson: items.find((item) => item.offer === 'first')!,
     paidLessons: items

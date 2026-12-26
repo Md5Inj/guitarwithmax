@@ -1,5 +1,5 @@
 import { site } from '../config/site';
-import { formatApproxGbp, formatUsd, formatUsdPerGbp, passLessonPrice } from '../lib/pricing';
+import { formatApproxGbp, formatUsd, passLessonPrice } from '../lib/pricing';
 import type { Dictionary } from './en';
 
 const { single, pass4, pass8 } = site.offers;
@@ -120,7 +120,6 @@ const ru: Dictionary = {
     title: 'Цена',
     photoAlt: 'Преподаватель гитары Максим с гитарой смотрит в камеру',
     lead: 'Оплата за урок или абонемент со скидкой. Перенести урок можно бесплатно, если предупредить за 24 часа.',
-    fxNote: `Суммы в фунтах приблизительные, из расчёта около 1 GBP = ${formatUsdPerGbp('ru')}. Оплата проходит в долларах.`,
     items: [
       { offer: 'first', title: 'Первый урок', price: 'Бесплатно', gbp: '', note: '30 минут', gbpNote: '', text: 'Знакомимся, слушаю, как вы играете, ставим цель. Не подойдёт, ничего не должны.' },
       { offer: 'single', title: 'Разовый урок', price: formatUsd(single, 'ru'), gbp: formatApproxGbp(single), note: 'за час', gbpNote: '', text: 'Часовой урок, заметки и табы, связь между уроками.' },
