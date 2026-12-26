@@ -9,9 +9,9 @@ const { social, title = social.title, wrapCards = false, stacked = false } = Ast
 <h2 id="social-title" class:list={[stacked ? 'text-lg font-medium leading-snug' : 'text-[clamp(1.75rem,3vw,2.5rem)]']}>{title}</h2>
 <ul class:list={['grid gap-2', stacked ? 'mt-4 grid-cols-1' : 'mt-5 sm:grid-cols-2 md:mt-8 md:gap-4 xl:grid-cols-4']}>
   {[
+    { href: site.contacts.whatsapp, label: 'WhatsApp', sub: social.message, icon: 'whatsapp', badge: 'bg-[#25d366]' },
     { href: site.contacts.telegram, label: 'Telegram', sub: '@maksimramashka_old', icon: 'telegram', badge: 'bg-[#2aabee]' },
     { href: site.contacts.instagram, label: 'Instagram', sub: '@maksimramashka', icon: 'instagram', badge: 'bg-[linear-gradient(45deg,#f9a825,#e1306c_50%,#833ab4)]' },
-    { href: site.contacts.whatsapp, label: 'WhatsApp', sub: social.message, icon: 'whatsapp', badge: 'bg-[#25d366]' },
     { href: 'mailto:' + site.contacts.email, label: social.email, sub: site.contacts.email, icon: 'mail', badge: 'bg-[#2851c9]' },
   ].map((s) => (
     <li>

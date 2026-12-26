@@ -71,6 +71,12 @@
     scrollbar-gutter: stable;
   }
 
+  @media (max-width: 699.98px) {
+    body.sticky-cta-open {
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+  }
+
   body {
     background: var(--color-night);
     color: var(--color-ink);
