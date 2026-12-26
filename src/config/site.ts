@@ -17,6 +17,8 @@ export const site = {
   },
   analytics: {
     google: 'G-YFBC0C035H',
+    googleAds: 'AW-18636477962',
+    googleAdsBookConversion: 'AW-18636477962/MT5QCK6-_cwdEIqsyLZF',
     googleTagManager: 'GTM-WGPC82GV',
     yandex: 115062791,
     logrocket: 'q7jbvh/guitarwithmax',

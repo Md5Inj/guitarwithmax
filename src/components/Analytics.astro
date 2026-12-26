@@ -3,11 +3,14 @@ import { site } from '../config/site';
 ---
 
 <span hidden data-site-analytics data-ga={site.analytics.google} data-ym={site.analytics.yandex}
+  data-ads={site.analytics.googleAds} data-ads-book={site.analytics.googleAdsBookConversion}
   data-logrocket={site.analytics.logrocket}></span>
 
 <script>
   const config = document.querySelector<HTMLElement>('[data-site-analytics]');
   const id = config?.dataset.ga;
+  const adsId = config?.dataset.ads;
+  const adsBookConversion = config?.dataset.adsBook;
   const ymId = Number(config?.dataset.ym);
   const logrocketId = config?.dataset.logrocket;
   const w = window as unknown as Record<string, unknown> & { dataLayer?: unknown[] };
@@ -54,6 +57,7 @@ import { site } from '../config/site';
     });
     gtag('js', new Date());
     gtag('config', id);
+    if (adsId) gtag('config', adsId);
     load(`https://www.googletagmanager.com/gtag/js?id=${id}`);
 
     ymQueue(ymId, 'init', {
@@ -73,6 +77,11 @@ import { site } from '../config/site';
     };
 
     document.addEventListener('lesson-booked', () => track('book_lesson'));
+    // The booking page redirects as soon as Cal.com reports success, so the Ads
+    // conversion fires on the one-time confirmation page instead of racing that navigation.
+    if (adsBookConversion && document.querySelector('[data-ads-booking-conversion]')) {
+      gtag('event', 'conversion', { send_to: adsBookConversion });
+    }
     document.addEventListener('click', (event) => {
       const link = (event.target as Element).closest?.('a');
       if (!link) return;
