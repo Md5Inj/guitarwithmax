@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import Videos from './Videos.astro';
 import { site } from '../config/site';
 import type { Dictionary } from '../i18n/en';
+import type { HomePrices } from '../i18n/prices';
 import aboutPhoto from '../assets/photos/about.webp?url';
 import firstLessonPhoto from '../assets/photos/first-lesson.webp?url';
 import lesson1 from '../assets/photos/lesson-1.webp?url';
@@ -17,10 +18,10 @@ import hero3 from '../assets/photos/hero-3.webp?url';
 
 interface Props {
   t: Dictionary;
-  showGbp?: boolean;
+  prices: HomePrices;
 }
-const { t, showGbp = false } = Astro.props;
-const { hero, who, how, lesson, play, about, prices, faq, final, social } = t;
+const { t, prices } = Astro.props;
+const { hero, who, how, lesson, play, about, faq, final, social } = t;
 
 const lessonPhotos = [lesson1, lesson2, lesson3, lesson4];
 
@@ -31,9 +32,6 @@ const icons = {
 } as const;
 
 const [firstLesson, ...paidLessons] = prices.items;
-// Discount of a pass against the same number of single lessons.
-const saving = (lessons: number, total: number) => `−${Math.floor((1 - total / (lessons * site.offers.single)) * 100)}%`;
-const savings = [null, saving(4, site.offers.pass4), saving(8, site.offers.pass8)];
 
 const section = 'py-10 md:py-24 lg:py-32';
 const split = 'wrap grid gap-6 md:gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16';
@@ -177,7 +175,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   <div class="wrap">
     <h2 id="prices-title" class={h2}>{prices.title}</h2>
     <p class="mt-3 md:mt-5 text-muted max-w-[52ch]">{prices.lead}</p>
-    {showGbp && <p class="mt-2 text-[0.95rem] text-muted max-w-[52ch]">{prices.fxNote}</p>}
+    {prices.fxNote && <p class="mt-2 text-[0.95rem] text-muted max-w-[52ch]">{prices.fxNote}</p>}
     <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-[5fr_7fr]">
       <div class="relative flex items-end min-h-[480px] md:min-h-[620px] lg:min-h-[560px] rounded-[14px] overflow-hidden">
         <img class="absolute inset-x-0 top-0 md:-top-[7%] w-full h-full md:h-[107%] object-cover object-top max-md:scale-[1.35] max-md:origin-[50%_6%]" src={firstLessonPhoto} width="1086" height="1358" alt={prices.photoAlt} loading="lazy">
@@ -194,13 +192,13 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
           return (
             <li class:list={['flex items-center justify-between gap-4 md:gap-7 px-5 py-[18px] md:px-8 md:py-7 rounded-[14px] bg-[#252339] border', best ? 'border-[#f0a45c]' : 'border-transparent']}>
               <div>
-                <h3>{p.title}{savings[i] && <b class="ml-2 text-[0.82rem] font-semibold whitespace-nowrap text-[#f0a45c]">{savings[i]}</b>}</h3>
+                <h3>{p.title}{p.saving && <b class="ml-2 text-[0.82rem] font-semibold whitespace-nowrap text-[#f0a45c]">{p.saving}</b>}</h3>
                 <p class="mt-1.5 md:mt-2 text-[0.97rem] leading-[1.5] max-w-[40ch] text-muted">{p.text}</p>
               </div>
               <div class="flex-none text-right max-w-[46%] sm:max-w-none sm:whitespace-nowrap">
                 <span class="block text-[clamp(2.3rem,3.6vw,3.6rem)] font-light tracking-[-0.035em] leading-none">{p.price}</span>
-                {showGbp && p.gbp && <span class="block mt-1 text-[1.05rem] md:text-[1.2rem] font-light tracking-[-0.02em] text-muted">{p.gbp}</span>}
-                {(showGbp && p.gbpNote ? p.gbpNote : p.note) && <small class="block mt-1.5 text-[0.9rem] text-muted">{showGbp && p.gbpNote ? p.gbpNote : p.note}</small>}
+                {p.gbp && <span class="block mt-1 text-[1.05rem] md:text-[1.2rem] font-light tracking-[-0.02em] text-muted">{p.gbp}</span>}
+                {p.note && <small class="block mt-1.5 text-[0.9rem] text-muted">{p.note}</small>}
               </div>
             </li>
           );

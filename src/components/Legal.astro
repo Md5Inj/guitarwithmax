@@ -1,17 +1,13 @@
 ---
-import { site, type Lang } from '../config/site';
-import { legal, termsPriceList, type LegalSlug } from '../i18n/legal';
+import { site } from '../config/site';
+import type { LegalContact, LegalPage } from '../i18n/legal';
 
 interface Props {
-  lang: Lang;
-  slug: LegalSlug;
-  showGbp?: boolean;
+  page: LegalPage;
+  updated: string;
+  contact: LegalContact;
 }
-const { lang, slug, showGbp = false } = Astro.props;
-const { updated, contact, [slug]: page } = legal[lang];
-const sections = slug === 'terms'
-  ? page.sections.map((section, i) => (i === 2 ? { ...section, list: termsPriceList(lang, showGbp) } : section))
-  : page.sections;
+const { page, updated, contact } = Astro.props;
 const { phone, email, address, whatsapp } = site.contacts;
 const h2 = 'text-[1.5rem] leading-[1.25] font-normal tracking-[-0.02em]';
 const link = 'whitespace-nowrap text-ink underline underline-offset-4 decoration-sky hover:text-sky';
@@ -20,7 +16,7 @@ const link = 'whitespace-nowrap text-ink underline underline-offset-4 decoration
   <div class="max-w-[70ch]">
     <h1 class="text-[clamp(2.2rem,4.5vw,4rem)]">{page.title}</h1>
     <p class="mt-5 text-[0.95rem] text-muted">{updated}</p>
-    {sections.map((s) => (
+    {page.sections.map((s) => (
       <section class="mt-11">
         <h2 class={h2}>{s.title}</h2>
         {s.text?.map((p) => <p class="mt-3 text-muted">{p}</p>)}

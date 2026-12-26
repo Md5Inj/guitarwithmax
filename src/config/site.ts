@@ -26,7 +26,7 @@ export const site = {
     free: 'maxim-romashko-ud3tnl/free-lesson',
   },
   offers: { first: 0, single: 30, pass4: 110, pass8: 210 },
-  // Display rate only: lessons are charged in USD. 1 GBP ≈ 1.28 USD.
+  // Display rate only: lessons are charged in USD.
   usdPerGbp: 1.28,
 } as const;
 
@@ -39,9 +39,11 @@ export function formatUsd(amount: number, lang: Lang = 'en') {
 }
 
 export function gbpFromUsd(amount: number) {
-  // Keep the published hourly figure at ~£24; 30 / 1.28 rounds to 23.
-  if (amount === site.offers.single) return 24;
   return Math.round(amount / site.usdPerGbp);
+}
+
+export function formatUsdPerGbp(lang: Lang = 'en') {
+  return formatUsd(site.usdPerGbp, lang);
 }
 
 export function formatGbp(amount: number) {
@@ -54,6 +56,11 @@ export function formatApproxGbp(amount: number) {
 
 export function passLessonPrice(lessons: 4 | 8) {
   return site.offers[lessons === 4 ? 'pass4' : 'pass8'] / lessons;
+}
+
+export function passSavingLabel(lessons: 4 | 8) {
+  const total = site.offers[lessons === 4 ? 'pass4' : 'pass8'];
+  return `−${Math.floor((1 - total / (lessons * site.offers.single)) * 100)}%`;
 }
 
 export function showGbpForCountry(country: string | null | undefined) {

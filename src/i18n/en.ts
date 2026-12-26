@@ -1,4 +1,4 @@
-import { formatApproxGbp, formatUsd, passLessonPrice, site } from '../config/site';
+import { formatApproxGbp, formatUsd, formatUsdPerGbp, passLessonPrice, site } from '../config/site';
 
 const { single, pass4, pass8 } = site.offers;
 
@@ -113,7 +113,7 @@ const en = {
     title: 'Price',
     photoAlt: 'Guitar teacher Max with his guitar, looking at the camera',
     lead: "Pay per lesson or save with a pass. Reschedule for free with 24 hours' notice.",
-    fxNote: 'GBP amounts are approximate, at about 1 GBP = $1.28. Lessons are charged in USD.',
+    fxNote: `GBP amounts are approximate, at about 1 GBP = ${formatUsdPerGbp()}. Lessons are charged in USD.`,
     book: 'Book a free 30-minute first lesson',
     items: [
       { title: 'First lesson', price: 'Free', gbp: '', note: '30 minutes', gbpNote: '', text: "Get to know each other, hear where you are and set a goal. If it's not for you, you don't owe anything." },
