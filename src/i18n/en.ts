@@ -130,6 +130,15 @@ const en = {
     ],
   },
 
+  reviews: {
+    title: 'What students say',
+    items: [
+      { name: 'James H.', location: 'Bristol, UK', text: 'I picked up my guitar on and off for years using YouTube tabs, but I never really understood what I was playing. After a couple of months of 1-on-1 Zoom lessons with Max, my rhythm tightened up and I can actually play through full songs cleanly. He explains things simply and always tailors each lesson to the music I want to learn.' },
+      { name: 'Sarah M.', location: 'Manchester, UK', text: "I started from complete scratch at 34 and was worried online lessons might feel impersonal. Max makes every 1-on-1 Zoom session relaxed and super clear, so I always know exactly what to practise between lessons. Three weeks in, I'm smoothly switching chords and playing my favourite acoustic songs." },
+      { name: 'David K.', location: 'London, UK', text: "I'd been stuck playing the same pentatonic shapes on electric guitar for years and wanted to finally improvise over blues and rock backing tracks. Max broke down fretboard logic and phrasing in our 1-on-1 Zoom lessons without drowning me in dry theory. Within a month my solos started sounding musical." },
+    ],
+  },
+
   faq: {
     title: 'Questions',
     items: [
