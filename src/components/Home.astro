@@ -2,9 +2,9 @@
 import ContactButtons from './ContactButtons.astro';
 import Icon from './Icon.astro';
 import Videos from './Videos.astro';
-import { site } from '../config/site';
 import type { Dictionary } from '../i18n/en';
 import type { HomePrices } from '../i18n/prices';
+import type { MessengerLink } from '../lib/contacts';
 import aboutPhoto from '../assets/photos/about.webp?url';
 import firstLessonPhoto from '../assets/photos/first-lesson.webp?url';
 import lesson1 from '../assets/photos/lesson-1.webp?url';
@@ -19,8 +19,9 @@ import hero3 from '../assets/photos/hero-3.webp?url';
 interface Props {
   t: Dictionary;
   prices: HomePrices;
+  socials: MessengerLink[];
 }
-const { t, prices } = Astro.props;
+const { t, prices, socials } = Astro.props;
 const { hero, who, how, lesson, play, about, faq, final, social } = t;
 
 const lessonPhotos = {
@@ -242,11 +243,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   <div class="wrap">
     <h2 id="social-title" class="text-[clamp(1.75rem,3vw,2.5rem)]">{social.title}</h2>
     <ul class="mt-5 md:mt-8 grid gap-2 md:gap-3 md:grid-cols-3 md:gap-4">
-      {[
-        { href: site.contacts.whatsapp, label: 'WhatsApp', sub: social.message, icon: 'whatsapp', badge: 'bg-[#25d366]' },
-        { href: site.contacts.telegram, label: 'Telegram', sub: '@maksimramashka_old', icon: 'telegram', badge: 'bg-[#2aabee]' },
-        { href: site.contacts.instagram, label: 'Instagram', sub: '@maksimramashka', icon: 'instagram', badge: 'bg-[linear-gradient(45deg,#f9a825,#e1306c_50%,#833ab4)]' },
-      ].map((s) => (
+      {socials.map((s) => (
         <li>
           <a
             class="group relative flex items-center gap-4 px-5 py-3 md:p-5 rounded-2xl bg-surface border border-line text-ink no-underline transition-colors duration-200 hover:border-sky motion-reduce:transition-none"
@@ -254,8 +251,8 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
             target="_blank"
             rel="noopener"
           >
-            <span class:list={['flex-none grid place-items-center size-12 rounded-full text-white [&_svg]:size-[22px]', s.badge]}>
-              <Icon name={s.icon as 'telegram' | 'instagram' | 'whatsapp'} />
+            <span class:list={['flex-none grid place-items-center size-12 rounded-full text-white [&_svg]:size-[22px]', s.icon === 'whatsapp' ? 'bg-[#25d366]' : s.icon === 'telegram' ? 'bg-[#2aabee]' : 'bg-[linear-gradient(45deg,#f9a825,#e1306c_50%,#833ab4)]']}>
+              <Icon name={s.icon} />
             </span>
             <span class="grid gap-0.5 min-w-0">
               <span class="font-medium text-[1.1rem]">{s.label}</span>

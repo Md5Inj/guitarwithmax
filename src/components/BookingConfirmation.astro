@@ -24,7 +24,7 @@ const { title, description, backToHome, contactTitle } = t.bookingConfirmation;
         </div>
       </section>
       <aside class="min-w-0 border-t border-line bg-[#191827] p-6 md:border-l md:border-t-0" aria-labelledby="social-title">
-        <SocialContacts social={t.social} title={contactTitle} stacked />
+        <SocialContacts social={t.social} contacts={Astro.locals.socialContacts} title={contactTitle} stacked />
       </aside>
     </div>
   </main>

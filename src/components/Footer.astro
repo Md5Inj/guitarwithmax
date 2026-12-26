@@ -2,25 +2,21 @@
 import type { Dictionary } from '../i18n/en';
 import { site } from '../config/site';
 import { legal, legalSlugs } from '../i18n/legal';
+import type { MessengerLink } from '../lib/contacts';
 
 interface Props {
   t: Dictionary;
   slug?: string;
+  contacts: MessengerLink[];
 }
-const { t, slug = '' } = Astro.props;
+const { t, slug = '', contacts } = Astro.props;
 const n = t.nav;
-const { telegram, instagram, whatsapp } = site.contacts;
 const menu = [
   ['#about', n.about],
   ['#prices', n.prices],
   ['#how', n.how],
   ['#lesson', n.lesson],
   ['#faq', n.faq],
-];
-const contacts = [
-  [whatsapp, 'WhatsApp'],
-  [telegram, 'Telegram'],
-  [instagram, 'Instagram'],
 ];
 const link = 'max-xl:inline-block max-xl:py-[9px] text-muted no-underline hover:text-ink';
 const heading = 'text-[0.95rem] font-medium text-ink mb-1 xl:mb-[14px]';
@@ -47,7 +43,7 @@ const heading = 'text-[0.95rem] font-medium text-ink mb-1 xl:mb-[14px]';
       <div>
         <h3 class={heading}>{t.footer.contactTitle}</h3>
         <ul class="grid xl:gap-[10px]">
-          {contacts.map(([href, label]) => <li><a class={link} href={href} target="_blank" rel="noopener">{label}</a></li>)}
+          {contacts.map((item) => <li><a class={link} href={item.href} target="_blank" rel="noopener">{item.label}</a></li>)}
           <li><a class={link} href={`mailto:${site.contacts.email}`}>Email</a></li>
         </ul>
       </div>
