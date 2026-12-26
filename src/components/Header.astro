@@ -78,11 +78,11 @@ const links = [
     let current = '';
     for (const section of sections) {
       if (section.getBoundingClientRect().top > line) break;
-      current = section.id;
+      if (links.some((link) => link.hash === `#${section.id}`)) current = section.id;
     }
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     if (atBottom && sections.length) current = sections[sections.length - 1].id;
-    if (!links.some((link) => link.hash === `#${current}`)) return;
+    if (!current) return;
     links.forEach((link) => {
       if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

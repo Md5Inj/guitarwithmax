@@ -1,6 +1,8 @@
 import { passSavingLabel } from '../config/site';
 import type { Dictionary } from './en';
 
+type OfferId = Dictionary['prices']['items'][number]['offer'];
+
 export type HomePrices = {
   title: string;
   photoAlt: string;
@@ -8,6 +10,7 @@ export type HomePrices = {
   fxNote: string;
   book: string;
   items: {
+    offer: OfferId;
     title: string;
     price: string;
     gbp: string;
@@ -17,6 +20,12 @@ export type HomePrices = {
   }[];
 };
 
+function savingFor(offer: OfferId) {
+  if (offer === 'pass4') return passSavingLabel(4);
+  if (offer === 'pass8') return passSavingLabel(8);
+  return '';
+}
+
 export function resolveHomePrices(prices: Dictionary['prices'], showGbp: boolean): HomePrices {
   return {
     title: prices.title,
@@ -24,12 +33,13 @@ export function resolveHomePrices(prices: Dictionary['prices'], showGbp: boolean
     lead: prices.lead,
     fxNote: showGbp ? prices.fxNote : '',
     book: prices.book,
-    items: prices.items.map((item, index) => ({
+    items: prices.items.map((item) => ({
+      offer: item.offer,
       title: item.title,
       price: item.price,
       gbp: showGbp ? item.gbp : '',
       note: showGbp && item.gbpNote ? item.gbpNote : item.note,
-      saving: index === 2 ? passSavingLabel(4) : index === 3 ? passSavingLabel(8) : '',
+      saving: savingFor(item.offer),
       text: item.text,
     })),
   };

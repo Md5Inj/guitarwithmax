@@ -31,7 +31,8 @@ const icons = {
   facts: ['languages', 'guitar', 'music'],
 } as const;
 
-const [firstLesson, ...paidLessons] = prices.items;
+const firstLesson = prices.items.find((item) => item.offer === 'first')!;
+const paidLessons = prices.items.filter((item) => item.offer !== 'first');
 
 const section = 'py-10 md:py-24 lg:py-32';
 const split = 'wrap grid gap-6 md:gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16';
@@ -187,8 +188,8 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
         </div>
       </div>
       <ul class="grid gap-3 md:gap-5">
-        {paidLessons.map((p, i) => {
-          const best = i === paidLessons.length - 1;
+        {paidLessons.map((p) => {
+          const best = p.offer === 'pass8';
           return (
             <li class:list={['flex items-center justify-between gap-4 md:gap-7 px-5 py-[18px] md:px-8 md:py-7 rounded-[14px] bg-[#252339] border', best ? 'border-[#f0a45c]' : 'border-transparent']}>
               <div>

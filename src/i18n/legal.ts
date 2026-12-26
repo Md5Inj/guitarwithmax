@@ -30,7 +30,7 @@ export interface LegalPage {
   title: string;
   short: string;
   description: string;
-  sections: { title: string; text?: string[]; list?: string[] }[];
+  sections: { id?: 'prices'; title: string; text?: string[]; list?: string[] }[];
 }
 
 export interface LegalContact {
@@ -50,7 +50,7 @@ export function resolveLegalPage(lang: Lang, slug: LegalSlug, showGbp: boolean) 
   const texts = legal[lang];
   const page = texts[slug];
   const sections = slug === 'terms'
-    ? page.sections.map((section) => (section.list ? { ...section, list: termsPriceList(lang, showGbp) } : section))
+    ? page.sections.map((section) => (section.id === 'prices' ? { ...section, list: termsPriceList(lang, showGbp) } : section))
     : page.sections;
   return { page: { ...page, sections }, updated: texts.updated, contact: texts.contact };
 }
@@ -73,7 +73,7 @@ const en: LegalTexts = {
     sections: [
       { title: 'Who provides the lessons', text: [`Lessons are provided by individual entrepreneur ${site.owner}, registered in Georgia. By booking or paying for a lesson you agree to these terms.`] },
       { title: 'What you get', text: ['One-on-one online guitar lessons over Zoom, in English or Russian. The first lesson lasts 30 minutes and is free. A paid lesson lasts one hour.'] },
-      { title: 'Prices', list: termsPriceList('en', false) },
+      { id: 'prices', title: 'Prices', list: termsPriceList('en', false) },
       { title: 'Payment', text: ['Lessons and passes are paid for in advance. The price you see before paying is the price you pay. Your bank may add its own fee for currency conversion.'] },
       { title: 'Passes', text: ['A pass is valid for one year from the day of payment. It is personal and cannot be passed on to another student.'] },
       { title: 'Rescheduling and cancelling', text: ["You can reschedule or cancel a lesson with at least 24 hours' notice at no cost. If you cancel later or don't come, the lesson counts as used. If I have to cancel, you choose between a new time and a full refund."] },
@@ -135,7 +135,7 @@ const ru: LegalTexts = {
     sections: [
       { title: 'Кто проводит уроки', text: [`Уроки проводит индивидуальный предприниматель ${site.owner}, зарегистрированный в Грузии. Записываясь на урок или оплачивая его, вы соглашаетесь с этими условиями.`] },
       { title: 'Что вы получаете', text: ['Индивидуальные онлайн-уроки гитары в Zoom, на русском или английском. Первый урок длится 30 минут и бесплатный. Платный урок длится час.'] },
-      { title: 'Цены', list: termsPriceList('ru', false) },
+      { id: 'prices', title: 'Цены', list: termsPriceList('ru', false) },
       { title: 'Оплата', text: ['Уроки и абонементы оплачиваются заранее. Вы платите ту цену, которую видите перед оплатой. Ваш банк может взять свою комиссию за конвертацию валюты.'] },
       { title: 'Абонементы', text: ['Абонемент действует год со дня оплаты. Он личный, передать его другому ученику нельзя.'] },
       { title: 'Перенос и отмена', text: ['Перенести или отменить урок можно бесплатно, если предупредить хотя бы за 24 часа. Если отменить позже или не прийти, урок считается проведённым. Если урок отменяю я, вы выбираете: новое время или полный возврат.'] },

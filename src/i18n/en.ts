@@ -116,10 +116,10 @@ const en = {
     fxNote: `GBP amounts are approximate, at about 1 GBP = ${formatUsdPerGbp()}. Lessons are charged in USD.`,
     book: 'Book a free 30-minute first lesson',
     items: [
-      { title: 'First lesson', price: 'Free', gbp: '', note: '30 minutes', gbpNote: '', text: "Get to know each other, hear where you are and set a goal. If it's not for you, you don't owe anything." },
-      { title: 'Single lesson', price: formatUsd(single), gbp: formatApproxGbp(single), note: 'per hour', gbpNote: '', text: 'A one-hour lesson with notes, tabs and messaging between lessons.' },
-      { title: 'Pass: 4 lessons', price: formatUsd(pass4), gbp: formatApproxGbp(pass4), note: `${formatUsd(passLessonPrice(4))} per lesson`, gbpNote: `${formatUsd(passLessonPrice(4))} / ${formatApproxGbp(passLessonPrice(4))} per lesson`, text: 'Four one-hour lessons. A good rhythm of one lesson a week.' },
-      { title: 'Pass: 8 lessons', price: formatUsd(pass8), gbp: formatApproxGbp(pass8), note: `${formatUsd(passLessonPrice(8))} per lesson`, gbpNote: `${formatUsd(passLessonPrice(8))} / ${formatApproxGbp(passLessonPrice(8))} per lesson`, text: 'Eight one-hour lessons, for two lessons a week or a longer stretch.' },
+      { offer: 'first', title: 'First lesson', price: 'Free', gbp: '', note: '30 minutes', gbpNote: '', text: "Get to know each other, hear where you are and set a goal. If it's not for you, you don't owe anything." },
+      { offer: 'single', title: 'Single lesson', price: formatUsd(single), gbp: formatApproxGbp(single), note: 'per hour', gbpNote: '', text: 'A one-hour lesson with notes, tabs and messaging between lessons.' },
+      { offer: 'pass4', title: 'Pass: 4 lessons', price: formatUsd(pass4), gbp: formatApproxGbp(pass4), note: `${formatUsd(passLessonPrice(4))} per lesson`, gbpNote: `${formatUsd(passLessonPrice(4))} / ${formatApproxGbp(passLessonPrice(4))} per lesson`, text: 'Four one-hour lessons. A good rhythm of one lesson a week.' },
+      { offer: 'pass8', title: 'Pass: 8 lessons', price: formatUsd(pass8), gbp: formatApproxGbp(pass8), note: `${formatUsd(passLessonPrice(8))} per lesson`, gbpNote: `${formatUsd(passLessonPrice(8))} / ${formatApproxGbp(passLessonPrice(8))} per lesson`, text: 'Eight one-hour lessons, for two lessons a week or a longer stretch.' },
     ],
   },
 

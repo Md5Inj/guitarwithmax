@@ -69,5 +69,8 @@ export function showGbpForCountry(country: string | null | undefined) {
 
 export function applyCountryPriceHeaders(headers: Headers) {
   headers.set('Cache-Control', 'private, no-store');
-  headers.set('Vary', 'CF-IPCountry');
+  const vary = headers.get('Vary');
+  const parts = vary ? vary.split(',').map((part) => part.trim()).filter(Boolean) : [];
+  if (!parts.some((part) => part.toLowerCase() === 'cf-ipcountry')) parts.push('CF-IPCountry');
+  headers.set('Vary', parts.join(', '));
 }

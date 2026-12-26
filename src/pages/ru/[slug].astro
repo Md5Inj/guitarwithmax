@@ -8,11 +8,11 @@ import { legal, legalSlugs, resolveLegalPage, type LegalSlug } from '../../i18n/
 
 const slug = Astro.params.slug as LegalSlug;
 if (!legalSlugs.includes(slug)) {
-  return new Response(null, { status: 404 });
+  return new Response('404', { status: 404 });
 }
 const { title, description } = legal.ru[slug];
 const showGbp = showGbpForCountry(Astro.request.headers.get('CF-IPCountry'));
-if (slug === 'terms') applyCountryPriceHeaders(Astro.response.headers);
+applyCountryPriceHeaders(Astro.response.headers);
 const doc = resolveLegalPage('ru', slug, showGbp);
 ---
 <Base t={t} page={{ slug, title, description }}>
