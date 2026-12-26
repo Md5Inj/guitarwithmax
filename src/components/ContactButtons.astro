@@ -5,13 +5,19 @@ import { site } from '../config/site';
 interface Props {
   book: string;
   class?: string;
+  compact?: boolean;
 }
-const { book, class: className } = Astro.props;
+const { book, class: className, compact = false } = Astro.props;
 const bookingLink = site.booking.free;
 ---
 <div class:list={['flex flex-wrap gap-3', className]}>
   <a
-    class="max-sm:w-full inline-flex items-center justify-center gap-[10px] min-h-[52px] px-[26px] rounded-full border border-stage bg-stage text-white font-medium text-[1rem] leading-none no-underline cursor-pointer aria-busy:opacity-70 transition-colors duration-150 ease-[ease] hover:bg-stage-hover hover:border-stage-hover motion-reduce:transition-none [&_svg]:size-[18px] [&_svg]:flex-none"
+    class:list={[
+      'inline-flex items-center justify-center gap-[10px] rounded-full border border-stage bg-stage text-white font-medium leading-none no-underline cursor-pointer aria-busy:opacity-70 transition-colors duration-150 ease-[ease] hover:bg-stage-hover hover:border-stage-hover motion-reduce:transition-none [&_svg]:size-[18px] [&_svg]:flex-none',
+      compact
+        ? 'min-h-[46px] px-6 text-[0.94rem] whitespace-nowrap ring-1 ring-white/15 shadow-[0_10px_28px_rgb(0_0_0/0.45)]'
+        : 'max-sm:w-full min-h-[52px] px-[26px] text-[1rem]',
+    ]}
     href={`https://cal.com/${bookingLink}`}
     target="_blank"
     rel="noopener"
