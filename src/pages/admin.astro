@@ -1,45 +1,17 @@
 ---
 import { site } from '../config/site';
-import { db } from '../content/blog';
-import { authenticate } from '../server/auth';
-import { save, readCopy, type EditorRow } from '../server/editor';
+import { adminHeaders, handleAdmin, type AdminView } from '../server/admin';
 import Library from '../components/admin/Library.astro';
 import Editor from '../components/admin/Editor.astro';
 import '../styles/global.css';
 import '../styles/admin.css';
 
-Astro.response.headers.set('Cache-Control', 'private, no-store');
-Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
-Astro.response.headers.set('Content-Security-Policy', "frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
-const request = Astro.request;
-const isPost = request.method === 'POST';
-if (isPost && request.headers.get('origin') !== Astro.url.origin) return new Response(null, { status: 403 });
-const form = isPost ? await request.formData() : null;
-const auth = await authenticate(request, Astro.cookies, form);
-if (auth.location) return Astro.redirect(auth.location, 303);
-Astro.response.status = auth.status;
-const { user } = auth;
-let error = auth.error;
-const params = Astro.url.searchParams;
-const account = params.has('account');
-const id = account ? null : params.get('id');
-const row = user && id && id !== 'new' ? await db.prepare('SELECT * FROM posts WHERE id=?').bind(id).first<EditorRow>() : null;
-if (user && id && id !== 'new' && !row) return new Response('404', { status: 404 });
-if (user && row && form?.get('action') === 'delete') {
-  const result = await db.prepare('DELETE FROM posts WHERE id=? AND revision=? AND en_slug=? AND ru_slug=?')
-    .bind(row.id, Number(form.get('revision')), form.get('en_slug'), form.get('ru_slug')).run();
-  if (result.meta.changes) return Astro.redirect('/admin/?deleted=1', 303);
-  error = 'Статья изменилась. Удаление отменено. Проверьте последнюю версию.';
-  Astro.response.status = 409;
-}
-const editing = user && id && form && ['publish','draft','unpublish'].includes(String(form.get('action')));
-if (editing && form) {
-  const result = await save(form, row, readCopy(form));
-  if (typeof result === 'number') return Astro.redirect('/admin/?id=' + result + '&saved=1', 303);
-  error = result;
-  Astro.response.status = 422;
-}
-const title = !user ? 'Вход' : account ? 'Профиль' : id ? 'Редактор' : 'Статьи';
+const result = await handleAdmin(Astro.request, Astro.url, Astro.cookies);
+if (result instanceof Response) return result;
+if ('redirect' in result) return Astro.redirect(result.redirect, 303);
+for (const [name, value] of Object.entries(adminHeaders)) Astro.response.headers.set(name, value);
+Astro.response.status = result.status;
+const { user, error, account, id, row, editing, isPost, title, deleted, changed }: AdminView = result.view;
 ---
 <!doctype html>
 <html lang="ru">
@@ -62,14 +34,14 @@ const title = !user ? 'Вход' : account ? 'Профиль' : id ? 'Редак
     </div>
   </header>
   <main class="frame">
-    {user && !id && params.has('deleted') && <p class="notice" role="status">Статья удалена.</p>}
+    {deleted && <p class="notice" role="status">Статья удалена.</p>}
     {error && <p class="notice error" role="alert">{error}</p>}
     {!user ? (
       <div class="login panel">
         <form method="post" action="/admin/">
           <small class="eyebrow">Редакция блога</small>
           <h1>Вход</h1>
-          {params.has('changed') && <p role="status">Пароль изменён. Войдите заново.</p>}
+          {changed && <p role="status">Пароль изменён. Войдите заново.</p>}
           {isPost && !error && <p>Сессия истекла. Войдите в другой вкладке и вернитесь к форме через кнопку «Назад».</p>}
           <label>Логин<input name="username" required autocomplete="username" autocapitalize="off" /></label>
           <label>Пароль<input name="password" type="password" required autocomplete="current-password" /></label>
@@ -87,7 +59,7 @@ const title = !user ? 'Вход' : account ? 'Профиль' : id ? 'Редак
         <button class="btn primary" name="action" value="account">Сохранить</button>
       </form>
     ) : id ? (
-      <Editor row={row} form={editing ? form : null} />
+      <Editor row={row} form={editing} />
     ) : <Library />}
   </main>
 </body>

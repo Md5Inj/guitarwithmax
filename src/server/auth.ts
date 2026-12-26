@@ -6,6 +6,9 @@ const cookie = 'editor_session';
 const encoder = new TextEncoder();
 const hex = (buffer: ArrayBuffer) => Array.from(new Uint8Array(buffer), n => n.toString(16).padStart(2, '0')).join('');
 const digest = async (value: string) => hex(await crypto.subtle.digest('SHA-256', encoder.encode(value)));
+function equalBytes(left: Uint8Array, right: Uint8Array) {
+  return left.byteLength === right.byteLength && crypto.subtle.timingSafeEqual(left, right);
+}
 
 async function derive(password: string, salt: string) {
   const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
@@ -43,7 +46,7 @@ export async function authenticate(request: Request, cookies: AstroCookies, form
   const password = field('password');
   const name = field('username').trim().toLowerCase();
   if (!editor || !password || password.length > 256 ||
-      !crypto.subtle.timingSafeEqual(encoder.encode(await derive(password, editor.salt)), encoder.encode(editor.verifier)) ||
+      !equalBytes(encoder.encode(await derive(password, editor.salt)), encoder.encode(editor.verifier)) ||
       (action === 'login' && name !== editor.username)) return result(401, 'Проверьте логин и пароль.');
   await db.prepare('DELETE FROM login_attempts WHERE client=?').bind(client).run();
   if (action === 'account') {

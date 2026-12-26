@@ -1,10 +1,11 @@
 ---
 import Blog from '../../../components/Blog.astro';
 import { blogUnavailable, loadBlog } from '../../../content/blog';
+import { getBlogView } from '../../../lib/blog-view';
 
 const paused = blogUnavailable('ru');
 if (paused) return paused;
 const data = await loadBlog('ru', Astro.params.slug, Astro.url.searchParams.get('category')?.trim() ?? '');
 if (!data) return new Response('404', { status: 404 });
 ---
-<Blog lang="ru" {...data} />
+<Blog {...getBlogView('ru', data)} />
