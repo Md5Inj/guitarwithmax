@@ -158,12 +158,17 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
 <section class:list={[section, 'bg-night']} id="reviews" aria-labelledby="reviews-title">
   <div class="wrap">
     <h2 id="reviews-title" class:list={[h2, 'max-w-none']}>{reviews.title}</h2>
-    <ul class="mt-6 md:mt-12 grid gap-3 md:gap-5 md:grid-cols-3">
+    <ul class="max-md:swipe-row mt-6 md:mt-12 md:grid md:grid-cols-3 md:gap-5">
       {reviews.items.map((r) => (
-        <li class="flex flex-col px-5 py-[18px] md:px-7 md:py-7 rounded-[14px] bg-surface border border-line">
-          <blockquote class="text-[1.05rem] leading-[1.55] text-ink">{r.text}</blockquote>
-          <p class="mt-auto pt-5 font-medium">{r.name}</p>
-          <p class="mt-1 text-[0.9rem] text-muted">{r.location}</p>
+        <li class="flex flex-col p-5 md:p-6 rounded-2xl border border-line bg-[#222036]">
+          <div class="flex items-center gap-3">
+            <span class="size-9 flex-none rounded-full bg-sky/20 border border-sky/35 text-[#9bc5ec] grid place-items-center text-[0.8rem] font-semibold" aria-hidden="true">{r.initials}</span>
+            <div>
+              <p class="font-medium">{r.name}</p>
+              <p class="text-muted text-[0.85rem]">{r.location}</p>
+            </div>
+          </div>
+          <blockquote class="mt-4 text-[1.05rem] leading-[1.55] text-ink">{r.text}</blockquote>
         </li>
       ))}
     </ul>
