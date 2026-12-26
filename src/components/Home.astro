@@ -269,13 +269,11 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
 </section>
 
 <div
-  class="md:hidden fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-10 flex justify-center px-4 pointer-events-none opacity-0 translate-y-3 transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none data-open:opacity-100 data-open:translate-y-0"
+  class="md:hidden fixed right-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-10 pointer-events-none opacity-0 translate-y-3 transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none data-open:opacity-100 data-open:translate-y-0 data-open:pointer-events-auto"
   data-sticky-cta
   aria-hidden="true"
 >
-  <div class="pointer-events-none" data-sticky-cta-hit>
-    <ContactButtons book={hero.book} compact />
-  </div>
+  <ContactButtons book={hero.stickyBook} compact />
 </div>
 
 <script>
@@ -287,11 +285,10 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   });
 
   const sticky = document.querySelector<HTMLElement>('[data-sticky-cta]');
-  const stickyHit = document.querySelector<HTMLElement>('[data-sticky-cta-hit]');
   const hero = document.querySelector('main');
   const pricesBook = document.querySelector('[data-prices-book] [data-cal-link]');
   const contact = document.getElementById('contact');
-  if (sticky && stickyHit && hero && pricesBook && contact) {
+  if (sticky && hero && pricesBook && contact) {
     let heroVisible = true;
     let pricesBookVisible = false;
     let contactVisible = false;
@@ -299,8 +296,6 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
       const show = !heroVisible && !pricesBookVisible && !contactVisible && !document.documentElement.classList.contains('menu-open');
       sticky.toggleAttribute('data-open', show);
       sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
-      stickyHit.classList.toggle('pointer-events-none', !show);
-      stickyHit.classList.toggle('pointer-events-auto', show);
     };
     new IntersectionObserver(([entry]) => {
       heroVisible = entry.isIntersecting;

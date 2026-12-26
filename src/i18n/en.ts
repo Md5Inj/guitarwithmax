@@ -39,6 +39,7 @@ const en = {
     lead: "Learn to play the songs you love and understand what you're playing.",
     fact: 'Free 30-minute first lesson',
     book: 'Book a free lesson',
+    stickyBook: 'Free lesson',
     reassure: 'No card needed · Any guitar · Beginners welcome',
     photoAlt: 'Guitar teacher Max playing on stage with a double bass player and a drummer',
   },
