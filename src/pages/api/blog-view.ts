@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import { createBlogViewsTable } from '../../server/blogViews';
 import { site } from '../../config/site';
 
 export const POST: APIRoute = async ({ request, url }) => {
@@ -15,13 +14,9 @@ export const POST: APIRoute = async ({ request, url }) => {
   }
 
   const slugColumn = lang === 'ru' ? 'ru_slug' : 'en_slug';
-  const db = env.BLOG;
-  await db.batch([
-    db.prepare(createBlogViewsTable),
-    db.prepare(`INSERT INTO blog_article_views (post_id, lang, views)
-      SELECT id, ?, 1 FROM posts WHERE published = 1 AND ${slugColumn} = ?
-      ON CONFLICT (post_id, lang) DO UPDATE SET views = views + 1`).bind(lang, slug),
-  ]);
+  await env.BLOG.prepare(`INSERT INTO blog_article_views (post_id, lang, views)
+    SELECT id, ?, 1 FROM posts WHERE published = 1 AND ${slugColumn} = ?
+    ON CONFLICT (post_id, lang) DO UPDATE SET views = views + 1`).bind(lang, slug).run();
 
   return new Response(null, { status: 204 });
 };

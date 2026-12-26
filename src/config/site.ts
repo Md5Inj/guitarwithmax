@@ -29,3 +29,13 @@ export const site = {
 } as const;
 
 export type Lang = 'en' | 'ru';
+
+export function formatUsd(amount: number, lang: Lang = 'en') {
+  const rounded = Math.round(amount * 100) / 100;
+  const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
+  return '$' + (lang === 'ru' ? text.replace('.', ',') : text);
+}
+
+export function passLessonPrice(lessons: 4 | 8) {
+  return site.offers[lessons === 4 ? 'pass4' : 'pass8'] / lessons;
+}

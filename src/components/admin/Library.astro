@@ -1,9 +1,7 @@
 ---
 import Icon from '../Icon.astro';
 import { covers, db } from '../../content/blog';
-import { createBlogViewsTable } from '../../server/blogViews';
 
-await db.prepare(createBlogViewsTable).run();
 type Summary = { id:number; published:number; hasDraft:number; image:string; ru:string; en:string; category:string; ruViews:number; enViews:number };
 const posts = (await db.prepare(`SELECT id, published, draft IS NOT NULL AS hasDraft,
   coalesce(json_extract(draft,'$.cover'),cover) AS image,

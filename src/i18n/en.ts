@@ -1,3 +1,7 @@
+import { formatUsd, passLessonPrice, site } from '../config/site';
+
+const { single, pass4, pass8 } = site.offers;
+
 const en = {
   lang: 'en',
   path: '/',
@@ -7,7 +11,7 @@ const en = {
   meta: {
     title: 'Online Guitar Lessons, Free 30-Min First Lesson | GuitarWithMax',
     description:
-      'One-on-one online guitar lessons over Zoom for beginners and beyond. Learn the songs you love with guitarist Maksim Ramashka. Free 30-minute first lesson, then $30/hour.',
+      `One-on-one online guitar lessons over Zoom for beginners and beyond. Learn the songs you love with guitarist Maksim Ramashka. Free 30-minute first lesson, then ${formatUsd(single)}/hour.`,
     ogImageAlt: 'Maksim Ramashka playing guitar on stage',
     serviceName: 'Online Guitar Lessons, Free 30-Minute First Lesson',
     offers: {
@@ -111,9 +115,9 @@ const en = {
     lead: "Pay per lesson or save with a pass. Reschedule for free with 24 hours' notice.",
     items: [
       { title: 'First lesson', price: 'Free', note: '30 minutes', text: "Get to know each other, hear where you are and set a goal. If it's not for you, you don't owe anything." },
-      { title: 'Single lesson', price: '$30', note: 'per hour', text: 'A one-hour lesson with notes, tabs and messaging between lessons.' },
-      { title: 'Pass: 4 lessons', price: '$110', note: '$27.50 per lesson', text: 'Four one-hour lessons. A good rhythm of one lesson a week.' },
-      { title: 'Pass: 8 lessons', price: '$210', note: '$26.25 per lesson', text: 'Eight one-hour lessons, for two lessons a week or a longer stretch.' },
+      { title: 'Single lesson', price: formatUsd(single), note: 'per hour', text: 'A one-hour lesson with notes, tabs and messaging between lessons.' },
+      { title: 'Pass: 4 lessons', price: formatUsd(pass4), note: `${formatUsd(passLessonPrice(4))} per lesson`, text: 'Four one-hour lessons. A good rhythm of one lesson a week.' },
+      { title: 'Pass: 8 lessons', price: formatUsd(pass8), note: `${formatUsd(passLessonPrice(8))} per lesson`, text: 'Eight one-hour lessons, for two lessons a week or a longer stretch.' },
     ],
   },
 
