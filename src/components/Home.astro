@@ -2,9 +2,9 @@
 import ContactButtons from './ContactButtons.astro';
 import Icon from './Icon.astro';
 import Videos from './Videos.astro';
-import { site } from '../config/site';
 import type { Dictionary } from '../i18n/en';
 import type { HomePrices } from '../i18n/prices';
+import type { MessengerLink } from '../lib/contacts';
 import aboutPhoto from '../assets/photos/about.webp?url';
 import firstLessonPhoto from '../assets/photos/first-lesson.webp?url';
 import lesson1 from '../assets/photos/lesson-1.webp?url';
@@ -19,8 +19,9 @@ import hero3 from '../assets/photos/hero-3.webp?url';
 interface Props {
   t: Dictionary;
   prices: HomePrices;
+  socials: MessengerLink[];
 }
-const { t, prices } = Astro.props;
+const { t, prices, socials } = Astro.props;
 const { hero, who, how, lesson, play, about, faq, final, social } = t;
 
 const lessonPhotos = {
@@ -58,6 +59,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
       <p class="text-[1.03rem] leading-[1.45] lg:text-[1.2rem] lg:leading-[1.55] lg:text-muted max-w-[40ch]">{hero.lead}</p>
       <p class="mt-[14px] lg:mt-[clamp(26px,4svh,40px)] flex items-center gap-[10px] font-medium text-[0.91rem] lg:text-[0.97rem] before:content-[''] before:size-2 before:flex-none before:rounded-full before:bg-sky">{hero.fact}</p>
       <ContactButtons book={hero.book} class="mt-[18px] lg:mt-[clamp(30px,4.8svh,48px)]" />
+      <p class="mt-3 text-[0.85rem] leading-[1.45] text-muted max-w-[40ch]">{hero.reassure}</p>
     </div>
   </div>
 </main>
@@ -114,63 +116,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   </div>
 </section>
 
-<section class:list={[section, 'bg-surface']} id="who" aria-labelledby="who-title">
-  <div class={split}>
-    <div>
-      <h2 id="who-title" class={h2}>{who.title}</h2>
-      <p class={lead}>{who.lead}</p>
-    </div>
-    <ul class="max-md:swipe-row">
-      {who.rows.map((r) => (
-        <li class="grid gap-[6px] content-start md:grid-cols-[36px_1fr] md:gap-x-6 max-md:p-5 max-md:rounded-xl max-md:bg-night max-md:border md:py-[26px] md:border-b border-line md:first:pt-0">
-          <Icon name={r.icon} class="size-8 md:size-9 md:row-span-2 max-md:mb-2 text-sky" />
-          <h3>{r.title}</h3><p class="text-muted max-w-[52ch]">{r.text}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<section class:list={[section, 'bg-night']} id="how" aria-labelledby="how-title">
-  <div class="wrap">
-    <h2 id="how-title" class:list={[h2, 'max-w-none']}>{how.title}</h2>
-    <p class="mt-3 md:mt-5 text-muted">{how.lead}</p>
-    <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-2">
-      <img class="block w-full aspect-[3/2] lg:aspect-auto lg:h-0 lg:min-h-full object-cover object-[45%_50%] rounded-[14px]" src={onlineLesson} width="1536" height="1024" alt={how.photoAlt} loading="lazy">
-      <ol class="grid gap-3 md:gap-5 md:grid-cols-2">
-        {how.steps.map((s, i) => (
-          <li class:list={['flex gap-5 md:flex-col md:gap-12 px-5 py-[18px] md:p-7 rounded-[14px] bg-[#252339] border', s.featured ? 'border-[#f0a45c]' : 'border-transparent']}>
-            <span class:list={['flex-none w-7 text-[2.3rem] md:text-[3.4rem] font-light tracking-[-0.035em] leading-none', s.featured && 'text-[#f0a45c]']} aria-hidden="true">{i + 1}</span>
-            <div>
-              <h3>{s.title}</h3>
-              <p class="mt-1 md:mt-2 text-muted">{s.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class:list={[section, 'bg-surface']} id="lesson" aria-labelledby="lesson-title">
-  <div class="wrap">
-    <h2 id="lesson-title" class={h2.replace('max-w-[12ch]', '')}>{lesson.title}</h2>
-    <p class={lead}>{lesson.lead}</p>
-    <ol class="max-md:swipe-row mt-7 md:mt-14 md:grid md:grid-cols-2 md:gap-10 xl:grid-cols-4">
-      {lesson.flow.map((s, i) => (
-        <li class="max-md:px-[18px] max-md:pb-5 max-md:rounded-2xl max-md:bg-night max-md:border max-md:border-line max-md:overflow-hidden">
-          <div class="max-md:h-[270px] max-md:-mx-[18px] md:aspect-[4/5] md:rounded-[14px] overflow-hidden">
-            <img class="block size-full object-cover brightness-[.62]" src={lessonPhotos[s.photo]} width="800" height="800" alt="" loading="lazy">
-          </div>
-          <span class="relative -mt-[22px] mb-3 md:ml-5 md:mb-4 grid place-items-center size-11 rounded-full bg-stage ring-4 ring-night md:ring-surface text-[1.2rem] font-medium leading-none text-ink" aria-hidden="true">{i + 1}</span>
-          <h3 class="mb-1.5 md:mb-2 text-ink">{s.title}</h3><p class="text-muted">{s.text}</p>
-        </li>
-      ))}
-    </ol>
-  </div>
-</section>
-
-<section class:list={[section, 'bg-night']} id="prices" aria-labelledby="prices-title">
+<section class:list={[section, 'bg-surface']} id="prices" aria-labelledby="prices-title">
   <div class="wrap">
     <h2 id="prices-title" class={h2}>{prices.title}</h2>
     <p class="mt-3 md:mt-5 text-muted max-w-[52ch]">{prices.lead}</p>
@@ -203,7 +149,65 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
         })}
       </ul>
     </div>
-    <ContactButtons book={prices.book} class="mt-6 md:mt-10" />
+    <div data-prices-book>
+      <ContactButtons book={prices.book} class="mt-6 md:mt-10" />
+    </div>
+  </div>
+</section>
+
+<section class:list={[section, 'bg-night']} id="who" aria-labelledby="who-title">
+  <div class={split}>
+    <div>
+      <h2 id="who-title" class={h2}>{who.title}</h2>
+      <p class={lead}>{who.lead}</p>
+    </div>
+    <ul class="max-md:swipe-row">
+      {who.rows.map((r) => (
+        <li class="grid gap-[6px] content-start md:grid-cols-[36px_1fr] md:gap-x-6 max-md:p-5 max-md:rounded-xl max-md:bg-surface max-md:border md:py-[26px] md:border-b border-line md:first:pt-0">
+          <Icon name={r.icon} class="size-8 md:size-9 md:row-span-2 max-md:mb-2 text-sky" />
+          <h3>{r.title}</h3><p class="text-muted max-w-[52ch]">{r.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class:list={[section, 'bg-surface']} id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title" class:list={[h2, 'max-w-none']}>{how.title}</h2>
+    <p class="mt-3 md:mt-5 text-muted">{how.lead}</p>
+    <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-2">
+      <img class="block w-full aspect-[3/2] lg:aspect-auto lg:h-0 lg:min-h-full object-cover object-[45%_50%] rounded-[14px]" src={onlineLesson} width="1536" height="1024" alt={how.photoAlt} loading="lazy">
+      <ol class="grid gap-3 md:gap-5 md:grid-cols-2">
+        {how.steps.map((s, i) => (
+          <li class:list={['flex gap-5 md:flex-col md:gap-12 px-5 py-[18px] md:p-7 rounded-[14px] bg-[#252339] border', s.featured ? 'border-[#f0a45c]' : 'border-transparent']}>
+            <span class:list={['flex-none w-7 text-[2.3rem] md:text-[3.4rem] font-light tracking-[-0.035em] leading-none', s.featured && 'text-[#f0a45c]']} aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{s.title}</h3>
+              <p class="mt-1 md:mt-2 text-muted">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class:list={[section, 'bg-night']} id="lesson" aria-labelledby="lesson-title">
+  <div class="wrap">
+    <h2 id="lesson-title" class={h2.replace('max-w-[12ch]', '')}>{lesson.title}</h2>
+    <p class={lead}>{lesson.lead}</p>
+    <ol class="max-md:swipe-row mt-7 md:mt-14 md:grid md:grid-cols-2 md:gap-10 xl:grid-cols-4">
+      {lesson.flow.map((s, i) => (
+        <li class="max-md:px-[18px] max-md:pb-5 max-md:rounded-2xl max-md:bg-surface max-md:border max-md:border-line max-md:overflow-hidden">
+          <div class="max-md:h-[270px] max-md:-mx-[18px] md:aspect-[4/5] md:rounded-[14px] overflow-hidden">
+            <img class="block size-full object-cover brightness-[.62]" src={lessonPhotos[s.photo]} width="800" height="800" alt="" loading="lazy">
+          </div>
+          <span class="relative -mt-[22px] mb-3 md:ml-5 md:mb-4 grid place-items-center size-11 rounded-full bg-stage ring-4 ring-surface md:ring-night text-[1.2rem] font-medium leading-none text-ink" aria-hidden="true">{i + 1}</span>
+          <h3 class="mb-1.5 md:mb-2 text-ink">{s.title}</h3><p class="text-muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
@@ -241,11 +245,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   <div class="wrap">
     <h2 id="social-title" class="text-[clamp(1.75rem,3vw,2.5rem)]">{social.title}</h2>
     <ul class="mt-5 md:mt-8 grid gap-2 md:gap-3 md:grid-cols-3 md:gap-4">
-      {[
-        { href: site.contacts.telegram, label: 'Telegram', sub: '@maksimramashka_old', icon: 'telegram', badge: 'bg-[#2aabee]' },
-        { href: site.contacts.instagram, label: 'Instagram', sub: '@maksimramashka', icon: 'instagram', badge: 'bg-[linear-gradient(45deg,#f9a825,#e1306c_50%,#833ab4)]' },
-        { href: site.contacts.whatsapp, label: 'WhatsApp', sub: social.message, icon: 'whatsapp', badge: 'bg-[#25d366]' },
-      ].map((s) => (
+      {socials.map((s) => (
         <li>
           <a
             class="group relative flex items-center gap-4 px-5 py-3 md:p-5 rounded-2xl bg-surface border border-line text-ink no-underline transition-colors duration-200 hover:border-sky motion-reduce:transition-none"
@@ -253,8 +253,8 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
             target="_blank"
             rel="noopener"
           >
-            <span class:list={['flex-none grid place-items-center size-12 rounded-full text-white [&_svg]:size-[22px]', s.badge]}>
-              <Icon name={s.icon as 'telegram' | 'instagram' | 'whatsapp'} />
+            <span class:list={['flex-none grid place-items-center size-12 rounded-full text-white [&_svg]:size-[22px]', s.icon === 'whatsapp' ? 'bg-[#25d366]' : s.icon === 'telegram' ? 'bg-[#2aabee]' : 'bg-[linear-gradient(45deg,#f9a825,#e1306c_50%,#833ab4)]']}>
+              <Icon name={s.icon} />
             </span>
             <span class="grid gap-0.5 min-w-0">
               <span class="font-medium text-[1.1rem]">{s.label}</span>
@@ -268,12 +268,47 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   </div>
 </section>
 
-<script>
+<div
+  class="md:hidden fixed right-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-10 pointer-events-none opacity-0 translate-y-3 transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none data-open:opacity-100 data-open:translate-y-0 data-open:pointer-events-auto"
+  data-sticky-cta
+  aria-hidden="true"
+>
+  <ContactButtons book={hero.stickyBook} compact />
+</div>
 
+<script>
   // On phones the long part of "About me" opens with a button.
   const more = document.querySelector<HTMLButtonElement>('[data-more-toggle]');
   more?.addEventListener('click', () => {
     document.querySelectorAll<HTMLElement>('[data-more]').forEach((el) => el.setAttribute('data-open', ''));
     more.remove();
   });
+
+  const sticky = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const hero = document.querySelector('main');
+  const pricesBook = document.querySelector('[data-prices-book] [data-cal-link]');
+  const contact = document.getElementById('contact');
+  if (sticky && hero && pricesBook && contact) {
+    let heroVisible = true;
+    let pricesBookVisible = false;
+    let contactVisible = false;
+    const paintSticky = () => {
+      const show = !heroVisible && !pricesBookVisible && !contactVisible && !document.documentElement.classList.contains('menu-open');
+      sticky.toggleAttribute('data-open', show);
+      sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+    };
+    new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      paintSticky();
+    }).observe(hero);
+    new IntersectionObserver(([entry]) => {
+      pricesBookVisible = entry.isIntersecting;
+      paintSticky();
+    }).observe(pricesBook);
+    new IntersectionObserver(([entry]) => {
+      contactVisible = entry.isIntersecting;
+      paintSticky();
+    }).observe(contact);
+    new MutationObserver(paintSticky).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
 </script>

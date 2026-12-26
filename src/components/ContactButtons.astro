@@ -5,13 +5,19 @@ import { site } from '../config/site';
 interface Props {
   book: string;
   class?: string;
+  compact?: boolean;
 }
-const { book, class: className } = Astro.props;
+const { book, class: className, compact = false } = Astro.props;
 const bookingLink = site.booking.free;
 ---
 <div class:list={['flex flex-wrap gap-3', className]}>
   <a
-    class="max-sm:w-full inline-flex items-center justify-center gap-[10px] min-h-[52px] px-[26px] rounded-full border border-stage bg-stage text-white font-medium text-[1rem] leading-none no-underline cursor-pointer aria-busy:opacity-70 transition-colors duration-150 ease-[ease] hover:bg-stage-hover hover:border-stage-hover motion-reduce:transition-none [&_svg]:size-[18px] [&_svg]:flex-none"
+    class:list={[
+      'inline-flex items-center justify-center gap-[10px] rounded-full border bg-stage text-white font-medium leading-none no-underline cursor-pointer aria-busy:opacity-70 transition-colors duration-150 ease-[ease] hover:bg-stage-hover motion-reduce:transition-none [&_svg]:size-[18px] [&_svg]:flex-none',
+      compact
+        ? 'min-h-[44px] px-[18px] text-[0.875rem] whitespace-nowrap border-white/18 hover:border-white/18 shadow-[0_10px_26px_rgb(0_0_0/0.55),0_2px_10px_rgb(24_69_192/0.42)]'
+        : 'max-sm:w-full min-h-[52px] px-[26px] text-[1rem] border-stage hover:border-stage-hover',
+    ]}
     href={`https://cal.com/${bookingLink}`}
     target="_blank"
     rel="noopener"
