@@ -17,9 +17,10 @@ import hero3 from '../assets/photos/hero-3.webp?url';
 
 interface Props {
   t: Dictionary;
+  showGbp?: boolean;
 }
-const { t } = Astro.props;
-const { hero, who, how, lesson, play, about, reviews, prices, faq, final, social } = t;
+const { t, showGbp = false } = Astro.props;
+const { hero, who, how, lesson, play, about, prices, faq, final, social } = t;
 
 const lessonPhotos = [lesson1, lesson2, lesson3, lesson4];
 
@@ -172,28 +173,11 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   </div>
 </section>
 
-<section class:list={[section, 'bg-night']} id="reviews" aria-labelledby="reviews-title">
-  <div class="wrap">
-    <h2 id="reviews-title" class:list={[h2, 'max-w-none']}>{reviews.title}</h2>
-    <p class="mt-3 md:mt-5 text-muted max-w-[60ch]">{reviews.lead}</p>
-    <ul class="mt-6 md:mt-12 grid gap-3 md:gap-5 md:grid-cols-3">
-      {reviews.items.map((r) => (
-        <li class="flex flex-col px-5 py-[18px] md:px-7 md:py-7 rounded-[14px] bg-[#252339] border border-dashed border-[rgb(244_239_240/0.22)]">
-          <span class="self-start mb-4 px-2.5 py-1 rounded-full border border-[#f0a45c]/70 text-[0.78rem] font-medium tracking-[0.04em] uppercase text-[#f0a45c]">{reviews.placeholder}</span>
-          <blockquote class="text-[1.05rem] leading-[1.55] text-ink">{r.quote}</blockquote>
-          <p class="mt-5 font-medium">{r.name}</p>
-          <p class="mt-1 text-[0.9rem] text-muted">{r.detail}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<section class:list={[section, 'bg-surface']} id="prices" aria-labelledby="prices-title">
+<section class:list={[section, 'bg-night']} id="prices" aria-labelledby="prices-title">
   <div class="wrap">
     <h2 id="prices-title" class={h2}>{prices.title}</h2>
     <p class="mt-3 md:mt-5 text-muted max-w-[52ch]">{prices.lead}</p>
-    <p class="mt-2 text-[0.95rem] text-muted max-w-[52ch]">{prices.fxNote}</p>
+    {showGbp && <p class="mt-2 text-[0.95rem] text-muted max-w-[52ch]">{prices.fxNote}</p>}
     <div class="mt-6 md:mt-12 grid gap-3 md:gap-5 lg:grid-cols-[5fr_7fr]">
       <div class="relative flex items-end min-h-[480px] md:min-h-[620px] lg:min-h-[560px] rounded-[14px] overflow-hidden">
         <img class="absolute inset-x-0 top-0 md:-top-[7%] w-full h-full md:h-[107%] object-cover object-top max-md:scale-[1.35] max-md:origin-[50%_6%]" src={firstLessonPhoto} width="1086" height="1358" alt={prices.photoAlt} loading="lazy">
@@ -215,8 +199,8 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
               </div>
               <div class="flex-none text-right max-w-[46%] sm:max-w-none sm:whitespace-nowrap">
                 <span class="block text-[clamp(2.3rem,3.6vw,3.6rem)] font-light tracking-[-0.035em] leading-none">{p.price}</span>
-                {p.gbp && <span class="block mt-1 text-[1.05rem] md:text-[1.2rem] font-light tracking-[-0.02em] text-muted">{p.gbp}</span>}
-                {p.note && <small class="block mt-1.5 text-[0.9rem] text-muted">{p.note}</small>}
+                {showGbp && p.gbp && <span class="block mt-1 text-[1.05rem] md:text-[1.2rem] font-light tracking-[-0.02em] text-muted">{p.gbp}</span>}
+                {(showGbp && p.gbpNote ? p.gbpNote : p.note) && <small class="block mt-1.5 text-[0.9rem] text-muted">{showGbp && p.gbpNote ? p.gbpNote : p.note}</small>}
               </div>
             </li>
           );
@@ -227,12 +211,12 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   </div>
 </section>
 
-<section class="py-10 md:py-16 lg:py-20 bg-night" id="faq" aria-labelledby="faq-title">
+<section class="py-10 md:py-16 lg:py-20 bg-surface" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <h2 id="faq-title" class="text-[clamp(2rem,4.4vw,3.5rem)] text-center">{faq.title}</h2>
     <div class="mt-6 md:mt-12 mx-auto max-w-[820px] grid gap-2 md:gap-3">
       {faq.items.map((f) => (
-        <details class="group rounded-xl bg-surface border border-line transition-colors duration-200 open:border-sky/50 hover:border-[rgb(244_239_240/0.25)] open:hover:border-sky/50 has-[summary:focus-visible]:border-sky">
+        <details class="group rounded-xl bg-night border border-line transition-colors duration-200 open:border-sky/50 hover:border-[rgb(244_239_240/0.25)] open:hover:border-sky/50 has-[summary:focus-visible]:border-sky">
           <summary class="flex items-center justify-between gap-6 list-none cursor-pointer px-5 md:px-6 py-3 md:py-3.5 font-medium text-[1.05rem] md:text-[1.1rem] rounded-xl focus-visible:outline-none">
             {f.q}
             <span class="relative flex-none size-8 rounded-full border border-[rgb(244_239_240/0.25)] transition-[transform,background-color,border-color] duration-200 group-open:rotate-45 group-open:bg-sky group-open:border-sky motion-reduce:transition-none before:content-[''] before:absolute before:left-1/2 before:top-1/2 before:w-3 before:h-[1.5px] before:-translate-1/2 before:bg-ink after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:w-[1.5px] after:h-3 after:-translate-1/2 after:bg-ink" aria-hidden="true"></span>

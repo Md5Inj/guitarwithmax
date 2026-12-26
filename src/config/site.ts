@@ -55,3 +55,12 @@ export function formatApproxGbp(amount: number) {
 export function passLessonPrice(lessons: 4 | 8) {
   return site.offers[lessons === 4 ? 'pass4' : 'pass8'] / lessons;
 }
+
+export function showGbpForCountry(country: string | null | undefined) {
+  return country?.trim().toUpperCase() === 'GB';
+}
+
+export function applyCountryPriceHeaders(headers: Headers) {
+  headers.set('Cache-Control', 'private, no-store');
+  headers.set('Vary', 'CF-IPCountry');
+}

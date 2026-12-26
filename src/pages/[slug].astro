@@ -1,16 +1,19 @@
 ---
-export const prerender = true;
+export const prerender = false;
 import Base from '../layouts/Base.astro';
 import Legal from '../components/Legal.astro';
 import t from '../i18n/en';
+import { applyCountryPriceHeaders, showGbpForCountry } from '../config/site';
 import { legal, legalSlugs, type LegalSlug } from '../i18n/legal';
 
-export function getStaticPaths() {
-  return legalSlugs.map((slug) => ({ params: { slug } }));
-}
 const slug = Astro.params.slug as LegalSlug;
+if (!legalSlugs.includes(slug)) {
+  return new Response(null, { status: 404 });
+}
 const { title, description } = legal.en[slug];
+const showGbp = showGbpForCountry(Astro.request.headers.get('CF-IPCountry'));
+if (slug === 'terms') applyCountryPriceHeaders(Astro.response.headers);
 ---
 <Base t={t} page={{ slug, title, description }}>
-  <Legal lang="en" slug={slug} />
+  <Legal lang="en" slug={slug} showGbp={showGbp} />
 </Base>

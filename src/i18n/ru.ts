@@ -110,17 +110,6 @@ const ru: Dictionary = {
     facts: ['Занятия на русском и английском', 'Акустика, классика и электрогитара', 'Аккорды и табы, ноты знать не нужно'],
   },
 
-  reviews: {
-    title: 'Отзывы учеников',
-    lead: 'Карточки-заготовки для вёрстки. Перед публикацией замените каждую цитату, имя и подпись настоящим отзывом ученика.',
-    placeholder: 'Заготовка',
-    items: [
-      { quote: 'Заготовка отзыва 1. Вставьте сюда короткую цитату настоящего ученика.', name: 'Имя-заготовка 1', detail: 'Заготовка · замените на ученика и формат занятий' },
-      { quote: 'Заготовка отзыва 2. Вставьте сюда короткую цитату настоящего ученика.', name: 'Имя-заготовка 2', detail: 'Заготовка · замените на ученика и формат занятий' },
-      { quote: 'Заготовка отзыва 3. Вставьте сюда короткую цитату настоящего ученика.', name: 'Имя-заготовка 3', detail: 'Заготовка · замените на ученика и формат занятий' },
-    ],
-  },
-
   prices: {
     title: 'Цена',
     photoAlt: 'Преподаватель гитары Максим с гитарой смотрит в камеру',
@@ -128,10 +117,10 @@ const ru: Dictionary = {
     fxNote: 'Суммы в фунтах приблизительные, из расчёта около 1 GBP = $1,28. Оплата проходит в долларах.',
     book: 'Записаться на бесплатный урок на 30 минут',
     items: [
-      { title: 'Первый урок', price: 'Бесплатно', gbp: '', note: '30 минут', text: 'Знакомимся, слушаю, как вы играете, ставим цель. Не подойдёт, ничего не должны.' },
-      { title: 'Разовый урок', price: formatUsd(single, 'ru'), gbp: formatApproxGbp(single), note: 'за час', text: 'Часовой урок, заметки и табы, связь между уроками.' },
-      { title: 'Абонемент на 4 урока', price: formatUsd(pass4, 'ru'), gbp: formatApproxGbp(pass4), note: `${formatUsd(passLessonPrice(4), 'ru')} / ${formatApproxGbp(passLessonPrice(4))} за урок`, text: 'Четыре часовых урока. Удобно заниматься раз в неделю.' },
-      { title: 'Абонемент на 8 уроков', price: formatUsd(pass8, 'ru'), gbp: formatApproxGbp(pass8), note: `${formatUsd(passLessonPrice(8), 'ru')} / ${formatApproxGbp(passLessonPrice(8))} за урок`, text: 'Восемь часовых уроков: два раза в неделю или на более долгий срок.' },
+      { title: 'Первый урок', price: 'Бесплатно', gbp: '', note: '30 минут', gbpNote: '', text: 'Знакомимся, слушаю, как вы играете, ставим цель. Не подойдёт, ничего не должны.' },
+      { title: 'Разовый урок', price: formatUsd(single, 'ru'), gbp: formatApproxGbp(single), note: 'за час', gbpNote: '', text: 'Часовой урок, заметки и табы, связь между уроками.' },
+      { title: 'Абонемент на 4 урока', price: formatUsd(pass4, 'ru'), gbp: formatApproxGbp(pass4), note: `${formatUsd(passLessonPrice(4), 'ru')} за урок`, gbpNote: `${formatUsd(passLessonPrice(4), 'ru')} / ${formatApproxGbp(passLessonPrice(4))} за урок`, text: 'Четыре часовых урока. Удобно заниматься раз в неделю.' },
+      { title: 'Абонемент на 8 уроков', price: formatUsd(pass8, 'ru'), gbp: formatApproxGbp(pass8), note: `${formatUsd(passLessonPrice(8), 'ru')} за урок`, gbpNote: `${formatUsd(passLessonPrice(8), 'ru')} / ${formatApproxGbp(passLessonPrice(8))} за урок`, text: 'Восемь часовых уроков: два раза в неделю или на более долгий срок.' },
     ],
   },
 

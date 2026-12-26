@@ -1,9 +1,13 @@
 ---
-export const prerender = true;
+export const prerender = false;
 import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import t from '../i18n/en';
+import { applyCountryPriceHeaders, showGbpForCountry } from '../config/site';
+
+const showGbp = showGbpForCountry(Astro.request.headers.get('CF-IPCountry'));
+applyCountryPriceHeaders(Astro.response.headers);
 ---
 <Base t={t}>
-  <Home t={t} />
+  <Home t={t} showGbp={showGbp} />
 </Base>
