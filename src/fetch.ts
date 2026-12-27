@@ -2,6 +2,7 @@ import { Hono, type Context } from 'hono';
 import { actions, i18n, middleware, notFound, pages } from 'astro/hono';
 import { cf } from '@astrojs/cloudflare/hono';
 import { api } from './server/api';
+import { recordAccessLog } from './server/accessLog';
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -12,6 +13,13 @@ function hasExecutionContext(c: Context) {
     return false;
   }
 }
+
+app.use(async (c, next) => {
+  await next();
+  const task = recordAccessLog(c.req.raw, c.res);
+  if (hasExecutionContext(c)) c.executionCtx.waitUntil(task);
+  else await task;
+});
 const cloudflare = cf();
 app.use((c, next) => (hasExecutionContext(c) ? cloudflare(c, next) : next()));
 

@@ -1,5 +1,6 @@
 import type { AstroCookies } from 'astro';
 import { db } from '../content/blog';
+import { recentAccessLogs } from './accessLog';
 import { authenticate } from './auth';
 import { readCopy, save, type EditorRow } from './editor';
 
@@ -21,6 +22,7 @@ export type AdminView = {
   title: string;
   deleted: boolean;
   changed: boolean;
+  logs: string[] | null;
 };
 
 function reply(body: BodyInit | null, status: number, extra?: Record<string, string>) {
@@ -43,7 +45,8 @@ export async function handleAdmin(request: Request, url: URL, cookies: AstroCook
   const { user } = auth;
   const params = url.searchParams;
   const account = params.has('account');
-  const id = account ? null : params.get('id');
+  const logs = Boolean(user && params.has('logs'));
+  const id = account || logs ? null : params.get('id');
   const row = user && id && id !== 'new'
     ? await db.prepare('SELECT * FROM posts WHERE id=?').bind(id).first<EditorRow>()
     : null;
@@ -65,7 +68,7 @@ export async function handleAdmin(request: Request, url: URL, cookies: AstroCook
     status = 422;
   }
 
-  const title = !user ? 'Вход' : account ? 'Профиль' : id ? 'Редактор' : 'Статьи';
+  const title = !user ? 'Вход' : account ? 'Профиль' : logs ? 'Логи' : id ? 'Редактор' : 'Статьи';
   return {
     status,
     view: {
@@ -80,6 +83,7 @@ export async function handleAdmin(request: Request, url: URL, cookies: AstroCook
       title,
       deleted: Boolean(user && !id && params.has('deleted')),
       changed: params.has('changed'),
+      logs: logs ? await recentAccessLogs() : null,
     } satisfies AdminView,
   };
 }
