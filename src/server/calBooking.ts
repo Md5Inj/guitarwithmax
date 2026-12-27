@@ -1,0 +1,96 @@
+import { site } from '../config/site';
+import { isValidEmail } from '../lib/booking';
+
+const slotsVersion = '2024-09-04';
+const bookingsVersion = '2026-02-25';
+const day = /^\d{4}-\d{2}-\d{2}$/;
+const zone = /^[A-Za-z0-9_+\-/]{1,64}$/;
+
+export function sameOrigin(request: Request) {
+  const origin = request.headers.get('origin');
+  if (!origin || origin !== new URL(request.url).origin) return false;
+  const fetchSite = request.headers.get('sec-fetch-site');
+  return fetchSite === null || fetchSite === 'same-origin';
+}
+
+function json(data: unknown, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+  });
+}
+
+function clip(value: unknown, max: number) {
+  return typeof value === 'string' ? value.trim().slice(0, max) : '';
+}
+
+async function cal(path: string, init: RequestInit, version: string) {
+  const response = await fetch(`${site.booking.api}${path}`, {
+    ...init,
+    headers: {
+      'cal-api-version': version,
+      ...(init.body ? { 'content-type': 'application/json' } : {}),
+      ...init.headers,
+    },
+  });
+  const body = await response.json().catch(() => null);
+  return { ok: response.ok, status: response.status, body };
+}
+
+export async function listBookingSlots(request: Request) {
+  const url = new URL(request.url);
+  const start = url.searchParams.get('start') ?? '';
+  const end = url.searchParams.get('end') ?? '';
+  const timeZone = url.searchParams.get('timeZone') ?? '';
+  if (!day.test(start) || !day.test(end) || !zone.test(timeZone) || start > end) {
+    return json({ error: 'invalid' }, 400);
+  }
+
+  const query = new URLSearchParams({
+    eventTypeId: String(site.booking.eventTypeId),
+    start,
+    end,
+    timeZone,
+  });
+  try {
+    const result = await cal(`/v2/slots?${query}`, { method: 'GET' }, slotsVersion);
+    if (!result.ok || !result.body || typeof result.body !== 'object') return json({ error: 'unavailable' }, 502);
+    const data = (result.body as { data?: unknown }).data;
+    return json({ slots: data && typeof data === 'object' ? data : {} });
+  } catch {
+    return json({ error: 'unavailable' }, 502);
+  }
+}
+
+export async function createBooking(request: Request) {
+  if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403);
+  const payload = await request.json().catch(() => null) as Record<string, unknown> | null;
+  if (!payload) return json({ error: 'invalid' }, 400);
+
+  const name = clip(payload.name, 80);
+  const mail = clip(payload.email, 120).toLowerCase();
+  const notes = clip(payload.notes, 500);
+  const timeZone = clip(payload.timeZone, 64);
+  const startRaw = clip(payload.start, 40);
+  const start = new Date(startRaw);
+  if (!name || !isValidEmail(mail) || !zone.test(timeZone) || Number.isNaN(start.getTime())) {
+    return json({ error: 'invalid' }, 400);
+  }
+
+  try {
+    const result = await cal('/v2/bookings', {
+      method: 'POST',
+      body: JSON.stringify({
+        eventTypeId: site.booking.eventTypeId,
+        start: start.toISOString(),
+        attendee: { name, email: mail, timeZone },
+        ...(notes ? { bookingFieldsResponses: { notes } } : {}),
+      }),
+    }, bookingsVersion);
+    if (result.ok) return json({ ok: true });
+    if (result.status === 400 || result.status === 409) return json({ error: 'taken' }, 409);
+    return json({ error: 'unavailable' }, 502);
+  } catch {
+    return json({ error: 'unavailable' }, 502);
+  }
+}

@@ -85,7 +85,7 @@ import { site } from '../config/site';
     document.addEventListener('click', (event) => {
       const link = (event.target as Element).closest?.('a');
       if (!link) return;
-      if (link.dataset.calLink) return track('open_calendar');
+      if ('bookLesson' in link.dataset) return track('open_calendar');
 
       const method = /^https:\/\/(t\.me|wa\.me|(?:www\.)?instagram\.com)\//.exec(link.href)?.[1]
         ?? (link.protocol === 'mailto:' ? 'email' : '');

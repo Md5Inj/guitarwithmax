@@ -66,7 +66,8 @@
     html { overscroll-behavior-x: none; }
   }
 
-  html.menu-open {
+  html.menu-open,
+  html.booking-open {
     overflow: hidden;
     scrollbar-gutter: stable;
   }
