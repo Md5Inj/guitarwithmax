@@ -1,0 +1,435 @@
+---
+import type { Dictionary } from '../i18n/en';
+
+interface Props {
+  t: Dictionary;
+}
+const { t } = Astro.props;
+const b = t.booking;
+---
+<dialog
+  class="booking-dialog"
+  data-booking-dialog
+  data-booking-copy={JSON.stringify(b)}
+  data-booking-lang={t.lang}
+  aria-labelledby="booking-title"
+>
+  <button type="button" class="booking-close" data-booking-close aria-label={b.close}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+  </button>
+
+  <div class="booking-shell">
+    <aside class="booking-meta">
+      <div class="booking-avatar" aria-hidden="true">M</div>
+      <p class="booking-host">{b.host}</p>
+      <h2 id="booking-title">{b.title}</h2>
+      <p class="booking-when" data-booking-when hidden></p>
+      <p class="booking-detail">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+        {b.duration}
+      </p>
+      <p class="booking-detail">
+        <img src="/zoom-video.svg" alt="" width="16" height="16">
+        {b.location}
+      </p>
+      <div class="booking-zone">
+        <button type="button" class="booking-zone-btn" data-booking-zone-btn aria-haspopup="dialog" aria-expanded="false" aria-label={b.timeZone}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+          <span data-booking-zone-label></span>
+          <svg class="booking-zone-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+        </button>
+        <div class="booking-zone-panel" data-booking-zone-panel hidden role="dialog" aria-label={b.timeZone}>
+          <label class="booking-zone-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            <input type="search" data-booking-zone-search placeholder={b.timeZone} autocomplete="off">
+          </label>
+          <div class="booking-zone-list" data-booking-zone-list role="listbox" aria-label={b.timeZone}></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="booking-calendar" data-booking-calendar>
+      <div class="booking-monthbar">
+        <p data-booking-month></p>
+        <div>
+          <button type="button" data-booking-prev aria-label={b.prevMonth}>‹</button>
+          <button type="button" data-booking-next aria-label={b.nextMonth}>›</button>
+        </div>
+      </div>
+      <div class="booking-weekdays" data-booking-weekdays></div>
+      <div class="booking-days" data-booking-days></div>
+    </section>
+
+    <section class="booking-side">
+      <div data-booking-times-pane>
+        <div class="booking-times-head">
+          <p data-booking-day-label></p>
+          <div class="booking-hours" role="group">
+            <button type="button" data-booking-hour="12">{b.hour12}</button>
+            <button type="button" data-booking-hour="24">{b.hour24}</button>
+          </div>
+        </div>
+        <div class="booking-times-body" data-booking-times-body>
+          <p class="booking-status" data-booking-status>{b.pickDay}</p>
+          <div class="booking-loader" data-booking-loader hidden role="status">
+            <span class="booking-spinner" aria-hidden="true"></span>
+            <span>{b.loading}</span>
+          </div>
+          <div class="booking-slots" data-booking-slots hidden></div>
+        </div>
+      </div>
+
+      <form class="booking-form" data-booking-form hidden>
+        <label>
+          <span>{b.name} *</span>
+          <input name="name" autocomplete="name" required maxlength="80">
+        </label>
+        <label>
+          <span>{b.email} *</span>
+          <input name="email" type="email" autocomplete="email" required maxlength="120">
+        </label>
+        <label>
+          <span>{b.notes}</span>
+          <textarea name="notes" maxlength="500" placeholder={b.notesPlaceholder}></textarea>
+        </label>
+        <p class="booking-error" data-booking-error hidden></p>
+        <div class="booking-actions">
+          <button type="button" class="booking-back" data-booking-back>{b.back}</button>
+          <button type="submit" class="booking-confirm">
+            <span class="booking-confirm-spinner" data-booking-confirm-spinner hidden aria-hidden="true"></span>
+            <span data-booking-confirm-label>{b.confirm}</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</dialog>
+
+<style is:global>
+  .booking-dialog {
+    width: min(1040px, calc(100% - 24px));
+    max-height: min(94dvh, 820px);
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background: #111018;
+    color: var(--color-ink);
+    box-shadow: 0 24px 80px rgb(0 0 0 / 0.55);
+  }
+  .booking-dialog::backdrop { background: rgb(0 0 0 / 0.7); }
+  .booking-dialog[open] { display: flex; flex-direction: column; }
+  .booking-dialog :focus-visible {
+    outline: 2px solid rgb(74 137 197 / 0.9);
+    outline-offset: 1px;
+    border-radius: 8px;
+  }
+  .booking-hours button:focus-visible { outline-offset: 0; }
+  .booking-dialog,
+  .booking-shell,
+  .booking-calendar,
+  .booking-side,
+  .booking-slots,
+  .booking-zone-list {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(244 239 240 / 0.28) transparent;
+  }
+  .booking-dialog ::-webkit-scrollbar,
+  .booking-shell::-webkit-scrollbar,
+  .booking-slots::-webkit-scrollbar,
+  .booking-zone-list::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .booking-dialog ::-webkit-scrollbar-track,
+  .booking-shell::-webkit-scrollbar-track,
+  .booking-slots::-webkit-scrollbar-track,
+  .booking-zone-list::-webkit-scrollbar-track { background: transparent; }
+  .booking-dialog ::-webkit-scrollbar-thumb,
+  .booking-shell::-webkit-scrollbar-thumb,
+  .booking-slots::-webkit-scrollbar-thumb,
+  .booking-zone-list::-webkit-scrollbar-thumb {
+    background: rgb(244 239 240 / 0.28);
+    border-radius: 999px;
+  }
+  .booking-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+  .booking-close svg, .booking-detail svg, .booking-zone-btn svg, .booking-zone-search svg, .booking-zone-check svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .booking-close:hover { background: rgb(244 239 240 / 0.08); color: var(--color-ink); }
+  .booking-shell {
+    display: grid;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: min(94dvh, 820px);
+    overflow: auto;
+  }
+  .booking-meta, .booking-calendar, .booking-side { padding: 24px 22px; }
+  .booking-meta { border-bottom: 1px solid var(--color-line); }
+  .booking-avatar {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: #c2410c;
+    color: white;
+    font-weight: 600;
+  }
+  .booking-host { margin-top: 12px; color: var(--color-muted); font-size: 0.92rem; }
+  .booking-dialog h2 { margin-top: 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.03em; }
+  .booking-when, .booking-detail { margin-top: 10px; color: var(--color-muted); font-size: 0.95rem; }
+  .booking-when { color: var(--color-ink); white-space: pre-line; }
+  .booking-detail { display: flex; align-items: center; gap: 8px; }
+  .booking-detail svg, .booking-detail img { width: 16px; height: 16px; flex: none; opacity: 0.9; }
+  .booking-zone { position: relative; margin-top: 12px; }
+  .booking-zone-btn, .booking-zone-list button, .booking-monthbar button, .booking-hours button, .booking-slots button, .booking-back, .booking-confirm, .booking-days button:not(:disabled) {
+    cursor: pointer;
+  }
+  .booking-zone-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    margin: -4px -8px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .booking-zone-btn:hover, .booking-zone-btn[aria-expanded="true"] { background: rgb(244 239 240 / 0.08); }
+  .booking-zone-btn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .booking-zone-btn svg { flex: none; opacity: 0.8; }
+  .booking-zone-caret { width: 14px; height: 14px; margin-left: -4px; opacity: 0.64; }
+  .booking-zone-panel {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    width: min(300px, calc(100vw - 48px));
+    max-height: min(23rem, 70dvh);
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: #191827;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.4);
+  }
+  .booking-zone-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .booking-zone-search svg { flex: none; opacity: 0.7; }
+  .booking-zone-panel input, .booking-form input, .booking-form textarea {
+    cursor: text;
+  }
+  .booking-zone-panel input {
+    width: 100%;
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: #111018;
+    color: var(--color-ink);
+  }
+  .booking-zone-list { flex: 1; min-height: 0; max-height: 280px; overflow: auto; padding: 4px; }
+  .booking-zone-list button {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: 0.875rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-ink);
+    text-align: left;
+  }
+  .booking-zone-list button:hover, .booking-zone-list button[aria-selected="true"] { background: rgb(244 239 240 / 0.08); }
+  .booking-zone-check { display: grid; place-items: center; width: 16px; height: 16px; color: var(--color-ink); }
+  .booking-zone-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .booking-zone-offset { color: var(--color-muted); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+  .booking-monthbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .booking-monthbar p { font-weight: 600; }
+  .booking-monthbar button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .booking-monthbar button:disabled { cursor: not-allowed; color: var(--color-muted); opacity: 0.45; }
+  .booking-weekdays, .booking-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .booking-weekdays { margin-bottom: 8px; color: var(--color-muted); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-align: center; text-transform: uppercase; }
+  .booking-days button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 10px 4px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-muted);
+  }
+  .booking-days button:disabled { cursor: default; opacity: 0.38; }
+  .booking-days button[data-available] { background: rgb(244 239 240 / 0.08); color: var(--color-ink); }
+  .booking-days button[data-available]:hover { background: rgb(24 69 192 / 0.35); }
+  .booking-days button[aria-pressed="true"] { background: var(--color-stage); color: white; }
+  .booking-days small { display: block; min-height: 0.75em; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1; }
+  .booking-times-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; margin-bottom: 12px; }
+  [data-booking-times-pane] { display: flex; flex-direction: column; min-height: 0; }
+  [data-booking-times-pane][hidden] { display: none; }
+  .booking-hours { display: flex; padding: 3px; border-radius: 8px; background: rgb(244 239 240 / 0.08); }
+  .booking-hours button {
+    min-width: 40px;
+    min-height: 28px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-muted);
+  }
+  .booking-hours button[aria-pressed="true"] { background: #111018; color: var(--color-ink); }
+  .booking-times-body { position: relative; flex: 1; min-height: 280px; }
+  .booking-status { min-height: 1.4em; color: var(--color-muted); }
+  .booking-loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--color-muted);
+  }
+  .booking-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgb(244 239 240 / 0.18);
+    border-top-color: var(--color-ink);
+    border-radius: 999px;
+    animation: booking-spin 0.7s linear infinite;
+  }
+  @keyframes booking-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .booking-spinner { animation: none; border-top-color: rgb(244 239 240 / 0.18); }
+  }
+  .booking-slots {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    max-height: 360px;
+    overflow: auto;
+    padding-right: 4px;
+    scrollbar-gutter: stable;
+  }
+  .booking-slots button {
+    min-height: 44px;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .booking-slots button:hover { border-color: var(--color-sky); }
+  .booking-form { display: grid; gap: 14px; }
+  .booking-form[hidden], .booking-when[hidden], .booking-zone-panel[hidden], .booking-slots[hidden], .booking-loader[hidden] { display: none; }
+  .booking-form label { display: grid; gap: 6px; font-size: 0.92rem; }
+  .booking-form input, .booking-form textarea {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: #191827;
+    color: var(--color-ink);
+    padding: 10px 12px;
+  }
+  .booking-form textarea { min-height: 96px; resize: vertical; }
+  .booking-error { color: #f0a8a8; }
+  .booking-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .booking-back, .booking-confirm {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .booking-back { background: transparent; color: var(--color-ink); }
+  .booking-confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 118px;
+    background: var(--color-ink);
+    color: #111018;
+  }
+  .booking-confirm:disabled { cursor: not-allowed; opacity: 0.6; }
+  .booking-confirm-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgb(17 16 24 / 0.22);
+    border-top-color: #111018;
+    border-radius: 999px;
+    animation: booking-spin 0.7s linear infinite;
+  }
+  .booking-confirm-spinner[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .booking-confirm-spinner { animation: none; border-top-color: rgb(17 16 24 / 0.22); }
+  }
+  @media (min-width: 900px) {
+    .booking-shell { grid-template-columns: 240px minmax(280px, 1fr) 276px; grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+    .booking-dialog[data-step="form"] .booking-shell {
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: auto;
+    }
+    .booking-dialog[data-step="form"] .booking-calendar { display: none; }
+    .booking-meta, .booking-calendar { border-right: 1px solid var(--color-line); }
+    .booking-calendar, .booking-side { overflow: auto; }
+    .booking-meta, .booking-calendar, .booking-side { min-height: 0; }
+    .booking-side { display: flex; flex-direction: column; height: 0; min-height: 100%; overflow: hidden; }
+    .booking-dialog[data-step="form"] .booking-side {
+      height: auto;
+      min-height: 0;
+      overflow: auto;
+    }
+    .booking-times-head { padding-right: 32px; }
+    [data-booking-times-pane]:not([hidden]) { flex: 1; }
+    .booking-times-body { min-height: 0; }
+    .booking-slots { height: 100%; max-height: 100%; }
+  }
+</style>
+
+<script src="../scripts/bookingDialog.ts"></script>
+<script src="../scripts/bookingConfirmation.ts"></script>

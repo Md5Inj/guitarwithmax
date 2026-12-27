@@ -31,7 +31,9 @@ export const site = {
   },
   booking: {
     origin: 'https://app.cal.com',
+    api: 'https://api.cal.com',
     free: 'maxim-romashko-ud3tnl/free-lesson',
+    eventTypeId: 8272608,
   },
   offers: { first: 0, single: 30, pass4: 110, pass8: 210 },
   // Display rate only: lessons are charged in USD.

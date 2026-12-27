@@ -12,6 +12,7 @@
     "astro": "astro",
     "check": "astro check",
     "lint": "eslint .",
+    "test": "vitest run && node tests/booking.browser.mjs",
     "generate-types": "cf workers types"
   },
   "dependencies": {
@@ -36,6 +37,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.77.0"
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
   }
 }
