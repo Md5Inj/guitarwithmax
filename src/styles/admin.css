@@ -35,6 +35,9 @@
 .admin textarea { line-height:1.63; resize:vertical }
 .admin input:focus, .admin textarea:focus { outline:2px solid #4976db; outline-offset:1px }
 .admin .notice { margin:0 auto 20px; padding:14px 18px; border-radius:10px; max-width:860px; color:#932527; background:#ffebeb }
+.admin .logs { padding:clamp(24px,4vw,40px) }
+.admin .logs p { color:var(--muted); margin:8px 0 18px }
+.admin .logs pre { margin:0; overflow:auto; white-space:pre; font:13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace }
 .admin .login { max-width:440px; margin:6vh auto }
 .admin .login form,.admin .profile { padding:clamp(24px,4vw,54px); display:grid; align-content:center; gap:22px }
 .admin .eyebrow, .admin .caption { font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted) }

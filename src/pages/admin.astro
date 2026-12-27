@@ -11,7 +11,7 @@ if (result instanceof Response) return result;
 if ('redirect' in result) return Astro.redirect(result.redirect, 303);
 for (const [name, value] of Object.entries(adminHeaders)) Astro.response.headers.set(name, value);
 Astro.response.status = result.status;
-const { user, error, account, id, row, editing, isPost, title, deleted, changed }: AdminView = result.view;
+const { user, error, account, id, row, editing, isPost, title, deleted, changed, logs }: AdminView = result.view;
 ---
 <!doctype html>
 <html lang="ru">
@@ -26,7 +26,8 @@ const { user, error, account, id, row, editing, isPost, title, deleted, changed 
     <div class="frame between">
       <a href="/admin/" class="brand"><img src="/favicon.svg" width="32" height="32" alt="" />GuitarWithMax</a>
       {user && <nav>
-        <a href="/admin/" aria-current={!account ? 'page' : undefined}>Статьи</a>
+        <a href="/admin/" aria-current={!account && !logs ? 'page' : undefined}>Статьи</a>
+        <a href="?logs" aria-current={logs ? 'page' : undefined}>Логи</a>
         <a href="?account" aria-current={account ? 'page' : undefined}>Профиль</a>
         {site.blogEnabled ? <a href="/ru/blog/" target="_blank" rel="noopener">Блог ↗</a> : <span>Блог временно отключён</span>}
         <form method="post"><button name="action" value="logout">Выйти</button></form>
@@ -47,6 +48,12 @@ const { user, error, account, id, row, editing, isPost, title, deleted, changed 
           <label>Пароль<input name="password" type="password" required autocomplete="current-password" /></label>
           <button class="btn primary" name="action" value="login">Войти</button>
         </form>
+      </div>
+    ) : logs ? (
+      <div class="panel logs">
+        <h1>Логи</h1>
+        <p>Последние запросы в формате Apache combined. Новые сверху.</p>
+        {logs.length ? <pre>{logs.join('\n')}</pre> : <p>Пока пусто.</p>}
       </div>
     ) : account ? (
       <form class="panel profile" method="post">
