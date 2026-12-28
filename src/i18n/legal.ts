@@ -1,9 +1,15 @@
 import { site, type Lang } from '../config/site';
-import { formatApproxGbp, formatUsd, formatUsdPerGbp } from '../lib/pricing';
+import { formatApproxGbp, formatRub, formatUsd, formatUsdPerGbp } from '../lib/pricing';
 
-export function termsPriceList(lang: Lang, showGbp: boolean) {
+export function termsPriceList(lang: Lang, showGbp: boolean, showRub = false) {
   const { single, pass4, pass8 } = site.offers;
   const usd = (amount: number) => formatUsd(amount, lang);
+  if (showRub) {
+    const rub = site.offersRub;
+    return lang === 'ru'
+      ? [`Разовый урок: ${formatRub(rub.single)}`, `Абонемент на 4 урока: ${formatRub(rub.pass4)}`, `Абонемент на 8 уроков: ${formatRub(rub.pass8)}`]
+      : [`Single lesson: ${formatRub(rub.single)}`, `Pass for 4 lessons: ${formatRub(rub.pass4)}`, `Pass for 8 lessons: ${formatRub(rub.pass8)}`];
+  }
   if (!showGbp) {
     return lang === 'ru'
       ? [`Разовый урок: ${usd(single)}`, `Абонемент на 4 урока: ${usd(pass4)}`, `Абонемент на 8 уроков: ${usd(pass8)}`]
@@ -47,12 +53,31 @@ interface LegalTexts extends Record<LegalSlug, LegalPage> {
   contact: LegalContact;
 }
 
-export function resolveLegalPage(lang: Lang, slug: LegalSlug, showGbp: boolean) {
+function rubRefundText(lang: Lang) {
+  const { single, pass4 } = site.offersRub;
+  if (lang === 'ru') {
+    return [
+      `Вернуть абонемент можно в любой момент в течение года, пока он действует. Проведённые уроки считаются по цене разового, ${formatRub(single)}, остальное возвращается.`,
+      `Например, вы заплатили ${formatRub(pass4)} за 4 урока и провели один. Вернётся ${formatRub(pass4)} − ${formatRub(single)} = ${formatRub(pass4 - single)}.`,
+      'Когда год заканчивается, неиспользованные уроки сгорают, и деньги за них не возвращаются.',
+    ];
+  }
+  return [
+    `You can return a pass at any time within its one-year term. Lessons already used are counted at the single price of ${formatRub(single)}, and the rest is refunded.`,
+    `For example, you paid ${formatRub(pass4)} for 4 lessons and used one. The refund is ${formatRub(pass4)} − ${formatRub(single)} = ${formatRub(pass4 - single)}.`,
+    'When the year is over, unused lessons expire and are not refunded.',
+  ];
+}
+
+export function resolveLegalPage(lang: Lang, slug: LegalSlug, showGbp: boolean, showRub = false) {
   const texts = legal[lang];
   const page = texts[slug];
-  const sections = slug === 'terms'
-    ? page.sections.map((section) => (section.id === 'prices' ? { ...section, list: termsPriceList(lang, showGbp) } : section))
-    : page.sections;
+  let sections = page.sections;
+  if (slug === 'terms') {
+    sections = page.sections.map((section) => (section.id === 'prices' ? { ...section, list: termsPriceList(lang, showGbp, showRub) } : section));
+  } else if (slug === 'refunds' && showRub) {
+    sections = page.sections.map((section) => (section.title === (lang === 'ru' ? 'Абонементы' : 'Passes') ? { ...section, text: rubRefundText(lang) } : section));
+  }
   return { page: { ...page, sections }, updated: texts.updated, contact: texts.contact };
 }
 

@@ -33,6 +33,7 @@ interface SubtleCrypto {
 declare namespace App {
   interface Locals {
     showGbp: boolean;
+    showRub: boolean;
     footerContacts: import('./lib/contacts').MessengerLink[];
     socialContacts: import('./lib/contacts').ContactCard[];
   }

@@ -12,11 +12,15 @@ import '../styles/global.css';
 interface Props {
   t: Dictionary;
   page?: { noindex?: boolean; slug: string; alternateSlug?: string; title: string; description: string };
+  description?: string;
 }
-const { t, page } = Astro.props;
+const { t, page, description: descriptionProp } = Astro.props;
 const slug = page ? `${page.slug}/` : '';
 const title = page ? `${page.title} | ${site.brand}` : t.meta.title;
-const description = page ? page.description : t.meta.description;
+const description = page ? page.description : descriptionProp ?? t.meta.description;
+const showRub = Astro.locals.showRub;
+const offers = showRub ? site.offersRub : site.offers;
+const priceCurrency = showRub ? 'RUB' : 'USD';
 const pageUrl = site.url + t.path + slug;
 const alternate = page?.alternateSlug ? page.alternateSlug + '/' : slug;
 const enUrl = t.lang === 'en' ? pageUrl : site.url + '/' + alternate;
@@ -29,7 +33,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: t.meta.serviceName,
-  description: t.meta.description,
+  description,
   serviceType: 'Online guitar lessons',
   areaServed: 'Worldwide',
   availableLanguage: ['English', 'Russian'],
@@ -43,10 +47,10 @@ const jsonLd = {
   },
   brand: { '@type': 'Brand', name: site.brand },
   offers: [
-    { '@type': 'Offer', name: o.first, price: String(site.offers.first), priceCurrency: 'USD' },
-    { '@type': 'Offer', name: o.single, price: String(site.offers.single), priceCurrency: 'USD' },
-    { '@type': 'Offer', name: o.pass4, price: String(site.offers.pass4), priceCurrency: 'USD' },
-    { '@type': 'Offer', name: o.pass8, price: String(site.offers.pass8), priceCurrency: 'USD' },
+    { '@type': 'Offer', name: o.first, price: String(offers.first), priceCurrency },
+    { '@type': 'Offer', name: o.single, price: String(offers.single), priceCurrency },
+    { '@type': 'Offer', name: o.pass4, price: String(offers.pass4), priceCurrency },
+    { '@type': 'Offer', name: o.pass8, price: String(offers.pass8), priceCurrency },
   ],
 };
 ---
