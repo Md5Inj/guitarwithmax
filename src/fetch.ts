@@ -3,7 +3,6 @@ import { actions, i18n, middleware, notFound, pages } from 'astro/hono';
 import { cf } from '@astrojs/cloudflare/hono';
 import { api } from './server/api';
 import { recordAccessLog } from './server/accessLog';
-import { isScannerPath } from './server/blockScanners';
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -20,10 +19,6 @@ app.use(async (c, next) => {
   const task = recordAccessLog(c.req.raw, c.res);
   if (hasExecutionContext(c)) c.executionCtx.waitUntil(task);
   else await task;
-});
-app.use(async (c, next) => {
-  if (isScannerPath(new URL(c.req.url).pathname)) return c.body(null, 403);
-  await next();
 });
 const cloudflare = cf();
 app.use((c, next) => (hasExecutionContext(c) ? cloudflare(c, next) : next()));
