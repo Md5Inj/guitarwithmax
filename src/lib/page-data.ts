@@ -1,9 +1,10 @@
-import type { Lang } from '../config/site';
+import { site, type Lang } from '../config/site';
 import en from '../i18n/en';
 import ru from '../i18n/ru';
 import { legal, legalSlugs, resolveLegalPage, type LegalSlug } from '../i18n/legal';
 import { resolveHomePrices } from '../i18n/prices';
 import { messengerLinks } from './contacts';
+import { formatRub } from './pricing';
 
 export function needsCountryPriceHeaders(pathname: string) {
   const path = pathname.replace(/\/+$/, '') || '/';
@@ -14,12 +15,25 @@ export function needsCountryPriceHeaders(pathname: string) {
 
 const dictionaries = { en, ru };
 
-export function getHomeView(lang: Lang, showGbp: boolean) {
+export function homeDescription(lang: Lang, showRub: boolean) {
   const t = dictionaries[lang];
-  return { t, prices: resolveHomePrices(t.prices, showGbp), socials: messengerLinks(lang, t.social.message) };
+  if (!showRub) return t.meta.description;
+  return lang === 'ru'
+    ? `Индивидуальные уроки гитары онлайн в Zoom для начинающих и не только. Учите любимые песни с гитаристом Максимом. Первый урок 30 минут бесплатно, дальше ${formatRub(site.offersRub.single)} за час.`
+    : `One-on-one online guitar lessons over Zoom for beginners and beyond. Learn the songs you love with guitarist Maksim Ramashka. Free 30-minute first lesson, then ${formatRub(site.offersRub.single)}/hour.`;
 }
 
-export function getLegalView(lang: Lang, slug: string | undefined, showGbp: boolean) {
+export function getHomeView(lang: Lang, showGbp: boolean, showRub = false) {
+  const t = dictionaries[lang];
+  return {
+    t,
+    prices: resolveHomePrices(t.prices, showGbp, showRub, lang),
+    socials: messengerLinks(lang, t.social.message),
+    description: homeDescription(lang, showRub),
+  };
+}
+
+export function getLegalView(lang: Lang, slug: string | undefined, showGbp: boolean, showRub = false) {
   if (!slug || !(legalSlugs as readonly string[]).includes(slug)) return null;
   const legalSlug = slug as LegalSlug;
   const { title, description } = legal[lang][legalSlug];
@@ -28,6 +42,6 @@ export function getLegalView(lang: Lang, slug: string | undefined, showGbp: bool
     slug: legalSlug,
     title,
     description,
-    ...resolveLegalPage(lang, legalSlug, showGbp),
+    ...resolveLegalPage(lang, legalSlug, showGbp, showRub),
   };
 }

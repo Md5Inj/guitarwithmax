@@ -4,8 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Home from '../../components/Home.astro';
 import { getHomeView } from '../../lib/page-data';
 
-const { t, prices, socials } = getHomeView('ru', Astro.locals.showGbp);
+const { t, prices, socials, description } = getHomeView('ru', Astro.locals.showGbp, Astro.locals.showRub);
 ---
-<Base t={t}>
+<Base t={t} description={description}>
   <Home t={t} prices={prices} socials={socials} />
 </Base>

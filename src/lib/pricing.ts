@@ -18,12 +18,20 @@ export function formatGbp(amount: number) {
   return '£' + gbpFromUsd(amount);
 }
 
+export function formatRub(amount: number) {
+  const rounded = Math.round(amount * 100) / 100;
+  const [whole, fraction] = (Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2)).split('.');
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return `${fraction ? `${grouped},${fraction}` : grouped} ₽`;
+}
+
 export function formatApproxGbp(amount: number) {
   return '~' + formatGbp(amount);
 }
 
-export function passLessonPrice(lessons: 4 | 8) {
-  return site.offers[lessons === 4 ? 'pass4' : 'pass8'] / lessons;
+export function passLessonPrice(lessons: 4 | 8, currency: 'usd' | 'rub' = 'usd') {
+  const offers = currency === 'rub' ? site.offersRub : site.offers;
+  return offers[lessons === 4 ? 'pass4' : 'pass8'] / lessons;
 }
 
 export function passSavingLabel(lessons: 4 | 8) {
@@ -35,8 +43,16 @@ export function showGbpForCountry(country: string | null | undefined) {
   return country?.trim().toUpperCase() === 'GB';
 }
 
+export function showRubForCountry(country: string | null | undefined) {
+  return country?.trim().toUpperCase() === 'RU';
+}
+
 export function showGbpFromRequest(request: Request) {
   return showGbpForCountry(request.headers.get('CF-IPCountry'));
+}
+
+export function showRubFromRequest(request: Request) {
+  return showRubForCountry(request.headers.get('CF-IPCountry'));
 }
 
 export function applyCountryPriceHeaders(headers: Headers) {
