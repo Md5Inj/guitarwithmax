@@ -117,7 +117,7 @@ const en = {
 
   prices: {
     title: 'Price',
-    photoAlt: 'Guitar teacher Max with his guitar, looking at the camera',
+    photoAlt: 'Guitar teacher Max sitting and playing a hollow-body electric guitar',
     lead: "Pay per lesson or save with a pass. Reschedule for free with 24 hours' notice.",
     items: [
       { offer: 'first', title: 'First lesson', price: 'Free', gbp: '', note: '30 minutes', gbpNote: '', text: "Get to know each other, hear where you are and set a goal. If it's not for you, you don't owe anything." },
