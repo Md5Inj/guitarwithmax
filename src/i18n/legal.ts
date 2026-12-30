@@ -8,7 +8,7 @@ export function termsPriceList(lang: Lang, showGbp: boolean, showRub = false) {
     const byn = site.offersByn;
     return [`Разовый урок: ${formatByn(byn.single)}`, `Абонемент на 4 урока: ${formatByn(byn.pass4)}`, `Абонемент на 8 уроков: ${formatByn(byn.pass8)}`];
   }
-  if (showRub) {
+  if (lang === 'ru' || showRub) {
     const rub = site.offersRub;
     return usesRussianCopy(lang)
       ? [`Разовый урок: ${formatRub(rub.single)}`, `Абонемент на 4 урока: ${formatRub(rub.pass4)}`, `Абонемент на 8 уроков: ${formatRub(rub.pass8)}`]
@@ -90,7 +90,7 @@ export function resolveLegalPage(lang: Lang, slug: LegalSlug, showGbp: boolean, 
     sections = page.sections.map((section) => (section.id === 'prices' ? { ...section, list: termsPriceList(lang, showGbp, showRub) } : section));
   } else if (slug === 'refunds' && lang === 'by') {
     sections = page.sections.map((section) => (section.title === 'Абонементы' ? { ...section, text: bynRefundText() } : section));
-  } else if (slug === 'refunds' && showRub) {
+  } else if (slug === 'refunds' && (lang === 'ru' || showRub)) {
     sections = page.sections.map((section) => (section.title === (usesRussianCopy(lang) ? 'Абонементы' : 'Passes') ? { ...section, text: rubRefundText(lang) } : section));
   }
   return { page: { ...page, sections }, updated: texts.updated, contact: texts.contact };

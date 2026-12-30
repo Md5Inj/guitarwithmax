@@ -19,7 +19,7 @@ const slug = page ? `${page.slug}/` : '';
 const title = page ? `${page.title} | ${site.brand}` : t.meta.title;
 const description = page ? page.description : descriptionProp ?? t.meta.description;
 const showByn = t.lang === 'by';
-const showRub = !showByn && Astro.locals.showRub;
+const showRub = t.lang === 'ru';
 const offers = showByn ? site.offersByn : showRub ? site.offersRub : site.offers;
 const priceCurrency = showByn ? 'BYN' : showRub ? 'RUB' : 'USD';
 const pageUrl = site.url + t.path + slug;

@@ -16,7 +16,7 @@ describe('Belarus site prices', () => {
 
   it('shows BYN on /by/ and ignores country flags', () => {
     expect(langFromPath('/by/')).toBe('by');
-    const view = getHomeView('by', true, true);
+    const view = getHomeView('by', true);
     expect(view.prices.paidLessons.map((item) => item.price)).toEqual(['40 BYN', '147 BYN', '282 BYN']);
     expect(view.prices.paidLessons.every((item) => item.gbp === '')).toBe(true);
     expect(view.prices.paidLessons.map((item) => item.note)).toEqual(['за час', '37 BYN за урок', '35 BYN за урок']);
@@ -26,8 +26,8 @@ describe('Belarus site prices', () => {
   });
 
   it('uses BYN on Belarus terms and refunds', () => {
-    const terms = getLegalView('by', 'terms', true, true);
-    const refunds = getLegalView('by', 'refunds', true, true);
+    const terms = getLegalView('by', 'terms', true);
+    const refunds = getLegalView('by', 'refunds', true);
     expect(terms?.page.sections.find((section) => section.id === 'prices')?.list).toEqual([
       'Разовый урок: 40 BYN',
       'Абонемент на 4 урока: 147 BYN',

@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Legal from '../../components/Legal.astro';
 import { getLegalView } from '../../lib/page-data';
 
-const view = getLegalView('ru', Astro.params.slug, Astro.locals.showGbp, Astro.locals.showRub);
+const view = getLegalView('ru', Astro.params.slug, false);
 if (!view) return new Response('404', { status: 404 });
 ---
 <Base t={view.t} page={{ slug: view.slug, title: view.title, description: view.description }}>

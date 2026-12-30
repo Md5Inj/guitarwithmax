@@ -46,18 +46,19 @@ function localNote(offer: OfferId, lang: Lang, format: (amount: number) => strin
 
 export function resolveHomePrices(prices: Dictionary['prices'], showGbp: boolean, showRub = false, lang: Lang = 'en'): HomePrices {
   const showByn = lang === 'by';
+  const rub = lang === 'ru' || showRub;
   const items = prices.items.map((item) => ({
     offer: item.offer,
     title: item.title,
     price: showByn
       ? localPrice(item.offer, lang, formatByn, site.offersByn)
-      : showRub
+      : rub
         ? localPrice(item.offer, lang, formatRub, site.offersRub)
         : item.price,
-    gbp: !showByn && !showRub && showGbp ? item.gbp : '',
+    gbp: !showByn && !rub && showGbp ? item.gbp : '',
     note: showByn
       ? localNote(item.offer, lang, formatByn, 'byn')
-      : showRub
+      : rub
         ? localNote(item.offer, lang, formatRub, 'rub')
         : showGbp && item.gbpNote ? item.gbpNote : item.note,
     saving: savingFor(item.offer),
