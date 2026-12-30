@@ -38,7 +38,7 @@ export const site = {
     eventTypeIdRussia: 8476305,
   },
   offers: { first: 0, single: 30, pass4: 110, pass8: 210 },
-  // Russia sees these amounts only, in rubles. Same pass discount as the dollar offers.
+  // Russian site prices, hardcoded in rubles. Same pass discount as the dollar offers.
   offersRub: { first: 0, single: 1500, pass4: 5500, pass8: 10500 },
   // Display rate only: lessons are charged in USD.
   usdPerGbp: 1.28,

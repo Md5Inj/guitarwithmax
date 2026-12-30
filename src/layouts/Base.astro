@@ -18,7 +18,7 @@ const { t, page, description: descriptionProp } = Astro.props;
 const slug = page ? `${page.slug}/` : '';
 const title = page ? `${page.title} | ${site.brand}` : t.meta.title;
 const description = page ? page.description : descriptionProp ?? t.meta.description;
-const showRub = Astro.locals.showRub;
+const showRub = t.lang === 'ru';
 const offers = showRub ? site.offersRub : site.offers;
 const priceCurrency = showRub ? 'RUB' : 'USD';
 const pageUrl = site.url + t.path + slug;

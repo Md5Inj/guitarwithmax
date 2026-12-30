@@ -43,16 +43,8 @@ export function showGbpForCountry(country: string | null | undefined) {
   return country?.trim().toUpperCase() === 'GB';
 }
 
-export function showRubForCountry(country: string | null | undefined) {
-  return country?.trim().toUpperCase() === 'RU';
-}
-
 export function showGbpFromRequest(request: Request) {
   return showGbpForCountry(request.headers.get('CF-IPCountry'));
-}
-
-export function showRubFromRequest(request: Request) {
-  return showRubForCountry(request.headers.get('CF-IPCountry'));
 }
 
 export function applyCountryPriceHeaders(headers: Headers) {
