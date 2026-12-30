@@ -41,8 +41,8 @@ export const site = {
   offers: { first: 0, single: 30, pass4: 110, pass8: 210 },
   // Russian site prices, hardcoded in rubles. Same pass discount as the dollar offers.
   offersRub: { first: 0, single: 1500, pass4: 5500, pass8: 10500 },
-  // Belarus site prices, hardcoded in whole BYN. Same pass discounts as the other offers.
-  offersByn: { first: 0, single: 40, pass4: 147, pass8: 282 },
+  // Belarus site prices, hardcoded in whole BYN.
+  offersByn: { first: 0, single: 40, pass4: 150, pass8: 280 },
   // Display rate only: lessons are charged in USD.
   usdPerGbp: 1.28,
 } as const;
