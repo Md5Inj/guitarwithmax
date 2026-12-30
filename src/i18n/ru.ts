@@ -1,5 +1,5 @@
 import { site } from '../config/site';
-import { formatApproxGbp, formatUsd, passLessonPrice } from '../lib/pricing';
+import { formatApproxGbp, formatRub, formatUsd, passLessonPrice } from '../lib/pricing';
 import type { Dictionary } from './en';
 
 const { single, pass4, pass8 } = site.offers;
@@ -13,7 +13,7 @@ const ru: Dictionary = {
   meta: {
     title: 'Уроки гитары онлайн, первые 30 минут бесплатно | GuitarWithMax',
     description:
-      `Индивидуальные уроки гитары онлайн в Zoom для начинающих и не только. Учите любимые песни с гитаристом Максимом. Первый урок 30 минут бесплатно, дальше ${formatUsd(single, 'ru')} за час.`,
+      `Индивидуальные уроки гитары онлайн в Zoom для начинающих и не только. Учите любимые песни с гитаристом Максимом. Первый урок 30 минут бесплатно, дальше ${formatRub(site.offersRub.single)} за час.`,
     ogImageAlt: 'Максим играет на гитаре на сцене',
     serviceName: 'Уроки гитары онлайн, первый урок 30 минут бесплатно',
     offers: {
