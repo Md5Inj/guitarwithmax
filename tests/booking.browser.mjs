@@ -104,6 +104,8 @@ try {
   await page.evaluate('localStorage.removeItem("booking-hour-format")');
   await goto(page, `${base}/`, 1440, 1100);
   assert(await page.evaluate('Boolean(document.querySelector("[data-booking-dialog]"))'), 'booking dialog missing');
+  const englishHrefs = await page.evaluate('[...document.querySelectorAll("a[data-book-lesson]")].map((link) => link.getAttribute("href"))');
+  assert(englishHrefs.length > 0 && englishHrefs.every((href) => href === 'https://cal.com/maxim-romashko-ud3tnl/free-lesson'), `English booking hrefs are ${englishHrefs}`);
   await page.evaluate(`
     (() => {
       window.__releaseSlots = null;
@@ -289,10 +291,23 @@ try {
   await shot(page, 'booking_cal_confirmed.png');
 
   await goto(page, `${base}/ru/`, 390, 844, true);
-  await page.evaluate('document.querySelector("a[data-book-lesson]").click()');
+  const russianHrefs = await page.evaluate('[...document.querySelectorAll("a[data-book-lesson]")].map((link) => link.getAttribute("href"))');
+  assert(russianHrefs.length > 0 && russianHrefs.every((href) => href === 'https://cal.com/maxim-romashko-ud3tnl/free-lesson-russia'), `Russian booking hrefs are ${russianHrefs}`);
+  await page.evaluate(`
+    (() => {
+      window.__slotsUrl = '';
+      const originalFetch = window.fetch.bind(window);
+      window.fetch = (input, init) => {
+        if (String(input).startsWith('/api/booking/slots')) window.__slotsUrl = String(input);
+        return originalFetch(input, init);
+      };
+      document.querySelector("a[data-book-lesson]").click();
+    })();
+  `);
   await waitFor(page, 'document.querySelector("[data-booking-dialog]")?.open');
   await waitFor(page, 'document.querySelectorAll("[data-booking-slots] button").length > 0');
   assert(await page.evaluate('document.querySelector("#booking-title").textContent.includes("Бесплатный")'), 'Russian dialog missing');
+  assert(await page.evaluate('String(window.__slotsUrl).includes("lang=ru")'), `Russian slots request is ${await page.evaluate('window.__slotsUrl')}`);
   await shot(page, 'booking_cal_mobile_ru.png');
 
   console.log('booking browser tests passed');

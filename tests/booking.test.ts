@@ -10,6 +10,7 @@ import {
   shiftMonth,
   visibleRange,
 } from '../src/lib/booking';
+import { freeLessonBooking, freeLessonUrl } from '../src/config/site';
 import { createBooking, listBookingSlots } from '../src/server/calBooking';
 
 afterEach(() => {
@@ -51,6 +52,13 @@ describe('booking helpers', () => {
     expect(defaultHourFormat('en-US')).toBe('12');
   });
 
+  it('keeps English and Russian free-lesson Cal.com events separate', () => {
+    expect(freeLessonUrl('en')).toBe('https://cal.com/maxim-romashko-ud3tnl/free-lesson');
+    expect(freeLessonUrl('ru')).toBe('https://cal.com/maxim-romashko-ud3tnl/free-lesson-russia');
+    expect(freeLessonBooking('en').eventTypeId).toBe(8272608);
+    expect(freeLessonBooking('ru').eventTypeId).toBe(8476305);
+  });
+
   it('lists timezones with Cal.com-style labels and GMT offsets', () => {
     const zones = listTimeZones();
     const minsk = zones.find((zone) => zone.id === 'Europe/Minsk');
@@ -69,12 +77,24 @@ describe('booking API', () => {
   });
 
   it('returns slots from Cal.com', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({
       data: { '2026-12-28': [{ start: '2026-12-28T09:00:00.000+03:00' }] },
-    }), { status: 200 })));
+    }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
     const response = await listBookingSlots(new Request('http://127.0.0.1:4321/api/booking/slots?start=2026-12-28&end=2026-12-28&timeZone=Europe/Minsk'));
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ slots: { '2026-12-28': [{ start: '2026-12-28T09:00:00.000+03:00' }] } });
+    expect(String((fetchMock.mock.calls[0] as unknown as [string])[0])).toContain('eventTypeId=8272608');
+  });
+
+  it('loads Russian slots from the Russia free-lesson event', async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({
+      data: { '2026-12-28': [{ start: '2026-12-28T09:00:00.000+03:00' }] },
+    }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await listBookingSlots(new Request('http://127.0.0.1:4321/api/booking/slots?start=2026-12-28&end=2026-12-28&timeZone=Europe/Moscow&lang=ru'));
+    expect(response.status).toBe(200);
+    expect(String((fetchMock.mock.calls[0] as unknown as [string])[0])).toContain('eventTypeId=8476305');
   });
 
   it('rejects bookings from another origin', async () => {
@@ -118,6 +138,28 @@ describe('booking API', () => {
       eventTypeId: 8272608,
       attendee: { name: 'Ann', email: 'ann@example.com', timeZone: 'Europe/Minsk' },
       bookingFieldsResponses: { notes: 'Blues' },
+    });
+  });
+
+  it('creates a Russian booking on the Russia free-lesson event', async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ status: 'success' }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await createBooking(new Request('http://127.0.0.1:4321/api/booking', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1:4321' },
+      body: JSON.stringify({
+        name: 'Ann',
+        email: 'ann@example.com',
+        start: '2026-12-28T06:00:00.000Z',
+        timeZone: 'Europe/Moscow',
+        lang: 'ru',
+      }),
+    }));
+    expect(response.status).toBe(200);
+    const request = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(String(request[1].body))).toMatchObject({
+      eventTypeId: 8476305,
+      attendee: { name: 'Ann', email: 'ann@example.com', timeZone: 'Europe/Moscow' },
     });
   });
 

@@ -34,6 +34,8 @@ export const site = {
     api: 'https://api.cal.com',
     free: 'maxim-romashko-ud3tnl/free-lesson',
     eventTypeId: 8272608,
+    freeRussia: 'maxim-romashko-ud3tnl/free-lesson-russia',
+    eventTypeIdRussia: 8476305,
   },
   offers: { first: 0, single: 30, pass4: 110, pass8: 210 },
   // Russia sees these amounts only, in rubles. Same pass discount as the dollar offers.
@@ -43,3 +45,14 @@ export const site = {
 } as const;
 
 export type Lang = 'en' | 'ru';
+
+export function freeLessonBooking(lang: string) {
+  if (lang === 'ru') {
+    return { slug: site.booking.freeRussia, eventTypeId: site.booking.eventTypeIdRussia };
+  }
+  return { slug: site.booking.free, eventTypeId: site.booking.eventTypeId };
+}
+
+export function freeLessonUrl(lang: string) {
+  return `https://cal.com/${freeLessonBooking(lang).slug}`;
+}
