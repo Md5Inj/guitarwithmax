@@ -48,6 +48,7 @@ describe('booking helpers', () => {
     expect(isValidEmail('bad')).toBe(false);
     expect(confirmationPath('en')).toBe('/booking-confirmed/');
     expect(confirmationPath('ru')).toBe('/ru/booking-confirmed/');
+    expect(confirmationPath('by')).toBe('/by/booking-confirmed/');
     expect(defaultHourFormat('ru-RU')).toBe('24');
     expect(defaultHourFormat('en-US')).toBe('12');
   });
@@ -55,8 +56,10 @@ describe('booking helpers', () => {
   it('keeps English and Russian free-lesson Cal.com events separate', () => {
     expect(freeLessonUrl('en')).toBe('https://cal.com/maxim-romashko-ud3tnl/free-lesson');
     expect(freeLessonUrl('ru')).toBe('https://cal.com/maxim-romashko-ud3tnl/free-lesson-russia');
+    expect(freeLessonUrl('by')).toBe('https://cal.com/maxim-romashko-ud3tnl/free-lesson-russia');
     expect(freeLessonBooking('en').eventTypeId).toBe(8272608);
     expect(freeLessonBooking('ru').eventTypeId).toBe(8476305);
+    expect(freeLessonBooking('by').eventTypeId).toBe(8476305);
   });
 
   it('lists timezones with Cal.com-style labels and GMT offsets', () => {

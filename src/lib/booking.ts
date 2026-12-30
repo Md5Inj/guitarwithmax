@@ -13,6 +13,7 @@ export function isValidEmail(value: string) {
 }
 
 export function confirmationPath(lang: string) {
+  if (lang === 'by') return '/by/booking-confirmed/';
   return `${lang === 'ru' ? '/ru' : ''}/booking-confirmed/`;
 }
 
@@ -91,5 +92,5 @@ export function listTimeZones() {
 }
 
 export function defaultHourFormat(lang: string): HourFormat {
-  return lang.startsWith('ru') ? '24' : '12';
+  return lang.startsWith('ru') || lang.startsWith('by') ? '24' : '12';
 }

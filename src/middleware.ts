@@ -4,8 +4,9 @@ import { applyCountryPriceHeaders, showGbpFromRequest } from './lib/pricing';
 import { contactCards, langFromPath, messengerLinks } from './lib/contacts';
 import en from './i18n/en';
 import ru from './i18n/ru';
+import by from './i18n/by';
 
-const dictionaries = { en, ru };
+const dictionaries = { en, ru, by };
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const lang = langFromPath(context.url.pathname);

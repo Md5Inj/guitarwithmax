@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
 import BookingDialog from '../components/BookingDialog.astro';
 import type { Dictionary } from '../i18n/en';
-import { site } from '../config/site';
+import { copyLang, site } from '../config/site';
 import latinFont from '../assets/fonts/onest-latin.woff2?url';
 import cyrillicFont from '../assets/fonts/onest-cyrillic.woff2?url';
 import '../styles/global.css';
@@ -18,13 +18,16 @@ const { t, page, description: descriptionProp } = Astro.props;
 const slug = page ? `${page.slug}/` : '';
 const title = page ? `${page.title} | ${site.brand}` : t.meta.title;
 const description = page ? page.description : descriptionProp ?? t.meta.description;
+const showByn = t.lang === 'by';
 const showRub = t.lang === 'ru';
-const offers = showRub ? site.offersRub : site.offers;
-const priceCurrency = showRub ? 'RUB' : 'USD';
+const offers = showByn ? site.offersByn : showRub ? site.offersRub : site.offers;
+const priceCurrency = showByn ? 'BYN' : showRub ? 'RUB' : 'USD';
 const pageUrl = site.url + t.path + slug;
 const alternate = page?.alternateSlug ? page.alternateSlug + '/' : slug;
 const enUrl = t.lang === 'en' ? pageUrl : site.url + '/' + alternate;
 const ruUrl = t.lang === 'ru' ? pageUrl : site.url + '/ru/' + alternate;
+const byUrl = t.lang === 'by' ? pageUrl : site.url + '/by/' + alternate;
+const htmlLang = copyLang(t.lang);
 const ogImage = site.url + site.ogImage;
 const fonts = [latinFont, cyrillicFont];
 
@@ -55,7 +58,7 @@ const jsonLd = {
 };
 ---
 <!DOCTYPE html>
-<html lang={t.lang}>
+<html lang={htmlLang}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -70,6 +73,7 @@ const jsonLd = {
 <meta name="description" content={description}>
 <link rel="alternate" hreflang="en" href={enUrl}>
 <link rel="alternate" hreflang="ru" href={ruUrl}>
+<link rel="alternate" hreflang="ru-BY" href={byUrl}>
 <link rel="alternate" hreflang="x-default" href={enUrl}>
 <link rel="canonical" href={pageUrl}>
 <meta name="robots" content={page?.noindex ? 'noindex, follow' : 'index, follow'}>

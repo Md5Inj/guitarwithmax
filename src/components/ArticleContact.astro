@@ -4,7 +4,7 @@ import SocialContacts from './SocialContacts.astro';
 
 interface Props { t: Dictionary }
 const { t } = Astro.props;
-const title = t.lang === 'ru'
+const title = t.lang !== 'en'
   ? 'Что-то непонятно? Задайте вопрос'
   : 'Something unclear? Ask a question';
 ---
