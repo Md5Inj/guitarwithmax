@@ -4,14 +4,15 @@ import { applyCountryPriceHeaders, showGbpFromRequest, showRubFromRequest } from
 import { contactCards, langFromPath, messengerLinks } from './lib/contacts';
 import en from './i18n/en';
 import ru from './i18n/ru';
+import by from './i18n/by';
 
-const dictionaries = { en, ru };
+const dictionaries = { en, ru, by };
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const lang = langFromPath(context.url.pathname);
   const social = dictionaries[lang].social;
-  context.locals.showGbp = showGbpFromRequest(context.request);
-  context.locals.showRub = showRubFromRequest(context.request);
+  context.locals.showGbp = lang !== 'by' && showGbpFromRequest(context.request);
+  context.locals.showRub = lang !== 'by' && showRubFromRequest(context.request);
   context.locals.footerContacts = messengerLinks(lang, social.message);
   context.locals.socialContacts = contactCards(lang, social);
   const response = await next();

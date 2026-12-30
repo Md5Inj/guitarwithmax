@@ -32,8 +32,8 @@ if (dialog) start(dialog);
 
 function start(dialog: HTMLDialogElement) {
   const copy = JSON.parse(dialog.dataset.bookingCopy || '{}') as Copy;
-  const bookingLang = dialog.dataset.bookingLang === 'ru' ? 'ru' : 'en';
-  const lang = bookingLang === 'ru' ? 'ru-RU' : 'en-US';
+  const bookingLang = dialog.dataset.bookingLang === 'ru' || dialog.dataset.bookingLang === 'by' ? dialog.dataset.bookingLang : 'en';
+  const lang = bookingLang === 'en' ? 'en-US' : 'ru-RU';
   const mondayFirst = lang.startsWith('ru');
   const zones = listTimeZones();
   const detected = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';

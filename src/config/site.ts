@@ -20,6 +20,7 @@ export const site = {
   messengerOrder: {
     en: ['whatsapp', 'telegram', 'instagram'],
     ru: ['telegram', 'whatsapp', 'instagram'],
+    by: ['telegram', 'whatsapp', 'instagram'],
   },
   analytics: {
     google: 'G-YFBC0C035H',
@@ -40,14 +41,25 @@ export const site = {
   offers: { first: 0, single: 30, pass4: 110, pass8: 210 },
   // Russia sees these amounts only, in rubles. Same pass discount as the dollar offers.
   offersRub: { first: 0, single: 1500, pass4: 5500, pass8: 10500 },
+  // Belarus site prices, hardcoded in whole BYN. Same pass discounts as the other offers.
+  offersByn: { first: 0, single: 40, pass4: 147, pass8: 282 },
   // Display rate only: lessons are charged in USD.
   usdPerGbp: 1.28,
 } as const;
 
-export type Lang = 'en' | 'ru';
+export type Lang = 'en' | 'ru' | 'by';
+export type CopyLang = 'en' | 'ru';
+
+export function copyLang(lang: Lang): CopyLang {
+  return lang === 'en' ? 'en' : 'ru';
+}
+
+export function usesRussianCopy(lang: Lang) {
+  return lang !== 'en';
+}
 
 export function freeLessonBooking(lang: string) {
-  if (lang === 'ru') {
+  if (lang === 'ru' || lang === 'by') {
     return { slug: site.booking.freeRussia, eventTypeId: site.booking.eventTypeIdRussia };
   }
   return { slug: site.booking.free, eventTypeId: site.booking.eventTypeId };

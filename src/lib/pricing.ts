@@ -3,7 +3,7 @@ import { site, type Lang } from '../config/site';
 export function formatUsd(amount: number, lang: Lang = 'en') {
   const rounded = Math.round(amount * 100) / 100;
   const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
-  return '$' + (lang === 'ru' ? text.replace('.', ',') : text);
+  return '$' + (lang === 'en' ? text : text.replace('.', ','));
 }
 
 export function gbpFromUsd(amount: number) {
@@ -25,12 +25,18 @@ export function formatRub(amount: number) {
   return `${fraction ? `${grouped},${fraction}` : grouped} ₽`;
 }
 
+export function formatByn(amount: number) {
+  const rounded = Math.round(amount);
+  const grouped = String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return `${grouped} BYN`;
+}
+
 export function formatApproxGbp(amount: number) {
   return '~' + formatGbp(amount);
 }
 
-export function passLessonPrice(lessons: 4 | 8, currency: 'usd' | 'rub' = 'usd') {
-  const offers = currency === 'rub' ? site.offersRub : site.offers;
+export function passLessonPrice(lessons: 4 | 8, currency: 'usd' | 'rub' | 'byn' = 'usd') {
+  const offers = currency === 'rub' ? site.offersRub : currency === 'byn' ? site.offersByn : site.offers;
   return offers[lessons === 4 ? 'pass4' : 'pass8'] / lessons;
 }
 

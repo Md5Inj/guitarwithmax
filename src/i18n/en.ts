@@ -1,10 +1,10 @@
-import { site } from '../config/site';
+import { site, type Lang } from '../config/site';
 import { formatApproxGbp, formatUsd, passLessonPrice } from '../lib/pricing';
 
 const { single, pass4, pass8 } = site.offers;
 
 const en = {
-  lang: 'en',
+  lang: 'en' as Lang,
   path: '/',
   locale: 'en_US',
   alternate: { lang: 'ru', path: '/ru/', locale: 'ru_RU', short: 'RU', long: 'Русская версия' },

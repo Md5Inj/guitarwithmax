@@ -5,9 +5,9 @@ import { legalSlugs } from '../i18n/legal';
 export async function GET() {
   const entries: string[] = [];
   function pair(en: string, ru = en) {
-    const urls = [site.url + '/' + en, site.url + '/ru/' + ru];
-    const links = ['en', 'ru', 'x-default'].map((lang, i) =>
-      `<xhtml:link rel="alternate" hreflang="${lang}" href="${urls[i] ?? urls[0]}"/>`).join('');
+    const urls = [site.url + '/' + en, site.url + '/ru/' + ru, site.url + '/by/' + ru];
+    const links = ['en', 'ru', 'ru-BY', 'x-default'].map((lang, i) =>
+      `<xhtml:link rel="alternate" hreflang="${lang}" href="${lang === 'x-default' ? urls[0] : urls[i]}"/>`).join('');
     for (const url of urls) entries.push(`<url><loc>${url}</loc>${links}</url>`);
   }
   pair('');

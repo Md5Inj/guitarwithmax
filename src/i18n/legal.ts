@@ -1,21 +1,25 @@
-import { site, type Lang } from '../config/site';
-import { formatApproxGbp, formatRub, formatUsd, formatUsdPerGbp } from '../lib/pricing';
+import { site, usesRussianCopy, type Lang } from '../config/site';
+import { formatApproxGbp, formatByn, formatRub, formatUsd, formatUsdPerGbp } from '../lib/pricing';
 
 export function termsPriceList(lang: Lang, showGbp: boolean, showRub = false) {
   const { single, pass4, pass8 } = site.offers;
   const usd = (amount: number) => formatUsd(amount, lang);
+  if (lang === 'by') {
+    const byn = site.offersByn;
+    return [`Разовый урок: ${formatByn(byn.single)}`, `Абонемент на 4 урока: ${formatByn(byn.pass4)}`, `Абонемент на 8 уроков: ${formatByn(byn.pass8)}`];
+  }
   if (showRub) {
     const rub = site.offersRub;
-    return lang === 'ru'
+    return usesRussianCopy(lang)
       ? [`Разовый урок: ${formatRub(rub.single)}`, `Абонемент на 4 урока: ${formatRub(rub.pass4)}`, `Абонемент на 8 уроков: ${formatRub(rub.pass8)}`]
       : [`Single lesson: ${formatRub(rub.single)}`, `Pass for 4 lessons: ${formatRub(rub.pass4)}`, `Pass for 8 lessons: ${formatRub(rub.pass8)}`];
   }
   if (!showGbp) {
-    return lang === 'ru'
+    return usesRussianCopy(lang)
       ? [`Разовый урок: ${usd(single)}`, `Абонемент на 4 урока: ${usd(pass4)}`, `Абонемент на 8 уроков: ${usd(pass8)}`]
       : [`Single lesson: ${usd(single)}`, `Pass for 4 lessons: ${usd(pass4)}`, `Pass for 8 lessons: ${usd(pass8)}`];
   }
-  return lang === 'ru'
+  return usesRussianCopy(lang)
     ? [
         `Разовый урок: ${usd(single)} / ${formatApproxGbp(single)}`,
         `Абонемент на 4 урока: ${usd(pass4)} / ${formatApproxGbp(pass4)}`,
@@ -53,9 +57,18 @@ interface LegalTexts extends Record<LegalSlug, LegalPage> {
   contact: LegalContact;
 }
 
+function bynRefundText() {
+  const { single, pass4 } = site.offersByn;
+  return [
+    `Вернуть абонемент можно в любой момент в течение года, пока он действует. Проведённые уроки считаются по цене разового, ${formatByn(single)}, остальное возвращается.`,
+    `Например, вы заплатили ${formatByn(pass4)} за 4 урока и провели один. Вернётся ${formatByn(pass4)} − ${formatByn(single)} = ${formatByn(pass4 - single)}.`,
+    'Когда год заканчивается, неиспользованные уроки сгорают, и деньги за них не возвращаются.',
+  ];
+}
+
 function rubRefundText(lang: Lang) {
   const { single, pass4 } = site.offersRub;
-  if (lang === 'ru') {
+  if (usesRussianCopy(lang)) {
     return [
       `Вернуть абонемент можно в любой момент в течение года, пока он действует. Проведённые уроки считаются по цене разового, ${formatRub(single)}, остальное возвращается.`,
       `Например, вы заплатили ${formatRub(pass4)} за 4 урока и провели один. Вернётся ${formatRub(pass4)} − ${formatRub(single)} = ${formatRub(pass4 - single)}.`,
@@ -75,8 +88,10 @@ export function resolveLegalPage(lang: Lang, slug: LegalSlug, showGbp: boolean, 
   let sections = page.sections;
   if (slug === 'terms') {
     sections = page.sections.map((section) => (section.id === 'prices' ? { ...section, list: termsPriceList(lang, showGbp, showRub) } : section));
+  } else if (slug === 'refunds' && lang === 'by') {
+    sections = page.sections.map((section) => (section.title === 'Абонементы' ? { ...section, text: bynRefundText() } : section));
   } else if (slug === 'refunds' && showRub) {
-    sections = page.sections.map((section) => (section.title === (lang === 'ru' ? 'Абонементы' : 'Passes') ? { ...section, text: rubRefundText(lang) } : section));
+    sections = page.sections.map((section) => (section.title === (usesRussianCopy(lang) ? 'Абонементы' : 'Passes') ? { ...section, text: rubRefundText(lang) } : section));
   }
   return { page: { ...page, sections }, updated: texts.updated, contact: texts.contact };
 }
@@ -207,4 +222,4 @@ const ru: LegalTexts = {
   },
 };
 
-export const legal: Record<Lang, LegalTexts> = { en, ru };
+export const legal: Record<Lang, LegalTexts> = { en, ru, by: ru };

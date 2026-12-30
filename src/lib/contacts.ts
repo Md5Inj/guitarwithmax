@@ -26,7 +26,9 @@ const messengerMeta = {
 } as const;
 
 export function langFromPath(pathname: string): Lang {
-  return pathname === '/ru' || pathname.startsWith('/ru/') ? 'ru' : 'en';
+  if (pathname === '/by' || pathname.startsWith('/by/')) return 'by';
+  if (pathname === '/ru' || pathname.startsWith('/ru/')) return 'ru';
+  return 'en';
 }
 
 export function messengerLinks(lang: Lang, message: string): MessengerLink[] {

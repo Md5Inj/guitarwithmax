@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import { site, type Lang } from '../config/site';
+import { copyLang, site, usesRussianCopy, type CopyLang, type Lang } from '../config/site';
 import type { shapes } from './chords';
 
 export const db = env.BLOG;
@@ -17,7 +17,7 @@ export interface Translation {
   markdown?: string;
   sections?: { heading: string; paragraphs: string[] }[];
 }
-export type Content = Record<Lang, Translation> & { chords?: (keyof typeof shapes)[] };
+export type Content = Record<CopyLang, Translation> & { chords?: (keyof typeof shapes)[] };
 export interface Row {
   id: number;
   en_slug: string;
@@ -42,7 +42,7 @@ function decode(row: Row) {
 
 export function blogUnavailable(lang: Lang) {
   if (site.blogEnabled) return;
-  const ru = lang === 'ru';
+  const ru = usesRussianCopy(lang);
   return new Response(ru ? 'Блог временно недоступен.' : 'The blog is temporarily unavailable.', {
     status: 503,
     headers: { 'Retry-After': '86400', 'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8' },
@@ -50,17 +50,18 @@ export function blogUnavailable(lang: Lang) {
 }
 
 export async function loadBlog(lang: Lang, slug = '', category = '') {
+  const copy = copyLang(lang);
   const match = /^page\/([1-9]\d*)$/.exec(slug);
   if (slug && !match) {
     const row = await db.prepare(`SELECT *, (SELECT COUNT(*) FROM posts WHERE published=1 AND id>p.id) AS preceding
-      FROM posts p WHERE published=1 AND ${lang}_slug=?`).bind(slug).first<Row & { preceding: number }>();
+      FROM posts p WHERE published=1 AND ${copy}_slug=?`).bind(slug).first<Row & { preceding: number }>();
     if (!row) return null;
     return { category: '', article: decode(row), current: Math.floor(row.preceding / pageSize) + 1, visible: [], count: 0 };
   }
   const current = match ? Number(match[1]) : 1;
   if (match && (current < 2 || !Number.isSafeInteger(current * pageSize))) return null;
   const rows = await db.prepare(`SELECT *, COUNT(*) OVER() AS total FROM posts
-    WHERE published=1 AND (? = '' OR json_extract(content, '$.${lang}.category') = ?)
+    WHERE published=1 AND (? = '' OR json_extract(content, '$.${copy}.category') = ?)
     ORDER BY id DESC LIMIT ? OFFSET ?`)
     .bind(category, category, pageSize, (current - 1) * pageSize).all<Row & { total: number }>();
   if (match && !rows.results.length) return null;

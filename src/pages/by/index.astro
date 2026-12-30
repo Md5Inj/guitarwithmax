@@ -1,0 +1,11 @@
+---
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+import { getHomeView } from '../../lib/page-data';
+
+const { t, prices, socials, description } = getHomeView('by', false, false);
+---
+<Base t={t} description={description}>
+  <Home t={t} prices={prices} socials={socials} />
+</Base>
