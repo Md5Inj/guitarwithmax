@@ -1,14 +1,15 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../config/site';
+import { freeLessonUrl } from '../config/site';
 
 interface Props {
   book: string;
+  lang: string;
   class?: string;
   compact?: boolean;
 }
-const { book, class: className, compact = false } = Astro.props;
-const bookingLink = site.booking.free;
+const { book, lang, class: className, compact = false } = Astro.props;
+const bookingHref = freeLessonUrl(lang);
 ---
 <div class:list={['flex flex-wrap gap-3', className]}>
   <a
@@ -18,7 +19,7 @@ const bookingLink = site.booking.free;
         ? 'min-h-[44px] px-[18px] text-[0.875rem] whitespace-nowrap border-white/18 hover:border-white/18 shadow-[0_10px_26px_rgb(0_0_0/0.55),0_2px_10px_rgb(24_69_192/0.42)]'
         : 'max-sm:w-full min-h-[52px] px-[26px] text-[1rem] border-stage hover:border-stage-hover',
     ]}
-    href={`https://cal.com/${bookingLink}`}
+    href={bookingHref}
     target="_blank"
     rel="noopener"
     data-book-lesson

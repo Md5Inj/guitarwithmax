@@ -1,4 +1,4 @@
-import { site } from '../config/site';
+import { freeLessonBooking, site } from '../config/site';
 import { isValidEmail } from '../lib/booking';
 
 const slotsVersion = '2024-09-04';
@@ -42,12 +42,13 @@ export async function listBookingSlots(request: Request) {
   const start = url.searchParams.get('start') ?? '';
   const end = url.searchParams.get('end') ?? '';
   const timeZone = url.searchParams.get('timeZone') ?? '';
+  const lang = url.searchParams.get('lang') ?? '';
   if (!day.test(start) || !day.test(end) || !zone.test(timeZone) || start > end) {
     return json({ error: 'invalid' }, 400);
   }
 
   const query = new URLSearchParams({
-    eventTypeId: String(site.booking.eventTypeId),
+    eventTypeId: String(freeLessonBooking(lang).eventTypeId),
     start,
     end,
     timeZone,
@@ -72,6 +73,7 @@ export async function createBooking(request: Request) {
   const notes = clip(payload.notes, 500);
   const timeZone = clip(payload.timeZone, 64);
   const startRaw = clip(payload.start, 40);
+  const lang = clip(payload.lang, 8);
   const start = new Date(startRaw);
   if (!name || !isValidEmail(mail) || !zone.test(timeZone) || Number.isNaN(start.getTime())) {
     return json({ error: 'invalid' }, 400);
@@ -81,7 +83,7 @@ export async function createBooking(request: Request) {
     const result = await cal('/v2/bookings', {
       method: 'POST',
       body: JSON.stringify({
-        eventTypeId: site.booking.eventTypeId,
+        eventTypeId: freeLessonBooking(lang).eventTypeId,
         start: start.toISOString(),
         attendee: { name, email: mail, timeZone },
         ...(notes ? { bookingFieldsResponses: { notes } } : {}),
