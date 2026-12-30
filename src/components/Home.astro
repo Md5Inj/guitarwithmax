@@ -58,7 +58,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
     <div class="max-lg:mt-[18px] max-lg:pt-4 max-lg:border-t border-line lg:mt-[clamp(22px,3.7svh,36px)] lg:max-w-[min(46vw,760px)]">
       <p class="text-[1.03rem] leading-[1.45] lg:text-[1.2rem] lg:leading-[1.55] lg:text-muted max-w-[40ch]">{hero.lead}</p>
       <p class="mt-[14px] lg:mt-[clamp(26px,4svh,40px)] flex items-center gap-[10px] font-medium text-[0.91rem] lg:text-[0.97rem] before:content-[''] before:size-2 before:flex-none before:rounded-full before:bg-sky">{hero.fact}</p>
-      <ContactButtons book={hero.book} class="mt-[18px] lg:mt-[clamp(30px,4.8svh,48px)]" />
+      <ContactButtons book={hero.book} lang={t.lang} class="mt-[18px] lg:mt-[clamp(30px,4.8svh,48px)]" />
     </div>
   </div>
 </main>
@@ -249,7 +249,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
       <div class="self-center p-[clamp(24px,5vw,72px)]">
         <h2 id="final-title" class="text-[clamp(2.2rem,4.5vw,4rem)] max-w-[14ch]">{final.title}</h2>
         <p class="mt-4 mb-6 md:mt-5 md:mb-8 text-[1.05rem] md:text-[1.15rem] text-muted max-w-[44ch]">{final.text}</p>
-        <ContactButtons book={hero.book} />
+        <ContactButtons book={hero.book} lang={t.lang} />
       </div>
       <img class="block w-full h-[260px] md:h-[320px] object-cover object-[50%_20%] lg:h-0 lg:min-h-full lg:order-2" src={hero3} width="1000" height="1500" alt={final.photoAlt} loading="lazy">
     </div>
@@ -288,7 +288,7 @@ const lead = 'mt-3 md:mt-5 text-muted max-w-[34ch]';
   data-sticky-cta
   aria-hidden="true"
 >
-  <ContactButtons book={hero.stickyBook} compact />
+  <ContactButtons book={hero.stickyBook} lang={t.lang} compact />
 </div>
 
 <script>

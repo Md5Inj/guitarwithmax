@@ -32,7 +32,8 @@ if (dialog) start(dialog);
 
 function start(dialog: HTMLDialogElement) {
   const copy = JSON.parse(dialog.dataset.bookingCopy || '{}') as Copy;
-  const lang = dialog.dataset.bookingLang === 'ru' ? 'ru-RU' : 'en-US';
+  const bookingLang = dialog.dataset.bookingLang === 'ru' ? 'ru' : 'en';
+  const lang = bookingLang === 'ru' ? 'ru-RU' : 'en-US';
   const mondayFirst = lang.startsWith('ru');
   const zones = listTimeZones();
   const detected = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
@@ -196,7 +197,7 @@ function start(dialog: HTMLDialogElement) {
     const range = visibleRange(cells);
     const zone = timeZone;
     try {
-      const query = new URLSearchParams({ start: range.start, end: range.end, timeZone: zone });
+      const query = new URLSearchParams({ start: range.start, end: range.end, timeZone: zone, lang: bookingLang });
       const response = await fetch(`/api/booking/slots?${query}`);
       const body = await response.json() as { slots?: Slots };
       if (current !== loadId) return;
@@ -380,7 +381,7 @@ function start(dialog: HTMLDialogElement) {
       const response = await fetch('/api/booking', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name, email, notes, start: selectedStart, timeZone }),
+        body: JSON.stringify({ name, email, notes, start: selectedStart, timeZone, lang: bookingLang }),
       });
       const body = await response.json().catch(() => ({})) as { error?: string };
       if (response.ok) {
