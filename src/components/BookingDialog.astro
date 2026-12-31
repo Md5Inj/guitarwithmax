@@ -23,7 +23,6 @@ const b = t.booking;
       <div class="booking-avatar" aria-hidden="true">M</div>
       <p class="booking-host">{b.host}</p>
       <h2 id="booking-title">{b.title}</h2>
-      <p class="booking-pay">{b.noPayment}</p>
       <p class="booking-when" data-booking-when hidden></p>
       <p class="booking-detail">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
@@ -96,7 +95,6 @@ const b = t.booking;
 
       <form class="booking-form" data-booking-form hidden>
         <p class="booking-form-when" data-booking-form-when></p>
-        <p class="booking-pay">{b.noPayment}</p>
         <label>
           <span>{b.name} *</span>
           <input name="name" autocomplete="name" required maxlength="80">
@@ -216,9 +214,8 @@ const b = t.booking;
   }
   .booking-host { margin-top: 12px; color: var(--color-muted); font-size: 0.92rem; }
   .booking-dialog h2 { margin-top: 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.03em; }
-  .booking-when, .booking-detail, .booking-pay { margin-top: 10px; color: var(--color-muted); font-size: 0.95rem; }
+  .booking-when, .booking-detail { margin-top: 10px; color: var(--color-muted); font-size: 0.95rem; }
   .booking-when, .booking-form-when { color: var(--color-ink); white-space: pre-line; }
-  .booking-pay { color: var(--color-ink); }
   .booking-form-when { font-weight: 600; }
   .booking-detail { display: flex; align-items: center; gap: 8px; }
   .booking-detail svg, .booking-detail img { width: 16px; height: 16px; flex: none; opacity: 0.9; }
@@ -499,11 +496,10 @@ const b = t.booking;
     .booking-daystrip-wrap { display: block; margin-bottom: 12px; }
     .booking-avatar { display: none; }
     .booking-host { margin-top: 0; }
-    .booking-when, .booking-detail, .booking-pay { margin-top: 8px; }
+    .booking-when, .booking-detail { margin-top: 8px; }
     .booking-times-body { min-height: 0; }
     .booking-slots { max-height: none; }
     .booking-dialog[data-step="form"] .booking-when { display: none; }
-    .booking-form .booking-pay { display: none; }
     .booking-dialog {
       width: 100%;
       max-width: 100%;
@@ -517,7 +513,7 @@ const b = t.booking;
     .booking-shell { max-height: 100dvh; }
   }
   @media (min-width: 900px) {
-    .booking-form-when, .booking-form .booking-pay { display: none; }
+    .booking-form-when { display: none; }
     .booking-shell { grid-template-columns: 240px minmax(280px, 1fr) 276px; grid-template-rows: minmax(0, 1fr); overflow: hidden; }
     .booking-dialog[data-step="form"] .booking-shell {
       grid-template-columns: 280px 1fr;

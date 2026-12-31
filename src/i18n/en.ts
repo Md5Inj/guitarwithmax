@@ -172,7 +172,6 @@ const en = {
     empty: 'No free times this month.',
     pickDay: 'Choose a day to see times.',
     changeDay: 'Choose another day',
-    noPayment: 'No payment is needed now.',
     name: 'Your name',
     email: 'Email address',
     notes: 'Additional notes',

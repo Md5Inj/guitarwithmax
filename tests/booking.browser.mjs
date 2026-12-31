@@ -319,7 +319,7 @@ try {
     const otherBox = other?.getBoundingClientRect();
     return {
       visible: Boolean(box && box.top >= 0 && box.bottom <= window.innerHeight && box.height > 0),
-      pay: document.querySelector('.booking-pay')?.textContent,
+      pay: document.querySelector('.booking-pay')?.textContent ?? '',
       top: box?.top ?? null,
       selectedDay: selected?.textContent ?? '',
       selectedVisible: Boolean(selectedBox && selectedBox.top >= 0 && selectedBox.bottom <= window.innerHeight && selectedBox.height > 0),
@@ -328,7 +328,7 @@ try {
     };
   })()`);
   assert(mobileSlots.visible, `mobile free times are not on screen: top ${mobileSlots.top}`);
-  assert(mobileSlots.pay === 'Сейчас платить не нужно.', `mobile payment note is ${mobileSlots.pay}`);
+  assert(!mobileSlots.pay, `mobile payment note is still shown: ${mobileSlots.pay}`);
   assert(mobileSlots.selectedVisible && mobileSlots.selectedDay, `selected day is not visible: ${mobileSlots.selectedDay}`);
   assert(mobileSlots.otherVisible && mobileSlots.otherDay, `another day is not visible without scrolling: ${mobileSlots.otherDay}`);
   await shot(page, 'booking_cal_mobile_ru.png');
@@ -344,11 +344,11 @@ try {
     return {
       text: when?.textContent ?? '',
       visible: Boolean(box && box.top >= 0 && box.bottom <= window.innerHeight && box.height > 0),
-      pay: [...document.querySelectorAll('.booking-pay')].some((node) => node.textContent === 'Сейчас платить не нужно.' && node.getBoundingClientRect().height > 0),
+      pay: [...document.querySelectorAll('.booking-pay')].some((node) => node.getBoundingClientRect().height > 0),
     };
   })()`);
   assert(mobileForm.text && mobileForm.visible, `selected time missing on the mobile form: ${mobileForm.text}`);
-  assert(mobileForm.pay, 'payment note missing on the mobile form');
+  assert(!mobileForm.pay, 'payment note is still shown on the mobile form');
   await shot(page, 'booking_cal_mobile_ru_form.png');
 
   console.log('booking browser tests passed');
