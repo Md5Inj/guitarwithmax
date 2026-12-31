@@ -1,0 +1,31 @@
+---
+import {env} from 'cloudflare:workers';
+import {authenticate} from '../../server/auth';
+import '../../styles/global.css';
+import '../../styles/admin.css';
+const {user} = await authenticate(Astro.request,Astro.cookies,null);
+if (!user) return Astro.redirect('/admin/');
+Astro.response.headers.set('Cache-Control','private, no-store');
+Astro.response.headers.set('Referrer-Policy','no-referrer');
+const bucket=env.FEEDBACK;
+const key=Astro.url.searchParams.get('file');
+if (key && /^reviews\/[0-9a-f-]{36}\.(mp4|mov|webm)$/.test(key)) {
+  const file=await bucket.get(key);
+  if(!file) return new Response(null,{status:404});
+  return new Response(file.body as unknown as ReadableStream,{headers:{'Cache-Control':'private, no-store','Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename="'+key.slice(8)+'"','X-Content-Type-Options':'nosniff'}});
+}
+const page=await bucket.list({prefix:'reviews/',include:['customMetadata'],cursor:Astro.url.searchParams.get('cursor')||undefined});
+function read(value:string){
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(value),c=>c.charCodeAt(0))));
+}
+---
+<html lang="ru"><head><meta charset="UTF-8"/><title>Видеоразборы</title></head>
+<body class="admin"><main class="frame"><a href="/admin/">Вернуться в редакцию</a><h1>Видеоразборы</h1>
+{!page.objects.length && <p>Пока нет заявок</p>}
+{page.objects.sort((a,b)=>+b.uploaded-+a.uploaded).map(item=>{
+ const d=read(item.customMetadata!.details);
+ return <article class="panel"><p>{item.uploaded.toISOString()} · {d.channel} {d.contact} · {d.email}</p><p>{d.question}</p>
+ {d.link ? <p>{d.link}</p> : <a href={'?file='+encodeURIComponent(item.key)}>Скачать видео</a>}</article>;
+})}
+{page.truncated && <a href={'?cursor='+encodeURIComponent(page.cursor)}>Дальше</a>}
+</main></body></html>

@@ -10,6 +10,7 @@ export default defineConfig({
 		domains: ['guitarwithmax.com', 'www.guitarwithmax.com'],
 		env: {
 			ASSETS: bindings.assets(),
+			FEEDBACK: bindings.r2({ name: "guitar-feedback" }),
 			BLOG: bindings.d1({ id: "4e7c0e81-7ebd-4d8a-ab13-1d58a10de035" }),
 		},
 		observability: {

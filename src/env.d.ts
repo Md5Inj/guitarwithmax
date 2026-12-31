@@ -19,6 +19,9 @@ interface D1Database {
 }
 
 interface Env {
+  FEEDBACK: import("@cloudflare/workers-types").R2Bucket;
+  TURNSTILE_SECRET_KEY?: string;
+  TURNSTILE_SITE_KEY?: string;
   BLOG: D1Database;
 }
 

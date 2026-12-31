@@ -28,6 +28,7 @@ const { user, error, account, id, row, editing, isPost, title, deleted, changed,
       {user && <nav>
         <a href="/admin/" aria-current={!account && !logs ? 'page' : undefined}>Статьи</a>
         <a href="?logs" aria-current={logs ? 'page' : undefined}>Логи</a>
+        <a href="/admin/reviews/">Видеоразборы</a>
         <a href="?account" aria-current={account ? 'page' : undefined}>Профиль</a>
         {site.blogEnabled ? <a href="/ru/blog/" target="_blank" rel="noopener">Блог ↗</a> : <span>Блог временно отключён</span>}
         <form method="post"><button name="action" value="logout">Выйти</button></form>
