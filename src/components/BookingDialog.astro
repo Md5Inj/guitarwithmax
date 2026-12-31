@@ -63,6 +63,10 @@ const b = t.booking;
 
     <section class="booking-side">
       <div data-booking-times-pane>
+        <button type="button" class="booking-problem" data-problem-open>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><circle cx="12" cy="16.2" r="0.7" fill="currentColor" stroke="none"></circle></svg>
+          {b.problemLink}
+        </button>
         <div class="booking-daystrip-wrap">
           <div class="booking-daystrip-bar">
             <p class="booking-daystrip-label">{b.changeDay}</p>
@@ -73,10 +77,6 @@ const b = t.booking;
           </div>
           <div class="booking-daystrip" data-booking-daystrip role="listbox" aria-label={b.changeDay}></div>
         </div>
-        <button type="button" class="booking-problem" data-problem-open>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><circle cx="12" cy="16.2" r="0.7" fill="currentColor" stroke="none"></circle></svg>
-          {b.problemLink}
-        </button>
         <div class="booking-times-head">
           <p data-booking-day-label></p>
           <div class="booking-hours" role="group">
