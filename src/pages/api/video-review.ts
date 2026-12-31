@@ -1,3 +1,4 @@
+import { notifyReview } from '../../server/reviewMail';
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { localTest, maxParts, partSize } from '../../lib/review';
@@ -17,10 +18,10 @@ export const POST: APIRoute = async ({ request, url }) => {
     if (!validKey.test(key)) return fail();
     const upload = bucket.resumeMultipartUpload(key, id);
     const index = Number(request.headers.get('x-part'));
+    if (index > maxParts) return fail(413);
     if (
       Number.isInteger(index) &&
       index >= 1 &&
-      index <= maxParts &&
       request.body
     ) {
       return Response.json(
@@ -38,7 +39,8 @@ export const POST: APIRoute = async ({ request, url }) => {
       )
     )
       return fail();
-    await upload.complete(parts);
+    const saved = await upload.complete(parts);
+    await notifyReview(env, key, saved.customMetadata?.details ?? "");
     return Response.json({ done: true });
   }
   if (length > 8192) return fail();
@@ -50,13 +52,15 @@ export const POST: APIRoute = async ({ request, url }) => {
     data.token.length > 2048
   )
     return fail(403);
-  const { channel, email, contact, question, link, ext } = data;
+  const { channel, question, link, ext } = data;
+  const email = channel === 'Email' ? data.email : '';
+  const contact = channel === 'Email' ? '' : data.contact;
   if (
     ![channel, email, contact, question, link, ext].every(
       (v) => typeof v === 'string',
     ) ||
     !['Instagram', 'WhatsApp', 'Email'].includes(channel) ||
-    ((email || channel !== 'Instagram') &&
+    (channel === 'Email' &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
     (channel !== 'Email' && !contact.trim()) ||
     (link
@@ -109,6 +113,7 @@ export const POST: APIRoute = async ({ request, url }) => {
   const options = { customMetadata: { details } };
   if (link) {
     await bucket.put(name, '', options);
+    await notifyReview(env, name, details);
     return Response.json({ done: true });
   }
   const upload = await bucket.createMultipartUpload(name, options);

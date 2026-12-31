@@ -1,4 +1,4 @@
-import { partSize, maxParts } from '../lib/review';
+import { partSize, maxFileSize } from '../lib/review';
 const root = document.querySelector<HTMLElement>('#video-feedback');
 if (root) setup(root);
 function setup(root: HTMLElement) {
@@ -8,7 +8,6 @@ function setup(root: HTMLElement) {
   const modal = get<HTMLDialogElement>('dialog');
   const form = get<HTMLFormElement>('form');
   const channel = get<HTMLSelectElement>('select');
-  const email = get<HTMLInputElement>('#email');
   const contact = get<HTMLInputElement>('#reply-contact');
   const clip = get<HTMLInputElement>('#clip');
   const link = get<HTMLInputElement>('input[type=url]');
@@ -24,26 +23,15 @@ function setup(root: HTMLElement) {
     previous = channel.value;
     const mail = previous === 'Email';
     const ig = previous === 'Instagram';
-    email.required = !ig;
-    get('#email-label').textContent = ig
-      ? ru
-        ? 'Электронная почта (необязательно)'
-        : 'Your email (optional)'
-      : ru
-        ? 'Электронная почта (обязательно)'
-        : 'Your email (required)';
-    get('#social').hidden = contact.disabled = mail;
-    contact.required = !mail;
-    contact.type = ig ? 'text' : 'tel';
-    contact.placeholder = ig ? '@username' : '+44 7700 900123';
+    contact.type = mail ? 'email' : ig ? 'text' : 'tel';
+    contact.autocomplete = mail ? 'email' : ig ? 'off' : 'tel';
+    contact.placeholder = mail ? 'you@example.com' : ig ? '@username' : '+44 7700 900123';
     contact.value = saved.get(previous) || '';
-    get('#social span').textContent = ig
-      ? ru
-        ? 'Ник в Instagram'
-        : 'Instagram username'
-      : ru
-        ? 'Номер WhatsApp с кодом страны'
-        : 'WhatsApp number with country code';
+    get('#reply-label').textContent = mail
+      ? (ru ? 'Электронная почта' : 'Your email')
+      : ig
+        ? (ru ? 'Ник в Instagram' : 'Instagram username')
+        : (ru ? 'Номер WhatsApp с кодом страны' : 'WhatsApp number with country code');
     get('#delivery').textContent = mail
       ? ru
         ? 'Пришлю разбор на почту.'
@@ -58,8 +46,12 @@ function setup(root: HTMLElement) {
   get('#choose').onclick = () => clip.click();
   clip.onchange = () => {
     const file = clip.files?.[0];
-    if (file) link.value = '';
-    filename.textContent = file ? file.name : initial;
+    const tooLarge = file && file.size > maxFileSize;
+    if (tooLarge) clip.value = '';
+    get('#clip-error').textContent = tooLarge
+      ? (ru ? 'Файл слишком большой. Выберите другой или вставьте ссылку.' : 'File too large. Choose a smaller video or paste a link.')
+      : '';
+    filename.textContent = file && !tooLarge ? file.name : initial;
     note.textContent = '';
   };
   const submit = get<HTMLButtonElement>('button[type=submit]');
@@ -119,15 +111,22 @@ function setup(root: HTMLElement) {
     document.head.append(script);
   }
   get('#launch').onclick = () => {
+    if (modal.open) return;
     modal.showModal();
+    document.dispatchEvent(new Event('free-review-form-open'));
     verify();
   };
-  link.oninput = () => {
-    if (link.value) {
-      clip.value = '';
-      filename.textContent = initial;
-    }
+  const source = get<HTMLFieldSetElement>('#video-source');
+  const useLink = get<HTMLInputElement>('input[value="link"]');
+  function syncSource() {
+    get('#file-field').hidden = clip.disabled = useLink.checked;
+    get('#link-field').hidden = link.disabled = !useLink.checked;
+  }
+  source.onchange = () => {
+    syncSource();
+    note.textContent = '';
   };
+  syncSource();
   function duration(file: File) {
     return new Promise<number>((resolve) => {
       const v = document.createElement('video');
@@ -147,19 +146,19 @@ function setup(root: HTMLElement) {
   form.onsubmit = async (event) => {
     event.preventDefault();
     if (!token || busy) return;
-    const file = clip.files?.[0];
-    if (Boolean(file) === Boolean(link.value)) {
-      note.textContent = ru
-        ? 'Выберите видео или укажите одну ссылку.'
-        : 'Choose either a video or a link.';
+    const file = useLink.checked ? undefined : clip.files?.[0];
+    const videoLink = useLink.checked ? link.value : '';
+    if (!file && !videoLink) {
+      note.textContent = ru ? 'Выберите видео.' : 'Please choose a video.';
+      get('#choose').focus();
       return;
     }
     busy = true;
     submit.disabled = true;
     const controls = [
+      source,
       clip,
       link,
-      email,
       channel,
       get<HTMLTextAreaElement>('textarea'),
       get<HTMLButtonElement>('#choose'),
@@ -175,11 +174,11 @@ function setup(root: HTMLElement) {
         if (
           !Number.isFinite(seconds) ||
           seconds > 300 ||
-          file.size > partSize * maxParts
+          file.size > maxFileSize
         ) {
           note.textContent = ru
-            ? 'Выберите видео до 5 минут и 4 ГиБ или вставьте ссылку.'
-            : 'Use a playable clip up to 5 minutes and 4 GiB or paste a link.';
+            ? 'Выберите видео до 5 минут и 500 МБ или вставьте ссылку.'
+            : 'Use a playable clip up to 5 minutes and 500 MB or paste a link.';
           return;
         }
       }
@@ -192,10 +191,10 @@ function setup(root: HTMLElement) {
       const payload = {
         token,
         channel: channel.value,
-        email: email.value,
-        contact: contact.disabled ? '' : contact.value.trim(),
+        email: channel.value === 'Email' ? contact.value.trim() : '',
+        contact: channel.value === 'Email' ? '' : contact.value.trim(),
         question: get<HTMLTextAreaElement>('textarea').value,
-        link: link.value,
+        link: videoLink,
         ext,
       };
       note.textContent = ru ? 'Отправляю…' : 'Sending…';
@@ -232,10 +231,10 @@ function setup(root: HTMLElement) {
         });
         if (!done.ok || !(await done.json()).done) throw Error();
       } else if (!result.done) throw Error();
+      document.dispatchEvent(new Event('free-review-submit'));
       clip.value = '';
       link.value = '';
       filename.textContent = initial;
-      email.value = '';
       contact.value = '';
       get<HTMLTextAreaElement>('textarea').value = '';
       saved.clear();
@@ -247,6 +246,7 @@ function setup(root: HTMLElement) {
     } finally {
       busy = false;
       controls.forEach((c) => (c.disabled = false));
+      syncSource();
       contact.readOnly = false;
       reset();
     }

@@ -71,11 +71,15 @@ import { site } from '../config/site';
     });
     load(`https://mc.yandex.ru/metrika/tag.js?id=${ymId}`);
 
-    const track = (name: string, params = {}) => {
+    const track = (name: string, params = {}, goal = name) => {
       gtag('event', name, params);
-      ymQueue(ymId, 'reachGoal', name, params);
+      ymQueue(ymId, 'reachGoal', goal, params);
     };
 
+    // GA4 event names use underscores. Keep the original goal IDs in Metrica.
+    for (const goal of ['free-review-form-open', 'free-review-submit']) {
+      document.addEventListener(goal, () => track(goal.replaceAll('-', '_'), {}, goal));
+    }
     document.addEventListener('lesson-booked', () => track('book_lesson'));
     // The booking page redirects as soon as Cal.com reports success, so the Ads
     // conversion fires on the one-time confirmation page instead of racing that navigation.

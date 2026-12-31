@@ -1,4 +1,5 @@
 ---
+import { reviewEnabled } from '../server/reviewEnabled';
 import type { Dictionary } from '../i18n/en';
 import { site } from '../config/site';
 
@@ -10,13 +11,13 @@ const { t, slug = '' } = Astro.props;
 const n = t.nav;
 // On the home page the header is see-through while it lies over the first photo.
 const home = !slug;
+const showReview = reviewEnabled(Astro.url.hostname);
+const reviewLabel = t.lang === 'en' ? 'Free video review' : 'Бесплатный разбор';
 const links = [
   ['#about', n.about],
   ['#prices', n.prices],
   ['#how', n.how],
-  ['#lesson', n.lesson],
   ['#faq', n.faq],
-  ...(site.blogEnabled ? [['blog/', t.lang === 'en' ? 'Blog' : 'Блог']] : []),
   ['#contact', n.contact],
 ];
 ---
@@ -30,7 +31,7 @@ const links = [
       <span class="pt-[2.5px]">{site.brand}</span>
     </a>
     <nav class="flex items-center gap-[6px] xs:gap-2 xl:gap-8 text-[1rem]" aria-label={n.label}>
-      <div class="hidden xl:flex gap-7 pt-[2.5px]">
+      <div class="hidden xl:flex items-center gap-6">
         {links.map(([href, label]) => (
           <a
             class="relative no-underline text-muted transition-colors duration-150 hover:text-ink aria-[current=location]:text-ink after:content-[''] after:absolute after:inset-x-0 after:-bottom-[6px] after:h-px after:bg-sky after:scale-x-0 after:transition-transform after:duration-200 aria-[current=location]:after:scale-x-100 motion-reduce:after:transition-none"
@@ -38,6 +39,12 @@ const links = [
             data-nav-link
           >{label}</a>
         ))}
+        {showReview && <a class="review-link" href={t.path + '#video-feedback'} data-nav-link>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4"/>
+          </svg>
+          {reviewLabel}
+        </a>}
       </div>
       <a
         class="relative inline-flex items-center justify-center min-w-9 h-7 px-2 pt-[1.5px] rounded-md bg-ink/10 text-[0.8rem] font-medium tracking-[0.02em] text-ink no-underline transition duration-200 hover:bg-stage active:bg-stage hover:-translate-y-px active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none after:content-[''] after:absolute after:-inset-x-1 after:-inset-y-2"
@@ -62,10 +69,34 @@ const links = [
           <a class="block py-[14px] text-[1.1rem] text-ink no-underline aria-[current=location]:text-sky" href={t.path + href} data-nav-link>{label}</a>
         </li>
       ))}
+      {showReview && <li class="py-3"><a class="review-link" href={t.path + '#video-feedback'} data-nav-link>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4"/>
+          </svg>
+          {reviewLabel}
+        </a></li>}
     </ul>
   </nav>
 </header>
 <div class="xl:hidden fixed inset-0 z-10 bg-black/65 touch-none" data-menu-backdrop hidden></div>
+
+<style>
+  .review-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--color-stage);
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .review-link:hover, .review-link:focus-visible { background: var(--color-stage-hover); }
+</style>
 
 <script>
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));

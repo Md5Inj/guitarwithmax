@@ -19,6 +19,8 @@ interface D1Database {
 }
 
 interface Env {
+  REVIEW_MAIL: import("@cloudflare/workers-types").SendEmail;
+  REVIEW_RECIPIENT?: string;
   FEEDBACK: import("@cloudflare/workers-types").R2Bucket;
   TURNSTILE_SECRET_KEY?: string;
   TURNSTILE_SITE_KEY?: string;
