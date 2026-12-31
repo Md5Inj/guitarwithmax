@@ -63,6 +63,10 @@ const b = t.booking;
 
     <section class="booking-side">
       <div data-booking-times-pane>
+        <button type="button" class="booking-problem" data-problem-open>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><circle cx="12" cy="16.2" r="0.7" fill="currentColor" stroke="none"></circle></svg>
+          {b.problemLink}
+        </button>
         <div class="booking-daystrip-wrap">
           <div class="booking-daystrip-bar">
             <p class="booking-daystrip-label">{b.changeDay}</p>
@@ -364,6 +368,31 @@ const b = t.booking;
   .booking-daystrip button[aria-selected="true"] { background: var(--color-stage); border-color: var(--color-stage); color: white; }
   .booking-daystrip span { color: inherit; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.8; }
   .booking-daystrip strong { font-size: 0.92rem; font-weight: 600; }
+  .booking-problem {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: start;
+    margin: 0 0 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f0d34a;
+    font: inherit;
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .booking-problem svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
   .booking-times-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; margin-bottom: 12px; }
   [data-booking-times-pane] { display: flex; flex-direction: column; min-height: 0; }
   [data-booking-times-pane][hidden] { display: none; }
