@@ -308,7 +308,32 @@ try {
   await waitFor(page, 'document.querySelectorAll("[data-booking-slots] button").length > 0');
   assert(await page.evaluate('document.querySelector("#booking-title").textContent.includes("Бесплатный")'), 'Russian dialog missing');
   assert(await page.evaluate('String(window.__slotsUrl).includes("lang=ru")'), `Russian slots request is ${await page.evaluate('window.__slotsUrl')}`);
+  const mobileSlots = await page.evaluate(`(() => {
+    const slot = document.querySelector('[data-booking-slots] button');
+    const box = slot?.getBoundingClientRect();
+    return {
+      visible: Boolean(box && box.top >= 0 && box.bottom <= window.innerHeight && box.height > 0),
+      pay: document.querySelector('.booking-pay')?.textContent,
+      top: box?.top ?? null,
+    };
+  })()`);
+  assert(mobileSlots.visible, `mobile free times are not on screen: top ${mobileSlots.top}`);
+  assert(mobileSlots.pay === 'Сейчас платить не нужно.', `mobile payment note is ${mobileSlots.pay}`);
   await shot(page, 'booking_cal_mobile_ru.png');
+  await page.evaluate('document.querySelector("[data-booking-slots] button").click()');
+  await waitFor(page, '!document.querySelector("[data-booking-form]").hidden');
+  const mobileForm = await page.evaluate(`(() => {
+    const when = document.querySelector('[data-booking-form-when]');
+    const box = when?.getBoundingClientRect();
+    return {
+      text: when?.textContent ?? '',
+      visible: Boolean(box && box.top >= 0 && box.bottom <= window.innerHeight && box.height > 0),
+      pay: [...document.querySelectorAll('.booking-pay')].some((node) => node.textContent === 'Сейчас платить не нужно.' && node.getBoundingClientRect().height > 0),
+    };
+  })()`);
+  assert(mobileForm.text && mobileForm.visible, `selected time missing on the mobile form: ${mobileForm.text}`);
+  assert(mobileForm.pay, 'payment note missing on the mobile form');
+  await shot(page, 'booking_cal_mobile_ru_form.png');
 
   console.log('booking browser tests passed');
 } finally {

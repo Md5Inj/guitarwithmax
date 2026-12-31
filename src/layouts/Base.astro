@@ -101,7 +101,7 @@ const jsonLd = {
 <Header t={t} slug={alternate} />
 <slot />
 <Footer t={t} slug={alternate} contacts={Astro.locals.footerContacts} />
-{!page && <BookingDialog t={t} />}
+<BookingDialog t={t} />
 <Analytics />
 </body>
 </html>

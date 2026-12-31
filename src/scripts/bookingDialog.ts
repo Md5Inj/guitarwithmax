@@ -54,6 +54,8 @@ function start(dialog: HTMLDialogElement) {
   const timesPane = dialog.querySelector<HTMLElement>('[data-booking-times-pane]')!;
   const form = dialog.querySelector<HTMLFormElement>('[data-booking-form]')!;
   const when = dialog.querySelector<HTMLElement>('[data-booking-when]')!;
+  const formWhen = dialog.querySelector<HTMLElement>('[data-booking-form-when]')!;
+  const shell = dialog.querySelector<HTMLElement>('.booking-shell')!;
   const error = dialog.querySelector<HTMLElement>('[data-booking-error]')!;
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const submitLabel = submit.querySelector<HTMLElement>('[data-booking-confirm-label]')!;
@@ -307,6 +309,8 @@ function start(dialog: HTMLDialogElement) {
     const range = formatSlotRange(start, lang, timeZone, hourFormat);
     when.hidden = false;
     when.textContent = `${range.date}\n${range.time}`;
+    formWhen.textContent = `${range.date}\n${range.time}`;
+    shell.scrollTop = 0;
     form.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
   }
 
