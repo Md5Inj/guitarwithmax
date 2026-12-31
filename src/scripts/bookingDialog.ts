@@ -51,6 +51,9 @@ function start(dialog: HTMLDialogElement) {
   const loader = dialog.querySelector<HTMLElement>('[data-booking-loader]')!;
   const slotsBox = dialog.querySelector<HTMLElement>('[data-booking-slots]')!;
   const dayLabel = dialog.querySelector<HTMLElement>('[data-booking-day-label]')!;
+  const dayStrip = dialog.querySelector<HTMLElement>('[data-booking-daystrip]')!;
+  const stripPrev = dialog.querySelector<HTMLButtonElement>('[data-booking-strip-prev]')!;
+  const stripNext = dialog.querySelector<HTMLButtonElement>('[data-booking-strip-next]')!;
   const timesPane = dialog.querySelector<HTMLElement>('[data-booking-times-pane]')!;
   const form = dialog.querySelector<HTMLFormElement>('[data-booking-form]')!;
   const when = dialog.querySelector<HTMLElement>('[data-booking-when]')!;
@@ -93,6 +96,8 @@ function start(dialog: HTMLDialogElement) {
   });
   prev.addEventListener('click', () => shift(-1));
   dialog.querySelector('[data-booking-next]')?.addEventListener('click', () => shift(1));
+  stripPrev.addEventListener('click', () => shift(-1));
+  stripNext.addEventListener('click', () => shift(1));
   dialog.querySelector('[data-booking-back]')?.addEventListener('click', showTimes);
   zoneBtn.addEventListener('click', (event) => {
     event.stopPropagation();
@@ -248,6 +253,8 @@ function start(dialog: HTMLDialogElement) {
     monthLabel.textContent = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric' }).format(new Date(Date.UTC(cursor.year, cursor.month - 1, 1)));
     const min = monthCursorInZone(new Date(), timeZone);
     prev.disabled = cursor.year === min.year && cursor.month === min.month;
+    stripPrev.disabled = prev.disabled;
+    paintDayStrip();
     const today = isoDayInZone(new Date(), timeZone);
     days.replaceChildren(...monthGrid(cursor.year, cursor.month, mondayFirst).map((cell) => {
       const available = cell.key >= today && (slots[cell.key] ?? []).length > 0;
@@ -264,6 +271,29 @@ function start(dialog: HTMLDialogElement) {
       if (available) button.addEventListener('click', () => selectDay(cell.key));
       return button;
     }));
+  }
+
+  function paintDayStrip() {
+    const today = isoDayInZone(new Date(), timeZone);
+    const available = Object.keys(slots).filter((day) => day >= today && (slots[day] ?? []).length).sort();
+    dayStrip.replaceChildren(...available.map((day) => {
+      const stamp = slots[day]?.[0]?.start ?? `${day}T12:00:00Z`;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('role', 'option');
+      button.setAttribute('aria-selected', String(day === selectedDay));
+      const weekday = document.createElement('span');
+      weekday.textContent = new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone }).format(new Date(stamp));
+      const date = document.createElement('strong');
+      date.textContent = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', timeZone }).format(new Date(stamp));
+      button.append(weekday, date);
+      button.addEventListener('click', () => selectDay(day));
+      return button;
+    }));
+    const selected = dayStrip.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (selected) {
+      dayStrip.scrollLeft = Math.max(0, selected.offsetLeft - (dayStrip.clientWidth - selected.offsetWidth) / 2);
+    }
   }
 
   function selectDay(day: string) {

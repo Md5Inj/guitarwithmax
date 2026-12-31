@@ -1,6 +1,6 @@
 ---
 import type { Dictionary } from '../i18n/en';
-import { freeLessonUrl, site } from '../config/site';
+import { site } from '../config/site';
 
 interface Props {
   t: Dictionary;
@@ -40,13 +40,6 @@ const links = [
         ))}
       </div>
       <a
-        class="hidden xl:inline-flex items-center justify-center min-h-10 px-4 rounded-full bg-stage text-white text-[0.92rem] font-medium leading-none no-underline hover:bg-stage-hover"
-        href={freeLessonUrl(t.lang)}
-        target="_blank"
-        rel="noopener"
-        data-book-lesson
-      >{t.hero.book}</a>
-      <a
         class="relative inline-flex items-center justify-center min-w-9 h-7 px-2 pt-[1.5px] rounded-md bg-ink/10 text-[0.8rem] font-medium tracking-[0.02em] text-ink no-underline transition duration-200 hover:bg-stage active:bg-stage hover:-translate-y-px active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none after:content-[''] after:absolute after:-inset-x-1 after:-inset-y-2"
         href={t.alternate.path + slug}
         hreflang={t.alternate.lang}
@@ -64,15 +57,6 @@ const links = [
   </div>
   <nav id="mobile-menu" class="xl:hidden absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain bg-surface border-y border-line" aria-label={n.label} hidden>
     <ul class="wrap py-2">
-      <li class="border-b border-line py-3">
-        <a
-          class="inline-flex items-center justify-center min-h-11 w-full rounded-full bg-stage text-white text-[1rem] font-medium no-underline"
-          href={freeLessonUrl(t.lang)}
-          target="_blank"
-          rel="noopener"
-          data-book-lesson
-        >{t.hero.book}</a>
-      </li>
       {links.map(([href, label]) => (
         <li class="not-last:border-b border-line">
           <a class="block py-[14px] text-[1.1rem] text-ink no-underline aria-[current=location]:text-sky" href={t.path + href} data-nav-link>{label}</a>
