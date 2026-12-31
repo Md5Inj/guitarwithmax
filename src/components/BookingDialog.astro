@@ -23,6 +23,7 @@ const b = t.booking;
       <div class="booking-avatar" aria-hidden="true">M</div>
       <p class="booking-host">{b.host}</p>
       <h2 id="booking-title">{b.title}</h2>
+      <p class="booking-pay">{b.noPayment}</p>
       <p class="booking-when" data-booking-when hidden></p>
       <p class="booking-detail">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
@@ -62,6 +63,16 @@ const b = t.booking;
 
     <section class="booking-side">
       <div data-booking-times-pane>
+        <div class="booking-daystrip-wrap">
+          <div class="booking-daystrip-bar">
+            <p class="booking-daystrip-label">{b.changeDay}</p>
+            <div>
+              <button type="button" data-booking-strip-prev aria-label={b.prevMonth}>‹</button>
+              <button type="button" data-booking-strip-next aria-label={b.nextMonth}>›</button>
+            </div>
+          </div>
+          <div class="booking-daystrip" data-booking-daystrip role="listbox" aria-label={b.changeDay}></div>
+        </div>
         <div class="booking-times-head">
           <p data-booking-day-label></p>
           <div class="booking-hours" role="group">
@@ -80,6 +91,8 @@ const b = t.booking;
       </div>
 
       <form class="booking-form" data-booking-form hidden>
+        <p class="booking-form-when" data-booking-form-when></p>
+        <p class="booking-pay">{b.noPayment}</p>
         <label>
           <span>{b.name} *</span>
           <input name="name" autocomplete="name" required maxlength="80">
@@ -199,8 +212,10 @@ const b = t.booking;
   }
   .booking-host { margin-top: 12px; color: var(--color-muted); font-size: 0.92rem; }
   .booking-dialog h2 { margin-top: 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.03em; }
-  .booking-when, .booking-detail { margin-top: 10px; color: var(--color-muted); font-size: 0.95rem; }
-  .booking-when { color: var(--color-ink); white-space: pre-line; }
+  .booking-when, .booking-detail, .booking-pay { margin-top: 10px; color: var(--color-muted); font-size: 0.95rem; }
+  .booking-when, .booking-form-when { color: var(--color-ink); white-space: pre-line; }
+  .booking-pay { color: var(--color-ink); }
+  .booking-form-when { font-weight: 600; }
   .booking-detail { display: flex; align-items: center; gap: 8px; }
   .booking-detail svg, .booking-detail img { width: 16px; height: 16px; flex: none; opacity: 0.9; }
   .booking-zone { position: relative; margin-top: 12px; }
@@ -310,6 +325,45 @@ const b = t.booking;
   .booking-days button[data-available]:hover { background: rgb(24 69 192 / 0.35); }
   .booking-days button[aria-pressed="true"] { background: var(--color-stage); color: white; }
   .booking-days small { display: block; min-height: 0.75em; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1; }
+  .booking-daystrip-wrap { display: none; }
+  .booking-daystrip-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .booking-daystrip-label { color: var(--color-ink); font-size: 0.92rem; font-weight: 600; }
+  .booking-daystrip-bar button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .booking-daystrip-bar button:disabled { cursor: not-allowed; color: var(--color-muted); opacity: 0.45; }
+  .booking-daystrip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .booking-daystrip button {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 68px;
+    min-height: 56px;
+    padding: 8px 10px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: rgb(244 239 240 / 0.08);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .booking-daystrip button[aria-selected="true"] { background: var(--color-stage); border-color: var(--color-stage); color: white; }
+  .booking-daystrip span { color: inherit; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.8; }
+  .booking-daystrip strong { font-size: 0.92rem; font-weight: 600; }
   .booking-times-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; margin-bottom: 12px; }
   [data-booking-times-pane] { display: flex; flex-direction: column; min-height: 0; }
   [data-booking-times-pane][hidden] { display: none; }
@@ -408,7 +462,33 @@ const b = t.booking;
   @media (prefers-reduced-motion: reduce) {
     .booking-confirm-spinner { animation: none; border-top-color: rgb(17 16 24 / 0.22); }
   }
+  @media (max-width: 899.98px) {
+    .booking-shell { display: flex; flex-direction: column; }
+    .booking-meta { order: 1; padding: 14px 16px 10px; }
+    .booking-side { order: 2; padding: 12px 16px 16px; }
+    .booking-calendar { display: none; }
+    .booking-daystrip-wrap { display: block; margin-bottom: 12px; }
+    .booking-avatar { display: none; }
+    .booking-host { margin-top: 0; }
+    .booking-when, .booking-detail, .booking-pay { margin-top: 8px; }
+    .booking-times-body { min-height: 0; }
+    .booking-slots { max-height: none; }
+    .booking-dialog[data-step="form"] .booking-when { display: none; }
+    .booking-form .booking-pay { display: none; }
+    .booking-dialog {
+      width: 100%;
+      max-width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0;
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+    }
+    .booking-shell { max-height: 100dvh; }
+  }
   @media (min-width: 900px) {
+    .booking-form-when, .booking-form .booking-pay { display: none; }
     .booking-shell { grid-template-columns: 240px minmax(280px, 1fr) 276px; grid-template-rows: minmax(0, 1fr); overflow: hidden; }
     .booking-dialog[data-step="form"] .booking-shell {
       grid-template-columns: 280px 1fr;
