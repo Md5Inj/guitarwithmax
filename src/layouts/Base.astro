@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
 import BookingDialog from '../components/BookingDialog.astro';
+import ProblemReport from '../components/ProblemReport.astro';
 import type { Dictionary } from '../i18n/en';
 import { copyLang, site } from '../config/site';
 import latinFont from '../assets/fonts/onest-latin.woff2?url';
@@ -102,6 +103,7 @@ const jsonLd = {
 <slot />
 <Footer t={t} slug={alternate} contacts={Astro.locals.footerContacts} />
 {!page && <BookingDialog t={t} />}
+{!page && <ProblemReport t={t} />}
 <Analytics />
 </body>
 </html>
