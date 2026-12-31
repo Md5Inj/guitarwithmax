@@ -1,3 +1,4 @@
+import { emitAnalytics } from '../lib/analytics';
 import { partSize, maxFileSize } from '../lib/review';
 const root = document.querySelector<HTMLElement>('#video-feedback');
 if (root) setup(root);
@@ -113,7 +114,7 @@ function setup(root: HTMLElement) {
   get('#launch').onclick = () => {
     if (modal.open) return;
     modal.showModal();
-    document.dispatchEvent(new Event('free-review-form-open'));
+    emitAnalytics('free-review-form-open');
     verify();
   };
   const source = get<HTMLFieldSetElement>('#video-source');
@@ -179,6 +180,7 @@ function setup(root: HTMLElement) {
           note.textContent = ru
             ? 'Выберите видео до 5 минут и 500 МБ или вставьте ссылку.'
             : 'Use a playable clip up to 5 minutes and 500 MB or paste a link.';
+          emitAnalytics('free-review-fail');
           return;
         }
       }
@@ -231,7 +233,7 @@ function setup(root: HTMLElement) {
         });
         if (!done.ok || !(await done.json()).done) throw Error();
       } else if (!result.done) throw Error();
-      document.dispatchEvent(new Event('free-review-submit'));
+      emitAnalytics('free-review-submit');
       clip.value = '';
       link.value = '';
       filename.textContent = initial;
@@ -242,6 +244,7 @@ function setup(root: HTMLElement) {
         ? 'Спасибо! Заявка принята.'
         : 'Thanks! I’ve received your request.';
     } catch {
+      emitAnalytics('free-review-fail');
       note.textContent = error;
     } finally {
       busy = false;

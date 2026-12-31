@@ -7,6 +7,8 @@ import { site } from '../config/site';
   data-logrocket={site.analytics.logrocket}></span>
 
 <script>
+  import { bookingSource, eventLocale, pageLocale } from '../lib/analytics';
+
   const config = document.querySelector<HTMLElement>('[data-site-analytics]');
   const id = config?.dataset.ga;
   const adsId = config?.dataset.ads;
@@ -27,6 +29,10 @@ import { site } from '../config/site';
     script.async = true;
     script.src = src;
     document.head.append(script);
+  }
+
+  function detailOf(event: Event) {
+    return event instanceof CustomEvent ? event.detail : undefined;
   }
 
   // Keep local and preview visits out of production analytics.
@@ -71,16 +77,54 @@ import { site } from '../config/site';
     });
     load(`https://mc.yandex.ru/metrika/tag.js?id=${ymId}`);
 
-    const track = (name: string, params = {}, goal = name) => {
-      gtag('event', name, params);
-      ymQueue(ymId, 'reachGoal', goal, params);
+    const track = (name: string, params: Record<string, string> = {}, goal = name) => {
+      const payload = { locale: pageLocale(), ...params };
+      gtag('event', name, payload);
+      ymQueue(ymId, 'reachGoal', goal, payload);
     };
 
+    const fromEvent = (event: Event, extra: Record<string, string> = {}) => ({
+      locale: eventLocale(detailOf(event)),
+      ...extra,
+    });
+
     // GA4 event names use underscores. Keep the original goal IDs in Metrica.
-    for (const goal of ['free-review-form-open', 'free-review-submit']) {
-      document.addEventListener(goal, () => track(goal.replaceAll('-', '_'), {}, goal));
-    }
-    document.addEventListener('lesson-booked', () => track('book_lesson'));
+    document.addEventListener('free-review-form-open', (event) => {
+      track('free_review_form_open', fromEvent(event), 'free-review-form-open');
+    });
+    document.addEventListener('free-review-submit', (event) => {
+      track('free_review_submit', fromEvent(event), 'free-review-submit');
+    });
+    document.addEventListener('free-review-fail', (event) => {
+      track('free_review_fail', fromEvent(event));
+    });
+    document.addEventListener('booking-open', (event) => {
+      const detail = detailOf(event) as { source?: string } | undefined;
+      track('open_calendar', fromEvent(event, { source: bookingSource(detail?.source) }));
+    });
+    document.addEventListener('booking-day', (event) => {
+      track('pick_day', fromEvent(event));
+    });
+    document.addEventListener('booking-time', (event) => {
+      track('pick_time', fromEvent(event));
+    });
+    document.addEventListener('lesson-booked', (event) => {
+      track('book_lesson', fromEvent(event));
+    });
+    document.addEventListener('booking-fail', (event) => {
+      const detail = detailOf(event) as { reason?: string } | undefined;
+      const reason = detail?.reason === 'taken' || detail?.reason === 'invalid' ? detail.reason : 'failed';
+      track('book_fail', fromEvent(event, { reason }));
+    });
+    document.addEventListener('problem-open', (event) => {
+      track('problem_open', fromEvent(event));
+    });
+    document.addEventListener('problem-submit', (event) => {
+      track('problem_submit', fromEvent(event));
+    });
+    document.addEventListener('problem-fail', (event) => {
+      track('problem_fail', fromEvent(event));
+    });
     // The booking page redirects as soon as Cal.com reports success, so the Ads
     // conversion fires on the one-time confirmation page instead of racing that navigation.
     if (adsBookConversion && document.querySelector('[data-ads-booking-conversion]')) {
@@ -89,7 +133,7 @@ import { site } from '../config/site';
     document.addEventListener('click', (event) => {
       const link = (event.target as Element).closest?.('a');
       if (!link) return;
-      if ('bookLesson' in link.dataset) return track('open_calendar');
+      if ('bookLesson' in link.dataset) return;
 
       const method = /^https:\/\/(t\.me|wa\.me|(?:www\.)?instagram\.com)\//.exec(link.href)?.[1]
         ?? (link.protocol === 'mailto:' ? 'email' : '');

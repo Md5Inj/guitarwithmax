@@ -1,3 +1,5 @@
+import { emitAnalytics } from '../lib/analytics';
+
 const dialog = document.querySelector<HTMLDialogElement>('[data-problem-dialog]');
 if (dialog) start(dialog);
 
@@ -35,6 +37,7 @@ function start(dialog: HTMLDialogElement) {
     if (!(event.target as Element).closest?.('[data-problem-open]')) return;
     event.preventDefault();
     note.textContent = '';
+    emitAnalytics('problem-open');
     dialog.showModal();
   });
   dialog.querySelector('#problem-close')?.addEventListener('click', () => dialog.close());
@@ -59,12 +62,14 @@ function start(dialog: HTMLDialogElement) {
         body: JSON.stringify({ problem, channel: channel.value, contact: value }),
       });
       if (!response.ok) throw new Error('failed');
+      emitAnalytics('problem-submit');
       note.textContent = copy.sent;
       form.reset();
       previous = channel.value;
       saved.clear();
       paintChannel();
     } catch {
+      emitAnalytics('problem-fail');
       note.textContent = copy.failed;
     } finally {
       submit.disabled = false;
