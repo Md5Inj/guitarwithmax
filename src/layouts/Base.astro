@@ -6,7 +6,8 @@ import BookingDialog from '../components/BookingDialog.astro';
 import ProblemReport from '../components/ProblemReport.astro';
 import type { Dictionary } from '../i18n/en';
 import { copyLang, site } from '../config/site';
-import type { LocaleSuffixes } from '../lib/locale-switch';
+import { localeHref, normalizePathSuffix, type LocaleSuffixes } from '../lib/locale-switch';
+import type { Lang } from '../config/site';
 import latinFont from '../assets/fonts/onest-latin.woff2?url';
 import cyrillicFont from '../assets/fonts/onest-cyrillic.woff2?url';
 import '../styles/global.css';
@@ -34,9 +35,15 @@ const offers = showByn ? site.offersByn : showRub ? site.offersRub : site.offers
 const priceCurrency = showByn ? 'BYN' : showRub ? 'RUB' : 'USD';
 const pageUrl = site.url + t.path + slug;
 const alternate = page?.alternateSlug ? page.alternateSlug + '/' : slug;
-const enUrl = t.lang === 'en' ? pageUrl : site.url + '/' + alternate;
-const ruUrl = t.lang === 'ru' ? pageUrl : site.url + '/ru/' + alternate;
-const byUrl = t.lang === 'by' ? pageUrl : site.url + '/by/' + alternate;
+const pathSuffix = normalizePathSuffix(page?.alternateSlug ?? page?.slug ?? '');
+function pageHref(lang: Lang) {
+  if (lang === t.lang) return pageUrl;
+  const suffix = page?.localeSuffixes?.[lang] ?? pathSuffix;
+  return site.url + localeHref(lang, suffix);
+}
+const enUrl = pageHref('en');
+const ruUrl = pageHref('ru');
+const byUrl = pageHref('by');
 const htmlLang = copyLang(t.lang);
 const ogImage = site.url + site.ogImage;
 const fonts = [latinFont, cyrillicFont];
