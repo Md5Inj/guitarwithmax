@@ -8,13 +8,17 @@ interface Props {
   t: Dictionary;
 }
 const { t } = Astro.props;
-const { title, intro, zoomGuide, checklistTitle, points } = t.lessonPrep;
+const { title, intro, equipmentTitle, equipmentText, zoomGuide, checklistTitle, points } = t.lessonPrep;
 const link = 'text-sky underline underline-offset-4 decoration-sky/60 hover:text-ink';
 ---
 <main class="wrap py-16 lg:py-24">
   <div class="max-w-[70ch]">
     <h1 class="text-[clamp(2.2rem,4.5vw,4rem)]">{title}</h1>
     <p class="mt-5 text-muted">{intro}</p>
+    <section class="mt-11">
+      <h2 class="text-[1.5rem] leading-[1.25] font-normal tracking-[-0.02em]">{equipmentTitle}</h2>
+      <p class="mt-4 text-muted">{equipmentText}</p>
+    </section>
     <section class="mt-11">
       <h2 class="text-[1.5rem] leading-[1.25] font-normal tracking-[-0.02em]">{checklistTitle}</h2>
       <ul class="mt-4 grid gap-3 pl-5 list-disc marker:text-sky text-muted">

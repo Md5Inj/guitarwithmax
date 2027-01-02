@@ -5,8 +5,15 @@ const slotsVersion = '2024-09-04';
 const bookingsVersion = '2026-02-25';
 const day = /^\d{4}-\d{2}-\d{2}$/;
 const zone = /^[A-Za-z0-9_+\-/]{1,64}$/;
-const russiaLang = new Set(['ru', 'by']);
-const messengers = new Set(['Telegram', 'WhatsApp', 'Instagram', 'MAX', 'VK', 'Другое']);
+const messengerChoices: Record<'en' | 'ru', Set<string>> = {
+  en: new Set(['Telegram', 'WhatsApp', 'Instagram', 'VK', 'Other']),
+  ru: new Set(['Telegram', 'WhatsApp', 'Instagram', 'MAX', 'VK', 'Другое']),
+};
+
+function validMessenger(lang: string, messenger: string) {
+  const choices = lang === 'ru' || lang === 'by' ? messengerChoices.ru : messengerChoices.en;
+  return choices.has(messenger);
+}
 
 export function sameOrigin(request: Request) {
   const origin = request.headers.get('origin');
@@ -79,23 +86,22 @@ export async function createBooking(request: Request) {
   const startRaw = clip(payload.start, 40);
   const lang = clip(payload.lang, 8);
   const start = new Date(startRaw);
-  const russia = russiaLang.has(lang);
   if (
     !name
     || !isValidEmail(mail)
     || !zone.test(timeZone)
     || Number.isNaN(start.getTime())
-    || (russia && (!messengers.has(messenger) || !contact))
+    || !validMessenger(lang, messenger)
+    || !contact
   ) {
     return json({ error: 'invalid' }, 400);
   }
 
-  const bookingFieldsResponses: Record<string, string> = {};
+  const bookingFieldsResponses: Record<string, string> = {
+    messenger,
+    contact,
+  };
   if (notes) bookingFieldsResponses.notes = notes;
-  if (russia) {
-    bookingFieldsResponses.messenger = messenger;
-    bookingFieldsResponses.contact = contact;
-  }
 
   try {
     const result = await cal('/v2/bookings', {

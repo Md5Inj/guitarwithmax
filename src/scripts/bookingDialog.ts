@@ -409,8 +409,7 @@ function start(dialog: HTMLDialogElement) {
     const notes = String(data.get('notes') ?? '').trim();
     const messenger = String(data.get('messenger') ?? '').trim();
     const contact = String(data.get('contact') ?? '').trim();
-    const needsMessenger = bookingLang !== 'en';
-    if (!name || !email || !selectedStart || (needsMessenger && (!messenger || !contact))) {
+    if (!name || !email || !selectedStart || !messenger || !contact) {
       showError(copy.invalid);
       return;
     }
@@ -426,10 +425,11 @@ function start(dialog: HTMLDialogElement) {
           name,
           email,
           notes,
+          messenger,
+          contact,
           start: selectedStart,
           timeZone,
           lang: bookingLang,
-          ...(needsMessenger ? { messenger, contact } : {}),
         }),
       });
       const body = await response.json().catch(() => ({})) as { error?: string };

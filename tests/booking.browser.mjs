@@ -187,6 +187,12 @@ try {
   assert(layout.zone, 'timezone label missing');
   assert(layout.zoneCaret, 'timezone caret missing');
   assert(layout.zoomIcon === '/zoom-video.svg', `zoom icon is ${layout.zoomIcon}`);
+  const prepLink = await page.evaluate(`({
+    href: document.querySelector('.booking-prep a')?.getAttribute('href'),
+    text: document.querySelector('.booking-prep a')?.textContent?.trim(),
+  })`);
+  assert(prepLink.href === '/lesson-prep/', `prep link href is ${prepLink.href}`);
+  assert(prepLink.text === 'How to prepare for your Zoom lesson', `prep link text is ${prepLink.text}`);
   assert(!layout.fallback, 'Cal.com fallback link is still in the dialog');
   assert(!layout.closeOverlap, 'close button overlaps the 24h toggle');
   assert(layout.hours, '12h/24h toggle missing');
@@ -249,7 +255,7 @@ try {
     when: document.querySelector('[data-booking-when]')?.textContent,
   })`);
   assert(form.nameRequired && form.emailRequired, 'name and email must be required');
-  assert(!form.messengerField && !form.contactField, 'English booking must not ask for messenger fields');
+  assert(form.messengerField?.required && form.contactField?.required, 'English messenger fields must be required');
   assert(form.nameCursor === 'text', `input cursor is ${form.nameCursor}`);
   assert(form.confirmCursor === 'pointer', `confirm cursor is ${form.confirmCursor}`);
   assert(form.when, 'selected time missing on the form step');
@@ -274,6 +280,8 @@ try {
       };
       document.querySelector('[data-booking-form] input[name="name"]').value = 'Test Student';
       document.querySelector('[data-booking-form] input[name="email"]').value = 'student@example.com';
+      document.querySelector('[data-booking-form] select[name="messenger"]').value = 'Telegram';
+      document.querySelector('[data-booking-form] input[name="contact"]').value = '@student';
       document.querySelector('[data-booking-form]').requestSubmit();
     })();
   `);
