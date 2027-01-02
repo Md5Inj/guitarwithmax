@@ -164,8 +164,8 @@ const en = {
   },
 
   booking: {
-    host: 'Maksim Ramashka',
     title: 'Free lesson',
+    descriptionShort: 'To hold the lesson, the meeting will need to be confirmed. I’ll message you on the messenger you choose to confirm. Pick it and leave your username or phone. Zoom link after confirmation. Wishes go in Additional notes.',
     duration: '30 min',
     location: 'Zoom Video',
     timeZone: 'Timezone',
