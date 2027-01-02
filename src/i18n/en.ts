@@ -204,8 +204,8 @@ const en = {
     close: 'Close',
   },
   bookingConfirmation: {
-    title: 'Your trial lesson is booked',
-    description: 'Check your email for an invitation with the date, time, and lesson details.',
+    title: 'You sent a booking request',
+    description: 'Maxim will confirm your lesson. The Zoom link will be sent after confirmation.',
     contactTitle: 'Any questions? Send me a message.',
     backToHome: 'Back to home',
   },

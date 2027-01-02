@@ -288,7 +288,7 @@ try {
     console.error(await page.evaluate(`({ path: location.pathname, posted: window.__bookingPosted, start: document.querySelector('[data-booking-dialog]')?.dataset.selectedStart, name: document.querySelector('[name=name]')?.value, email: document.querySelector('[name=email]')?.value, error: document.querySelector('[data-booking-error]')?.textContent, valid: document.querySelector('[data-booking-form]')?.checkValidity?.() })`));
     throw error;
   }
-  assert(await page.evaluate('document.body.innerText.includes("trial lesson is booked")'), 'confirmation page missing');
+  assert(await page.evaluate('document.body.innerText.includes("You sent a booking request")'), 'confirmation page missing');
   await shot(page, 'booking_cal_confirmed.png');
 
   await goto(page, `${base}/ru/`, 390, 844, true);
