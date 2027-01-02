@@ -353,6 +353,7 @@ try {
   assert(!mobileSlots.host && !mobileSlots.dialogText.includes('Максим Ромашко'), 'Russian booking dialog still shows the host name');
   assert(mobileSlots.fullDisplay === 'none', `full event description is still shown on mobile: ${mobileSlots.fullDisplay}`);
   assert(mobileSlots.shortDisplay !== 'none' && mobileSlots.shortText.includes('мессенджер') && mobileSlots.shortText.includes('Zoom') && mobileSlots.shortText.includes('Дополнительные заметки'), `short mobile description missing: ${mobileSlots.shortText}`);
+  assert(mobileSlots.shortText.startsWith('Для того чтобы провести урок, нужно будет подтвердить встречу.'), `mobile description missing confirmation lead: ${mobileSlots.shortText}`);
   assert(mobileSlots.shortText.includes('напишу') && mobileSlots.shortText.includes('ник или телефон'), `compressed mobile description lost original meaning: ${mobileSlots.shortText}`);
   assert(!mobileSlots.dialogText.includes('Выберите его в форме ниже'), 'long Cal.com description is still visible on mobile');
   await shot(page, 'booking_cal_mobile_ru.png');
