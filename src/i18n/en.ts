@@ -165,7 +165,7 @@ const en = {
 
   booking: {
     title: 'Free lesson',
-    descriptionShort: 'Choose a messenger and leave a contact. The lesson is on Zoom.',
+    descriptionShort: 'I’ll message you on the messenger you choose to confirm. Pick it and leave your username or phone. Zoom link after confirmation. Wishes go in Additional notes.',
     duration: '30 min',
     location: 'Zoom Video',
     timeZone: 'Timezone',
