@@ -226,7 +226,9 @@ describe('booking API', () => {
   });
 
   it('maps a taken slot to 409', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ error: 'nope' }), { status: 400 })));
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+      error: { message: 'No available users found for this slot' },
+    }), { status: 400 })));
     const response = await createBooking(new Request('http://127.0.0.1:4321/api/booking', {
       method: 'POST',
       headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1:4321' },
@@ -240,5 +242,29 @@ describe('booking API', () => {
       }),
     }));
     expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({ error: 'taken' });
+  });
+
+  it('does not treat an undeliverable email as a taken slot', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({
+      statusCode: 400,
+      message: 'email_domain_cannot_receive_mail',
+      error: { message: 'This email address cannot receive mail. Please use a valid email.' },
+    }), { status: 400 })));
+    const response = await createBooking(new Request('http://127.0.0.1:4321/api/booking', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1:4321' },
+      body: JSON.stringify({
+        name: 'Test',
+        email: 'Test@test.com',
+        messenger: 'Telegram',
+        contact: 'test',
+        start: '2027-01-02T19:30:00.000Z',
+        timeZone: 'Europe/Minsk',
+        lang: 'en',
+      }),
+    }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'invalid' });
   });
 });

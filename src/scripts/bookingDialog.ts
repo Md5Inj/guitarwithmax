@@ -299,7 +299,10 @@ function start(dialog: HTMLDialogElement) {
   }
 
   function selectDay(day: string, picked = false) {
-    if (picked) emitAnalytics('booking-day', { locale: bookingLang });
+    if (picked) {
+      emitAnalytics('booking-day', { locale: bookingLang });
+      error.hidden = true;
+    }
     selectedDay = day;
     selectedStart = '';
     dialog.dataset.step = 'times';
@@ -334,12 +337,12 @@ function start(dialog: HTMLDialogElement) {
 
   function selectSlot(start: string) {
     emitAnalytics('booking-time', { locale: bookingLang });
+    error.hidden = true;
     selectedStart = start;
     dialog.dataset.selectedStart = start;
     dialog.dataset.step = 'form';
     timesPane.hidden = true;
     form.hidden = false;
-    error.hidden = true;
     const range = formatSlotRange(start, lang, timeZone, hourFormat);
     when.hidden = false;
     when.textContent = `${range.date}\n${range.time}`;
@@ -441,11 +444,11 @@ function start(dialog: HTMLDialogElement) {
         locale: bookingLang,
         reason: body.error === 'taken' || body.error === 'invalid' ? body.error : 'failed',
       });
-      showError(body.error === 'taken' ? copy.taken : body.error === 'invalid' ? copy.invalid : copy.failed);
       if (body.error === 'taken') {
         showTimes();
         void loadMonth();
       }
+      showError(body.error === 'taken' ? copy.taken : body.error === 'invalid' ? copy.invalid : copy.failed);
     } catch {
       emitAnalytics('booking-fail', { locale: bookingLang, reason: 'failed' });
       showError(copy.failed);
