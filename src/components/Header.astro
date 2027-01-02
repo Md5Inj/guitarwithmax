@@ -75,7 +75,9 @@ const links = [
           {reviewLabel}
         </a></li>}
       <li class="border-t border-line pt-4 pb-2">
-        <LanguageSwitcher lang={t.lang} slug={pathSuffix} localeSuffixes={localeSuffixes} class="w-full justify-center" />
+        <div class="flex justify-center">
+          <LanguageSwitcher lang={t.lang} slug={pathSuffix} localeSuffixes={localeSuffixes} />
+        </div>
       </li>
     </ul>
   </nav>
