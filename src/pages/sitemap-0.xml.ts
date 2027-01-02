@@ -12,6 +12,7 @@ export async function GET() {
   }
   pair('');
   for (const slug of legalSlugs) pair(slug + '/');
+  pair('lesson-prep/');
   if (site.blogEnabled) {
     const { results } = await db.prepare('SELECT en_slug, ru_slug FROM posts WHERE published=1 ORDER BY id DESC')
       .all<{ en_slug: string; ru_slug: string }>();

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import LessonPrep from '../components/LessonPrep.astro';
+import t from '../i18n/en';
+
+const { title, description } = t.lessonPrep;
+---
+<Base t={t} page={{ slug: 'lesson-prep', title, description }}>
+  <LessonPrep t={t} />
+</Base>

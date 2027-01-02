@@ -206,8 +206,23 @@ const en = {
   bookingConfirmation: {
     title: 'You sent a booking request',
     description: 'Maxim will confirm your lesson. The Zoom link will be sent after confirmation.',
+    prepLink: 'How to prepare for your Zoom lesson',
     contactTitle: 'Any questions? Send me a message.',
     backToHome: 'Back to home',
+  },
+  lessonPrep: {
+    title: 'Prepare for your online lesson',
+    description: 'Install Zoom, check your camera and microphone, and set up a quiet space before your guitar lesson.',
+    intro: 'A few minutes of setup help the lesson start on time and keep the focus on playing.',
+    zoomGuide: 'Zoom setup guide: install the app, check your camera and microphone',
+    checklistTitle: 'Before the lesson',
+    points: [
+      'Install the Zoom app on your phone or computer ahead of time.',
+      'Test your camera and microphone in Zoom before the lesson starts.',
+      'Find a quiet spot with good light and room to sit with your guitar.',
+      'Have your guitar ready and tuned.',
+      'Use headphones or speakers so you can hear me clearly.',
+    ],
   },
   blogContents: 'In this article',
   blog: {
