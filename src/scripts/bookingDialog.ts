@@ -1,3 +1,4 @@
+import { bookingSource, emitAnalytics } from '../lib/analytics';
 import {
   defaultHourFormat,
   formatSlotRange,
@@ -82,7 +83,7 @@ function start(dialog: HTMLDialogElement) {
     const link = (event.target as Element).closest?.('a[data-book-lesson]');
     if (!link) return;
     event.preventDefault();
-    open();
+    open(bookingSource((link as HTMLElement).dataset.bookSource));
   });
 
   dialog.querySelector('[data-booking-close]')?.addEventListener('click', close);
@@ -126,9 +127,10 @@ function start(dialog: HTMLDialogElement) {
   });
   form.addEventListener('submit', onSubmit);
 
-  function open() {
+  function open(source = 'other') {
     selectedDay = '';
     selectedStart = '';
+    emitAnalytics('booking-open', { source, locale: bookingLang });
     dialog.dataset.step = 'times';
     form.hidden = true;
     timesPane.hidden = false;
@@ -268,7 +270,7 @@ function start(dialog: HTMLDialogElement) {
       if (cell.key === today) mark.textContent = copy.today;
       else if (!cell.inMonth) mark.textContent = new Intl.DateTimeFormat(lang, { month: 'short', timeZone: 'UTC' }).format(new Date(`${cell.key}T00:00:00Z`));
       button.append(mark);
-      if (available) button.addEventListener('click', () => selectDay(cell.key));
+      if (available) button.addEventListener('click', () => selectDay(cell.key, true));
       return button;
     }));
   }
@@ -287,7 +289,7 @@ function start(dialog: HTMLDialogElement) {
       const date = document.createElement('strong');
       date.textContent = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', timeZone }).format(new Date(stamp));
       button.append(weekday, date);
-      button.addEventListener('click', () => selectDay(day));
+      button.addEventListener('click', () => selectDay(day, true));
       return button;
     }));
     const selected = dayStrip.querySelector<HTMLElement>('[aria-selected="true"]');
@@ -296,7 +298,8 @@ function start(dialog: HTMLDialogElement) {
     }
   }
 
-  function selectDay(day: string) {
+  function selectDay(day: string, picked = false) {
+    if (picked) emitAnalytics('booking-day', { locale: bookingLang });
     selectedDay = day;
     selectedStart = '';
     dialog.dataset.step = 'times';
@@ -330,6 +333,7 @@ function start(dialog: HTMLDialogElement) {
   }
 
   function selectSlot(start: string) {
+    emitAnalytics('booking-time', { locale: bookingLang });
     selectedStart = start;
     dialog.dataset.selectedStart = start;
     dialog.dataset.step = 'form';
@@ -419,15 +423,20 @@ function start(dialog: HTMLDialogElement) {
       });
       const body = await response.json().catch(() => ({})) as { error?: string };
       if (response.ok) {
-        document.dispatchEvent(new Event('lesson-booked'));
+        emitAnalytics('lesson-booked', { locale: bookingLang });
         return;
       }
+      emitAnalytics('booking-fail', {
+        locale: bookingLang,
+        reason: body.error === 'taken' || body.error === 'invalid' ? body.error : 'failed',
+      });
       showError(body.error === 'taken' ? copy.taken : body.error === 'invalid' ? copy.invalid : copy.failed);
       if (body.error === 'taken') {
         showTimes();
         void loadMonth();
       }
     } catch {
+      emitAnalytics('booking-fail', { locale: bookingLang, reason: 'failed' });
       showError(copy.failed);
     } finally {
       submit.disabled = false;

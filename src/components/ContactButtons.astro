@@ -7,8 +7,9 @@ interface Props {
   lang: string;
   class?: string;
   compact?: boolean;
+  source?: 'hero' | 'price' | 'sticky' | 'other';
 }
-const { book, lang, class: className, compact = false } = Astro.props;
+const { book, lang, class: className, compact = false, source = 'other' } = Astro.props;
 const bookingHref = freeLessonUrl(lang);
 ---
 <div class:list={['flex flex-wrap gap-3', className]}>
@@ -23,6 +24,7 @@ const bookingHref = freeLessonUrl(lang);
     target="_blank"
     rel="noopener"
     data-book-lesson
+    data-book-source={source}
   >
     <Icon name="calendar" />
     {book}
