@@ -25,10 +25,10 @@ const by: Dictionary = {
     items: ru.faq.items.filter((item) => item.id !== 'zoom-prep'),
   },
   bookingConfirmation: {
-    ...(({ prepLink: _prepLink, ...rest }) => rest)(ru.bookingConfirmation),
     title: 'Вы адправілі заявку на бронь',
     description:
       'Максім напіше вам у выбраны мессенджэр, каб пацвердзіць урок. Спасылка на Zoom зʼявіцца пасля пацверджання.',
+    prepLink: '',
     contactTitle: 'Ёсць пытанні? Напішыце мне',
     backToHome: 'На галоўную',
   },
