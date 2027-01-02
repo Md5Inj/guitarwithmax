@@ -3,6 +3,15 @@ import { isValidEmail } from '../lib/booking';
 
 const slotsVersion = '2024-09-04';
 const bookingsVersion = '2026-02-25';
+const eventTypesVersion = '2024-06-14';
+const bookingUsername = site.booking.free.split('/')[0] ?? '';
+const descriptionTtlMs = 5 * 60 * 1000;
+
+let descriptionCache: { expires: number; map: Map<number, string> } | null = null;
+
+export function clearBookingEventDescriptionCache() {
+  descriptionCache = null;
+}
 const day = /^\d{4}-\d{2}-\d{2}$/;
 const zone = /^[A-Za-z0-9_+\-/]{1,64}$/;
 const messengerChoices: Record<'en' | 'ru', Set<string>> = {
@@ -31,6 +40,44 @@ function json(data: unknown, status = 200) {
 
 function clip(value: unknown, max: number) {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
+}
+
+async function loadEventDescriptions() {
+  const now = Date.now();
+  if (descriptionCache && descriptionCache.expires > now) return descriptionCache.map;
+  if (!bookingUsername) return descriptionCache?.map ?? new Map<number, string>();
+
+  try {
+    const result = await cal(
+      `/v2/event-types?username=${encodeURIComponent(bookingUsername)}`,
+      { method: 'GET' },
+      eventTypesVersion,
+    );
+    if (!result.ok || !result.body || typeof result.body !== 'object') {
+      return descriptionCache?.map ?? new Map<number, string>();
+    }
+    const rows = (result.body as { data?: unknown }).data;
+    const map = new Map<number, string>();
+    if (Array.isArray(rows)) {
+      for (const row of rows) {
+        if (!row || typeof row !== 'object') continue;
+        const { id, description } = row as { id?: unknown; description?: unknown };
+        if (typeof id === 'number' && typeof description === 'string') {
+          const text = description.trim();
+          if (text) map.set(id, text);
+        }
+      }
+    }
+    descriptionCache = { expires: now + descriptionTtlMs, map };
+    return map;
+  } catch {
+    return descriptionCache?.map ?? new Map<number, string>();
+  }
+}
+
+export async function freeLessonEventDescription(lang: string) {
+  const { eventTypeId } = freeLessonBooking(lang);
+  return (await loadEventDescriptions()).get(eventTypeId) ?? '';
 }
 
 async function cal(path: string, init: RequestInit, version: string) {

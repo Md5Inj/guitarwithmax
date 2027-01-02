@@ -184,6 +184,8 @@ try {
     prevCursor: getComputedStyle(document.querySelector('[data-booking-prev]')).cursor,
   })`);
   assert(layout.host && layout.title === 'Free lesson', 'Cal.com-like event meta missing');
+  const eventDescription = await page.evaluate('document.querySelector(".booking-description")?.textContent?.trim() ?? ""');
+  assert(eventDescription.includes('messenger you prefer'), `booking event description missing: ${eventDescription.slice(0, 80)}`);
   assert(layout.zone, 'timezone label missing');
   assert(layout.zoneCaret, 'timezone caret missing');
   assert(layout.zoomIcon === '/zoom-video.svg', `zoom icon is ${layout.zoomIcon}`);
