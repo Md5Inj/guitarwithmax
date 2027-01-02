@@ -26,9 +26,9 @@ const messengerOptions = t.lang === 'en'
   <div class="booking-shell">
     <aside class="booking-meta">
       <div class="booking-avatar" aria-hidden="true">M</div>
-      <p class="booking-host">{b.host}</p>
       <h2 id="booking-title">{b.title}</h2>
       {eventDescription && <p class="booking-description">{eventDescription}</p>}
+      <p class="booking-description-short">{b.descriptionShort}</p>
       <p class="booking-when" data-booking-when hidden></p>
       <p class="booking-detail">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>

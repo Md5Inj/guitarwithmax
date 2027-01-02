@@ -89,14 +89,20 @@
   color: white;
   font-weight: 600;
 }
-.booking-host { margin-top: 12px; color: var(--color-muted); font-size: 0.92rem; }
-.booking-dialog h2 { margin-top: 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.03em; }
+.booking-dialog h2 { margin-top: 12px; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.03em; }
 .booking-description {
   margin-top: 10px;
   color: var(--color-muted);
   font-size: 0.92rem;
   line-height: 1.45;
   white-space: pre-line;
+}
+.booking-description-short {
+  display: none;
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
 }
 .booking-when, .booking-detail { margin-top: 10px; color: var(--color-muted); font-size: 0.95rem; }
 .booking-when, .booking-form-when { color: var(--color-ink); white-space: pre-line; }
@@ -384,7 +390,9 @@
   .booking-calendar { display: none; }
   .booking-daystrip-wrap { display: block; margin-bottom: 12px; }
   .booking-avatar { display: none; }
-  .booking-host { margin-top: 0; }
+  .booking-dialog h2 { margin-top: 0; }
+  .booking-description { display: none; }
+  .booking-description-short { display: block; }
   .booking-when, .booking-detail { margin-top: 8px; }
   .booking-times-body { min-height: 0; }
   .booking-slots { max-height: none; }

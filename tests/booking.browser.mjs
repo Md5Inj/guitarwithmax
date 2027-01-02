@@ -165,7 +165,7 @@ try {
   assert((fill.sideBottom ?? 0) - (fill.slotsBottom ?? 0) <= 28, `slots list leaves too much room below: ${(fill.sideBottom ?? 0) - (fill.slotsBottom ?? 0)}`);
 
   const layout = await page.evaluate(`({
-    host: document.querySelector('.booking-host')?.textContent,
+    host: document.querySelector('.booking-host')?.textContent ?? '',
     title: document.querySelector('#booking-title')?.textContent,
     zone: document.querySelector('[data-booking-zone-label]')?.textContent,
     zoneCaret: Boolean(document.querySelector('.booking-zone-caret')),
@@ -183,9 +183,12 @@ try {
     slotCursor: getComputedStyle(document.querySelector('[data-booking-slots] button')).cursor,
     prevCursor: getComputedStyle(document.querySelector('[data-booking-prev]')).cursor,
   })`);
-  assert(layout.host && layout.title === 'Free lesson', 'Cal.com-like event meta missing');
+  assert(!layout.host, `booking host name is still shown: ${layout.host}`);
+  assert(layout.title === 'Free lesson', 'Cal.com-like event meta missing');
   const eventDescription = await page.evaluate('document.querySelector(".booking-description")?.textContent?.trim() ?? ""');
   assert(eventDescription.includes('messenger you prefer'), `booking event description missing: ${eventDescription.slice(0, 80)}`);
+  const desktopShortHidden = await page.evaluate('getComputedStyle(document.querySelector(".booking-description-short")).display === "none"');
+  assert(desktopShortHidden, 'short mobile description is visible on desktop');
   assert(layout.zone, 'timezone label missing');
   assert(layout.zoneCaret, 'timezone caret missing');
   assert(layout.zoomIcon === '/zoom-video.svg', `zoom icon is ${layout.zoomIcon}`);
@@ -326,6 +329,8 @@ try {
     const selectedBox = selected?.getBoundingClientRect();
     const other = [...document.querySelectorAll('[data-booking-daystrip] button')].find((button) => button.getAttribute('aria-selected') !== 'true');
     const otherBox = other?.getBoundingClientRect();
+    const full = document.querySelector('.booking-description');
+    const short = document.querySelector('.booking-description-short');
     return {
       visible: Boolean(box && box.top >= 0 && box.bottom <= window.innerHeight && box.height > 0),
       pay: document.querySelector('.booking-pay')?.textContent ?? '',
@@ -334,12 +339,21 @@ try {
       selectedVisible: Boolean(selectedBox && selectedBox.top >= 0 && selectedBox.bottom <= window.innerHeight && selectedBox.height > 0),
       otherVisible: Boolean(otherBox && otherBox.top >= 0 && otherBox.bottom <= window.innerHeight && otherBox.height > 0),
       otherDay: other?.textContent ?? '',
+      host: document.querySelector('.booking-host')?.textContent ?? '',
+      dialogText: document.querySelector('[data-booking-dialog]')?.innerText ?? '',
+      fullDisplay: full ? getComputedStyle(full).display : 'missing',
+      shortDisplay: short ? getComputedStyle(short).display : 'missing',
+      shortText: short?.textContent?.trim() ?? '',
     };
   })()`);
   assert(mobileSlots.visible, `mobile free times are not on screen: top ${mobileSlots.top}`);
   assert(!mobileSlots.pay, `mobile payment note is still shown: ${mobileSlots.pay}`);
   assert(mobileSlots.selectedVisible && mobileSlots.selectedDay, `selected day is not visible: ${mobileSlots.selectedDay}`);
   assert(mobileSlots.otherVisible && mobileSlots.otherDay, `another day is not visible without scrolling: ${mobileSlots.otherDay}`);
+  assert(!mobileSlots.host && !mobileSlots.dialogText.includes('Максим Ромашко'), 'Russian booking dialog still shows the host name');
+  assert(mobileSlots.fullDisplay === 'none', `full event description is still shown on mobile: ${mobileSlots.fullDisplay}`);
+  assert(mobileSlots.shortDisplay !== 'none' && mobileSlots.shortText.includes('мессенджере') && mobileSlots.shortText.includes('Zoom'), `short mobile description missing: ${mobileSlots.shortText}`);
+  assert(!mobileSlots.dialogText.includes('Выберите его в форме ниже'), 'long Cal.com description is still visible on mobile');
   await shot(page, 'booking_cal_mobile_ru.png');
   await page.evaluate(`document.querySelector('[data-booking-daystrip] button:not([aria-selected="true"])')?.click()`);
   await waitFor(page, 'document.querySelectorAll("[data-booking-slots] button").length > 0');

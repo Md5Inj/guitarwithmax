@@ -165,8 +165,8 @@ const ru: Dictionary = {
   },
 
   booking: {
-    host: 'Максим Ромашко',
     title: 'Бесплатный урок',
+    descriptionShort: 'Подтвержу встречу в мессенджере. Урок в Zoom. Пожелания — в «Дополнительные заметки».',
     duration: '30 мин',
     location: 'Zoom Video',
     timeZone: 'Часовой пояс',
