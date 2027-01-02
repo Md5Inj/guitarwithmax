@@ -166,7 +166,7 @@ const ru: Dictionary = {
 
   booking: {
     title: 'Бесплатный урок',
-    descriptionShort: 'Подтвержу встречу в мессенджере. Урок в Zoom. Пожелания — в «Дополнительные заметки».',
+    descriptionShort: 'Выберите мессенджер и оставьте контакт. Урок в Zoom.',
     duration: '30 мин',
     location: 'Zoom Video',
     timeZone: 'Часовой пояс',
