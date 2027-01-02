@@ -1,0 +1,32 @@
+---
+import type { Dictionary } from '../i18n/en';
+
+const ZOOM_GUIDE_URL =
+  'https://support.zoom.com/hc/ru/article?id=zm_kb&sysparm_article=KB0082286';
+
+interface Props {
+  t: Dictionary;
+}
+const { t } = Astro.props;
+const { title, intro, zoomGuide, checklistTitle, points } = t.lessonPrep;
+const link = 'text-sky underline underline-offset-4 decoration-sky/60 hover:text-ink';
+---
+<main class="wrap py-16 lg:py-24">
+  <div class="max-w-[70ch]">
+    <h1 class="text-[clamp(2.2rem,4.5vw,4rem)]">{title}</h1>
+    <p class="mt-5 text-muted">{intro}</p>
+    <section class="mt-11">
+      <h2 class="text-[1.5rem] leading-[1.25] font-normal tracking-[-0.02em]">{checklistTitle}</h2>
+      <ul class="mt-4 grid gap-3 pl-5 list-disc marker:text-sky text-muted">
+        <li>
+          <a class={link} href={ZOOM_GUIDE_URL} target="_blank" rel="noopener noreferrer">
+            {zoomGuide}
+          </a>
+        </li>
+        {points.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</main>
