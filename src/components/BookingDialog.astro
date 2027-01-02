@@ -67,6 +67,7 @@ const messengerOptions = t.lang === 'en'
     </section>
 
     <section class="booking-side">
+      <p class="booking-error" data-booking-error hidden></p>
       <div data-booking-times-pane>
         <button type="button" class="booking-problem" data-problem-open>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><circle cx="12" cy="16.2" r="0.7" fill="currentColor" stroke="none"></circle></svg>
@@ -124,7 +125,6 @@ const messengerOptions = t.lang === 'en'
           <span>{b.notes}</span>
           <textarea name="notes" maxlength="500" placeholder={b.notesPlaceholder}></textarea>
         </label>
-        <p class="booking-error" data-booking-error hidden></p>
         <div class="booking-actions">
           <button type="button" class="booking-back" data-booking-back>{b.back}</button>
           <button type="submit" class="booking-confirm">

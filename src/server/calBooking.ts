@@ -42,6 +42,25 @@ function clip(value: unknown, max: number) {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
 }
 
+function calErrorText(body: unknown) {
+  if (!body || typeof body !== 'object') return '';
+  const row = body as Record<string, unknown>;
+  const nested = row.error && typeof row.error === 'object' ? row.error as Record<string, unknown> : null;
+  return [row.message, typeof row.error === 'string' ? row.error : '', nested?.message, nested?.code, nested?.error]
+    .filter((value) => typeof value === 'string' && value)
+    .join(' ')
+    .toLowerCase();
+}
+
+function bookingCreateFailure(status: number, body: unknown) {
+  const text = calErrorText(body);
+  const taken = status === 409
+    || /already (has|booked)|conflict|no available|not available|unavailable|cannot be booked|in the past|minimum booking|booking notice/.test(text);
+  if (taken) return json({ error: 'taken' }, 409);
+  if (status === 400) return json({ error: 'invalid' }, 400);
+  return json({ error: 'unavailable' }, 502);
+}
+
 async function loadEventDescriptions() {
   const now = Date.now();
   if (descriptionCache && descriptionCache.expires > now) return descriptionCache.map;
@@ -161,8 +180,7 @@ export async function createBooking(request: Request) {
       }),
     }, bookingsVersion);
     if (result.ok) return json({ ok: true });
-    if (result.status === 400 || result.status === 409) return json({ error: 'taken' }, 409);
-    return json({ error: 'unavailable' }, 502);
+    return bookingCreateFailure(result.status, result.body);
   } catch {
     return json({ error: 'unavailable' }, 502);
   }

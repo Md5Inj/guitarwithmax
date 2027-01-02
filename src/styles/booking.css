@@ -345,6 +345,7 @@
 .booking-form textarea { min-height: 96px; resize: vertical; }
 .booking-form select { cursor: pointer; }
 .booking-error { color: #f0a8a8; }
+.booking-error[hidden] { display: none; }
 .booking-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .booking-back, .booking-confirm {
   min-height: 40px;
