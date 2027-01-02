@@ -8,12 +8,12 @@ import type { BlogView } from '../lib/blog-view';
 
 type Props = BlogView;
 const {
-  t, lang, article, post, category, count, title, description, slug, alternateSlug,
+  t, lang, article, post, category, count, title, description, slug, alternateSlug, localeSuffixes,
   root, crumbs, jsonLd, publishedLabel, headings, rendered, sections, noun,
   backHref, categoryHref, items, pagination,
 } = Astro.props;
 ---
-<Base t={t} page={{ slug, alternateSlug, title, description }}>
+<Base t={t} page={{ slug, alternateSlug, localeSuffixes, title, description }}>
   <script slot="head" is:inline type="application/ld+json" set:html={jsonLd} />
   <main class={post ? 'wrap article-layout' : 'wrap magazine'}>
     <nav class="crumbs" aria-label={t.blog.breadcrumbs}>
