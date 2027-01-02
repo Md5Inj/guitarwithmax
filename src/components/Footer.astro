@@ -3,13 +3,17 @@ import type { Dictionary } from '../i18n/en';
 import { site } from '../config/site';
 import { legal, legalSlugs } from '../i18n/legal';
 import type { MessengerLink } from '../lib/contacts';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { normalizePathSuffix, type LocaleSuffixes } from '../lib/locale-switch';
 
 interface Props {
   t: Dictionary;
   slug?: string;
+  localeSuffixes?: LocaleSuffixes;
   contacts: MessengerLink[];
 }
-const { t, slug = '', contacts } = Astro.props;
+const { t, slug = '', localeSuffixes, contacts } = Astro.props;
+const pathSuffix = normalizePathSuffix(slug);
 const n = t.nav;
 const menu = [
   ['#about', n.about],
@@ -50,7 +54,7 @@ const heading = 'text-[0.95rem] font-medium text-ink mb-1 xl:mb-[14px]';
     </div>
     <div class="flex flex-wrap items-center justify-between gap-x-3 mt-5 xl:mt-12 pt-4 md:pt-6 border-t border-line text-[0.9rem]">
       <span>© 2026 {site.brand}, {site.owner}</span>
-      <a class={link} href={t.alternate.path + slug} hreflang={t.alternate.lang} lang={t.alternate.lang}>{t.alternate.long}</a>
+      <LanguageSwitcher lang={t.lang} slug={pathSuffix} localeSuffixes={localeSuffixes} />
     </div>
   </div>
 </footer>

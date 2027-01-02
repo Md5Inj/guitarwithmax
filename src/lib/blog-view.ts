@@ -36,6 +36,13 @@ export function getBlogView(lang: Lang, data: BlogData) {
   const description = (post?.description ?? blog.indexDescription) + suffix;
   const slug = article ? 'blog/' + article.slugs[copy] : listSlug(current);
   const alternateSlug = article ? 'blog/' + article.slugs[copy === 'ru' ? 'en' : 'ru'] : slug;
+  const localeSuffixes = article
+    ? {
+        en: 'blog/' + article.slugs.en,
+        ru: 'blog/' + article.slugs.ru,
+        by: 'blog/' + article.slugs.ru,
+      }
+    : undefined;
   const root = t.path + 'blog/';
   const categoryQuery = (value: string) => '?' + new URLSearchParams({ category: value });
   const categoryUrl = (value: string) => root + categoryQuery(value);
@@ -86,6 +93,7 @@ export function getBlogView(lang: Lang, data: BlogData) {
     description,
     slug,
     alternateSlug,
+    localeSuffixes,
     root,
     crumbs,
     jsonLd: JSON.stringify(graph).replaceAll('<', '\\u003c'),

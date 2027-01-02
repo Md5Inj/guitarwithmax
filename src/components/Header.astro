@@ -2,12 +2,16 @@
 import { reviewEnabled } from '../server/reviewEnabled';
 import type { Dictionary } from '../i18n/en';
 import { site } from '../config/site';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { normalizePathSuffix, type LocaleSuffixes } from '../lib/locale-switch';
 
 interface Props {
   t: Dictionary;
   slug?: string;
+  localeSuffixes?: LocaleSuffixes;
 }
-const { t, slug = '' } = Astro.props;
+const { t, slug = '', localeSuffixes } = Astro.props;
+const pathSuffix = normalizePathSuffix(slug);
 const n = t.nav;
 // On the home page the header is see-through while it lies over the first photo.
 const home = !slug;
@@ -46,12 +50,7 @@ const links = [
           {reviewLabel}
         </a>}
       </div>
-      <a
-        class="relative inline-flex items-center justify-center min-w-9 h-7 px-2 pt-[1.5px] rounded-md bg-ink/10 text-[0.8rem] font-medium tracking-[0.02em] text-ink no-underline transition duration-200 hover:bg-stage active:bg-stage hover:-translate-y-px active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none after:content-[''] after:absolute after:-inset-x-1 after:-inset-y-2"
-        href={t.alternate.path + slug}
-        hreflang={t.alternate.lang}
-        lang={t.alternate.lang}
-      >{t.alternate.short}</a>
+      <LanguageSwitcher lang={t.lang} slug={pathSuffix} localeSuffixes={localeSuffixes} />
       <button
         type="button"
         class="xl:hidden relative flex-none size-11 -mr-[11px] cursor-pointer before:content-[''] before:absolute before:left-[11px] before:top-[17px] before:w-[22px] before:h-[2px] before:rounded-full before:bg-ink before:transition-transform before:duration-200 after:content-[''] after:absolute after:left-[11px] after:top-[25px] after:w-[22px] after:h-[2px] after:rounded-full after:bg-ink after:transition-transform after:duration-200 aria-expanded:before:translate-y-[4px] aria-expanded:before:rotate-45 aria-expanded:after:-translate-y-[4px] aria-expanded:after:-rotate-45 motion-reduce:before:transition-none motion-reduce:after:transition-none"
@@ -75,6 +74,9 @@ const links = [
           </svg>
           {reviewLabel}
         </a></li>}
+      <li class="border-t border-line pt-4 pb-2">
+        <LanguageSwitcher lang={t.lang} slug={pathSuffix} localeSuffixes={localeSuffixes} class="w-full justify-center" />
+      </li>
     </ul>
   </nav>
 </header>

@@ -6,13 +6,21 @@ import BookingDialog from '../components/BookingDialog.astro';
 import ProblemReport from '../components/ProblemReport.astro';
 import type { Dictionary } from '../i18n/en';
 import { copyLang, site } from '../config/site';
+import type { LocaleSuffixes } from '../lib/locale-switch';
 import latinFont from '../assets/fonts/onest-latin.woff2?url';
 import cyrillicFont from '../assets/fonts/onest-cyrillic.woff2?url';
 import '../styles/global.css';
 
 interface Props {
   t: Dictionary;
-  page?: { noindex?: boolean; slug: string; alternateSlug?: string; title: string; description: string };
+  page?: {
+    noindex?: boolean;
+    slug: string;
+    alternateSlug?: string;
+    localeSuffixes?: LocaleSuffixes;
+    title: string;
+    description: string;
+  };
   description?: string;
 }
 const { t, page, description: descriptionProp } = Astro.props;
@@ -99,9 +107,9 @@ const jsonLd = {
 <slot name="head" />
 </head>
 <body>
-<Header t={t} slug={alternate} />
+<Header t={t} slug={alternate} localeSuffixes={page?.localeSuffixes} />
 <slot />
-<Footer t={t} slug={alternate} contacts={Astro.locals.footerContacts} />
+<Footer t={t} slug={alternate} localeSuffixes={page?.localeSuffixes} contacts={Astro.locals.footerContacts} />
 {!page && <BookingDialog t={t} />}
 {!page && <ProblemReport t={t} />}
 <Analytics />
