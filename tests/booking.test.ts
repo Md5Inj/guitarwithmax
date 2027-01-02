@@ -128,6 +128,8 @@ describe('booking API', () => {
         name: 'Ann',
         email: 'Ann@Example.com',
         notes: 'Blues',
+        messenger: 'Telegram',
+        contact: '@ann',
         start: '2026-12-28T06:00:00.000Z',
         timeZone: 'Europe/Minsk',
       }),
@@ -140,7 +142,7 @@ describe('booking API', () => {
     expect(JSON.parse(String(request[1].body))).toMatchObject({
       eventTypeId: 8272608,
       attendee: { name: 'Ann', email: 'ann@example.com', timeZone: 'Europe/Minsk' },
-      bookingFieldsResponses: { notes: 'Blues' },
+      bookingFieldsResponses: { notes: 'Blues', messenger: 'Telegram', contact: '@ann' },
     });
   });
 
@@ -153,6 +155,9 @@ describe('booking API', () => {
       body: JSON.stringify({
         name: 'Ann',
         email: 'ann@example.com',
+        notes: 'Блюз',
+        messenger: 'Telegram',
+        contact: '@ann',
         start: '2026-12-28T06:00:00.000Z',
         timeZone: 'Europe/Moscow',
         lang: 'ru',
@@ -163,7 +168,40 @@ describe('booking API', () => {
     expect(JSON.parse(String(request[1].body))).toMatchObject({
       eventTypeId: 8476305,
       attendee: { name: 'Ann', email: 'ann@example.com', timeZone: 'Europe/Moscow' },
+      bookingFieldsResponses: { notes: 'Блюз', messenger: 'Telegram', contact: '@ann' },
     });
+  });
+
+  it('rejects bookings without messenger fields', async () => {
+    const response = await createBooking(new Request('http://127.0.0.1:4321/api/booking', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1:4321' },
+      body: JSON.stringify({
+        name: 'Ann',
+        email: 'ann@example.com',
+        start: '2026-12-28T06:00:00.000Z',
+        timeZone: 'Europe/Moscow',
+        lang: 'ru',
+      }),
+    }));
+    expect(response.status).toBe(400);
+  });
+
+  it('rejects English bookings with Russia-only messenger options', async () => {
+    const response = await createBooking(new Request('http://127.0.0.1:4321/api/booking', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1:4321' },
+      body: JSON.stringify({
+        name: 'Ann',
+        email: 'ann@example.com',
+        messenger: 'MAX',
+        contact: '@ann',
+        start: '2026-12-28T06:00:00.000Z',
+        timeZone: 'Europe/London',
+        lang: 'en',
+      }),
+    }));
+    expect(response.status).toBe(400);
   });
 
   it('maps a taken slot to 409', async () => {
@@ -171,7 +209,14 @@ describe('booking API', () => {
     const response = await createBooking(new Request('http://127.0.0.1:4321/api/booking', {
       method: 'POST',
       headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1:4321' },
-      body: JSON.stringify({ name: 'Ann', email: 'ann@example.com', start: '2026-12-28T06:00:00Z', timeZone: 'Europe/Minsk' }),
+      body: JSON.stringify({
+        name: 'Ann',
+        email: 'ann@example.com',
+        messenger: 'Telegram',
+        contact: '@ann',
+        start: '2026-12-28T06:00:00Z',
+        timeZone: 'Europe/Minsk',
+      }),
     }));
     expect(response.status).toBe(409);
   });

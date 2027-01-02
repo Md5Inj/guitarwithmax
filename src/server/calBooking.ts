@@ -5,6 +5,15 @@ const slotsVersion = '2024-09-04';
 const bookingsVersion = '2026-02-25';
 const day = /^\d{4}-\d{2}-\d{2}$/;
 const zone = /^[A-Za-z0-9_+\-/]{1,64}$/;
+const messengerChoices: Record<'en' | 'ru', Set<string>> = {
+  en: new Set(['Telegram', 'WhatsApp', 'Instagram', 'VK', 'Other']),
+  ru: new Set(['Telegram', 'WhatsApp', 'Instagram', 'MAX', 'VK', 'Другое']),
+};
+
+function validMessenger(lang: string, messenger: string) {
+  const choices = lang === 'ru' || lang === 'by' ? messengerChoices.ru : messengerChoices.en;
+  return choices.has(messenger);
+}
 
 export function sameOrigin(request: Request) {
   const origin = request.headers.get('origin');
@@ -71,13 +80,28 @@ export async function createBooking(request: Request) {
   const name = clip(payload.name, 80);
   const mail = clip(payload.email, 120).toLowerCase();
   const notes = clip(payload.notes, 500);
+  const messenger = clip(payload.messenger, 40);
+  const contact = clip(payload.contact, 120);
   const timeZone = clip(payload.timeZone, 64);
   const startRaw = clip(payload.start, 40);
   const lang = clip(payload.lang, 8);
   const start = new Date(startRaw);
-  if (!name || !isValidEmail(mail) || !zone.test(timeZone) || Number.isNaN(start.getTime())) {
+  if (
+    !name
+    || !isValidEmail(mail)
+    || !zone.test(timeZone)
+    || Number.isNaN(start.getTime())
+    || !validMessenger(lang, messenger)
+    || !contact
+  ) {
     return json({ error: 'invalid' }, 400);
   }
+
+  const bookingFieldsResponses: Record<string, string> = {
+    messenger,
+    contact,
+  };
+  if (notes) bookingFieldsResponses.notes = notes;
 
   try {
     const result = await cal('/v2/bookings', {
@@ -86,7 +110,7 @@ export async function createBooking(request: Request) {
         eventTypeId: freeLessonBooking(lang).eventTypeId,
         start: start.toISOString(),
         attendee: { name, email: mail, timeZone },
-        ...(notes ? { bookingFieldsResponses: { notes } } : {}),
+        ...(Object.keys(bookingFieldsResponses).length ? { bookingFieldsResponses } : {}),
       }),
     }, bookingsVersion);
     if (result.ok) return json({ ok: true });

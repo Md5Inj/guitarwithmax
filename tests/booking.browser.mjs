@@ -187,6 +187,12 @@ try {
   assert(layout.zone, 'timezone label missing');
   assert(layout.zoneCaret, 'timezone caret missing');
   assert(layout.zoomIcon === '/zoom-video.svg', `zoom icon is ${layout.zoomIcon}`);
+  const prepLink = await page.evaluate(`({
+    href: document.querySelector('.booking-prep a')?.getAttribute('href'),
+    text: document.querySelector('.booking-prep a')?.textContent?.trim(),
+  })`);
+  assert(prepLink.href === '/lesson-prep/', `prep link href is ${prepLink.href}`);
+  assert(prepLink.text === 'How to prepare for your Zoom lesson', `prep link text is ${prepLink.text}`);
   assert(!layout.fallback, 'Cal.com fallback link is still in the dialog');
   assert(!layout.closeOverlap, 'close button overlaps the 24h toggle');
   assert(layout.hours, '12h/24h toggle missing');
@@ -242,11 +248,14 @@ try {
   const form = await page.evaluate(`({
     nameRequired: document.querySelector('[data-booking-form] input[name="name"]').required,
     emailRequired: document.querySelector('[data-booking-form] input[name="email"]').required,
+    messengerField: document.querySelector('[data-booking-form] select[name="messenger"]'),
+    contactField: document.querySelector('[data-booking-form] input[name="contact"]'),
     nameCursor: getComputedStyle(document.querySelector('[data-booking-form] input[name="name"]')).cursor,
     confirmCursor: getComputedStyle(document.querySelector('.booking-confirm')).cursor,
     when: document.querySelector('[data-booking-when]')?.textContent,
   })`);
   assert(form.nameRequired && form.emailRequired, 'name and email must be required');
+  assert(form.messengerField?.required && form.contactField?.required, 'English messenger fields must be required');
   assert(form.nameCursor === 'text', `input cursor is ${form.nameCursor}`);
   assert(form.confirmCursor === 'pointer', `confirm cursor is ${form.confirmCursor}`);
   assert(form.when, 'selected time missing on the form step');
@@ -271,6 +280,8 @@ try {
       };
       document.querySelector('[data-booking-form] input[name="name"]').value = 'Test Student';
       document.querySelector('[data-booking-form] input[name="email"]').value = 'student@example.com';
+      document.querySelector('[data-booking-form] select[name="messenger"]').value = 'Telegram';
+      document.querySelector('[data-booking-form] input[name="contact"]').value = '@student';
       document.querySelector('[data-booking-form]').requestSubmit();
     })();
   `);
@@ -341,14 +352,23 @@ try {
   const mobileForm = await page.evaluate(`(() => {
     const when = document.querySelector('[data-booking-form-when]');
     const box = when?.getBoundingClientRect();
+    const messenger = document.querySelector('[data-booking-form] select[name="messenger"]');
+    const contact = document.querySelector('[data-booking-form] input[name="contact"]');
     return {
       text: when?.textContent ?? '',
       visible: Boolean(box && box.top >= 0 && box.bottom <= window.innerHeight && box.height > 0),
       pay: [...document.querySelectorAll('.booking-pay')].some((node) => node.getBoundingClientRect().height > 0),
+      messengerRequired: messenger?.required ?? false,
+      contactRequired: contact?.required ?? false,
+      messengerLabel: messenger?.closest('label')?.querySelector('span')?.textContent ?? '',
+      contactPlaceholder: contact?.placeholder ?? '',
     };
   })()`);
   assert(mobileForm.text && mobileForm.visible, `selected time missing on the mobile form: ${mobileForm.text}`);
   assert(!mobileForm.pay, 'payment note is still shown on the mobile form');
+  assert(mobileForm.messengerRequired && mobileForm.contactRequired, 'Russian messenger fields must be required');
+  assert(mobileForm.messengerLabel.includes('подтвердил'), `Russian messenger label is ${mobileForm.messengerLabel}`);
+  assert(mobileForm.contactPlaceholder === '@username или +7...', `Russian contact placeholder is ${mobileForm.contactPlaceholder}`);
   await shot(page, 'booking_cal_mobile_ru_form.png');
 
   console.log('booking browser tests passed');

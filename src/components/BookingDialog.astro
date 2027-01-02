@@ -6,6 +6,11 @@ interface Props {
 }
 const { t } = Astro.props;
 const b = t.booking;
+const messengerOptions = t.lang === 'en'
+  ? (['Telegram', 'WhatsApp', 'Instagram', 'VK', 'Other'] as const)
+  : (['Telegram', 'WhatsApp', 'Instagram', 'MAX', 'VK', 'Другое'] as const);
+const prepHref = `${t.path}lesson-prep/`;
+const prepLink = t.bookingConfirmation.prepLink;
 ---
 <dialog
   class="booking-dialog"
@@ -31,6 +36,9 @@ const b = t.booking;
       <p class="booking-detail">
         <img src="/zoom-video.svg" alt="" width="16" height="16">
         {b.location}
+      </p>
+      <p class="booking-prep">
+        <a href={prepHref}>{prepLink}</a>
       </p>
       <div class="booking-zone">
         <button type="button" class="booking-zone-btn" data-booking-zone-btn aria-haspopup="dialog" aria-expanded="false" aria-label={b.timeZone}>
@@ -102,6 +110,17 @@ const b = t.booking;
         <label>
           <span>{b.email} *</span>
           <input name="email" type="email" autocomplete="email" required maxlength="120">
+        </label>
+        <label>
+          <span>{b.messenger} *</span>
+          <select name="messenger" required>
+            <option value="" disabled selected hidden></option>
+            {messengerOptions.map((option) => <option value={option}>{option}</option>)}
+          </select>
+        </label>
+        <label>
+          <span>{b.contact} *</span>
+          <input name="contact" autocomplete="off" required maxlength="120" placeholder={b.contactPlaceholder}>
         </label>
         <label>
           <span>{b.notes}</span>
@@ -219,6 +238,9 @@ const b = t.booking;
   .booking-form-when { font-weight: 600; }
   .booking-detail { display: flex; align-items: center; gap: 8px; }
   .booking-detail svg, .booking-detail img { width: 16px; height: 16px; flex: none; opacity: 0.9; }
+  .booking-prep { margin-top: 10px; font-size: 0.92rem; line-height: 1.4; }
+  .booking-prep a { color: #94caff; text-decoration: underline; text-underline-offset: 3px; }
+  .booking-prep a:hover { color: var(--color-ink); }
   .booking-zone { position: relative; margin-top: 12px; }
   .booking-zone-btn, .booking-zone-list button, .booking-monthbar button, .booking-hours button, .booking-slots button, .booking-back, .booking-confirm, .booking-days button:not(:disabled) {
     cursor: pointer;
@@ -262,7 +284,7 @@ const b = t.booking;
     border-bottom: 1px solid var(--color-line);
   }
   .booking-zone-search svg { flex: none; opacity: 0.7; }
-  .booking-zone-panel input, .booking-form input, .booking-form textarea {
+  .booking-zone-panel input, .booking-form input, .booking-form textarea, .booking-form select {
     cursor: text;
   }
   .booking-zone-panel input {
@@ -447,7 +469,7 @@ const b = t.booking;
   .booking-form { display: grid; gap: 14px; }
   .booking-form[hidden], .booking-when[hidden], .booking-zone-panel[hidden], .booking-slots[hidden], .booking-loader[hidden] { display: none; }
   .booking-form label { display: grid; gap: 6px; font-size: 0.92rem; }
-  .booking-form input, .booking-form textarea {
+  .booking-form input, .booking-form textarea, .booking-form select {
     width: 100%;
     border: 1px solid var(--color-line);
     border-radius: 10px;
@@ -456,6 +478,7 @@ const b = t.booking;
     padding: 10px 12px;
   }
   .booking-form textarea { min-height: 96px; resize: vertical; }
+  .booking-form select { cursor: pointer; }
   .booking-error { color: #f0a8a8; }
   .booking-actions { display: flex; justify-content: flex-end; gap: 8px; }
   .booking-back, .booking-confirm {

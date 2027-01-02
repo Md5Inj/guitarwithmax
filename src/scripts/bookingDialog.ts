@@ -407,7 +407,9 @@ function start(dialog: HTMLDialogElement) {
     const name = String(data.get('name') ?? '').trim();
     const email = String(data.get('email') ?? '').trim();
     const notes = String(data.get('notes') ?? '').trim();
-    if (!name || !email || !selectedStart) {
+    const messenger = String(data.get('messenger') ?? '').trim();
+    const contact = String(data.get('contact') ?? '').trim();
+    if (!name || !email || !selectedStart || !messenger || !contact) {
       showError(copy.invalid);
       return;
     }
@@ -419,7 +421,16 @@ function start(dialog: HTMLDialogElement) {
       const response = await fetch('/api/booking', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name, email, notes, start: selectedStart, timeZone, lang: bookingLang }),
+        body: JSON.stringify({
+          name,
+          email,
+          notes,
+          messenger,
+          contact,
+          start: selectedStart,
+          timeZone,
+          lang: bookingLang,
+        }),
       });
       const body = await response.json().catch(() => ({})) as { error?: string };
       if (response.ok) {

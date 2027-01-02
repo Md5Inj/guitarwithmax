@@ -174,6 +174,9 @@ const en = {
     changeDay: 'Choose another day',
     name: 'Your name',
     email: 'Email address',
+    messenger: 'Where should I message you to confirm the booking?',
+    contact: 'Your contact for confirmation (username or phone number)',
+    contactPlaceholder: '@username or +1...',
     notes: 'Additional notes',
     notesPlaceholder: 'Please share anything that will help prepare for the lesson.',
     confirm: 'Confirm',
@@ -181,7 +184,7 @@ const en = {
     close: 'Close',
     submitting: 'Booking…',
     taken: 'That time is no longer free. Please pick another.',
-    invalid: 'Enter your name and email.',
+    invalid: 'Enter your name, email, and contact for confirmation.',
     failed: 'Could not book this time. Try again.',
     problemLink: 'Something not working?',
   },
@@ -214,6 +217,9 @@ const en = {
     title: 'Prepare for your online lesson',
     description: 'Install Zoom, check your camera and microphone, and set up a quiet space before your guitar lesson.',
     intro: 'A few minutes of setup help the lesson start on time and keep the focus on playing.',
+    equipmentTitle: 'What do you need for an online lesson?',
+    equipmentText:
+      'A guitar, a phone or laptop with a camera, and a stable internet connection. Position the camera so both hands are visible. Headphones are more comfortable but optional.',
     zoomGuide: 'Zoom setup guide: install the app, check your camera and microphone',
     checklistTitle: 'Before the lesson',
     points: [
