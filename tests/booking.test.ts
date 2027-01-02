@@ -11,9 +11,15 @@ import {
   visibleRange,
 } from '../src/lib/booking';
 import { freeLessonBooking, freeLessonUrl } from '../src/config/site';
-import { createBooking, listBookingSlots } from '../src/server/calBooking';
+import {
+  clearBookingEventDescriptionCache,
+  createBooking,
+  freeLessonEventDescription,
+  listBookingSlots,
+} from '../src/server/calBooking';
 
 afterEach(() => {
+  clearBookingEventDescriptionCache();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -74,6 +80,21 @@ describe('booking helpers', () => {
 });
 
 describe('booking API', () => {
+  it('loads free-lesson event descriptions from Cal.com', async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({
+      data: [
+        { id: 8272608, description: 'English event description' },
+        { id: 8476305, description: 'Russian event description' },
+      ],
+    }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    expect(await freeLessonEventDescription('en')).toBe('English event description');
+    expect(await freeLessonEventDescription('ru')).toBe('Russian event description');
+    expect(await freeLessonEventDescription('by')).toBe('Russian event description');
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(String((fetchMock.mock.calls[0] as unknown as [string])[0])).toContain('event-types?username=maxim-romashko-ud3tnl');
+  });
+
   it('rejects invalid slot queries', async () => {
     const response = await listBookingSlots(new Request('http://127.0.0.1:4321/api/booking/slots?start=nope&end=2026-12-31&timeZone=Europe/Minsk'));
     expect(response.status).toBe(400);

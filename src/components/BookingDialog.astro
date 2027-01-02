@@ -1,11 +1,13 @@
 ---
 import type { Dictionary } from '../i18n/en';
+import { freeLessonEventDescription } from '../server/calBooking';
 
 interface Props {
   t: Dictionary;
 }
 const { t } = Astro.props;
 const b = t.booking;
+const eventDescription = await freeLessonEventDescription(t.lang);
 const messengerOptions = t.lang === 'en'
   ? (['Telegram', 'WhatsApp', 'Instagram', 'VK', 'Other'] as const)
   : (['Telegram', 'WhatsApp', 'Instagram', 'MAX', 'VK', 'Другое'] as const);
@@ -28,6 +30,7 @@ const prepLink = t.bookingConfirmation.prepLink;
       <div class="booking-avatar" aria-hidden="true">M</div>
       <p class="booking-host">{b.host}</p>
       <h2 id="booking-title">{b.title}</h2>
+      {eventDescription && <p class="booking-description">{eventDescription}</p>}
       <p class="booking-when" data-booking-when hidden></p>
       <p class="booking-detail">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
@@ -233,6 +236,13 @@ const prepLink = t.bookingConfirmation.prepLink;
   }
   .booking-host { margin-top: 12px; color: var(--color-muted); font-size: 0.92rem; }
   .booking-dialog h2 { margin-top: 4px; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.03em; }
+  .booking-description {
+    margin-top: 10px;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    white-space: pre-line;
+  }
   .booking-when, .booking-detail { margin-top: 10px; color: var(--color-muted); font-size: 0.95rem; }
   .booking-when, .booking-form-when { color: var(--color-ink); white-space: pre-line; }
   .booking-form-when { font-weight: 600; }
