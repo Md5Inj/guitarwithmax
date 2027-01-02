@@ -148,6 +148,12 @@ const en = {
       },
       { q: 'How quickly will I make progress?', a: 'It depends on how much you practise. With 15–20 minutes a day, most beginners play their first full song within a few weeks.' },
       { q: 'Do I need to read music?', a: 'No. We use chord charts and tabs.' },
+      {
+        id: 'zoom-prep',
+        q: 'How should I prepare for my Zoom lesson?',
+        a: 'Install Zoom ahead of time, check your camera and microphone, and set up a quiet space with good light.',
+        link: { href: '/lesson-prep/', label: 'How to prepare for your Zoom lesson' },
+      },
     ],
   },
 
@@ -221,6 +227,14 @@ const en = {
     equipmentText:
       'A guitar, a phone or laptop with a camera, and a stable internet connection. Position the camera so both hands are visible. Headphones are more comfortable but optional.',
     zoomGuide: 'Zoom setup guide: install the app, check your camera and microphone',
+    zoomAudioTitle: 'On your computer (Windows / macOS)',
+    zoomAudioSteps: [
+      'Open Zoom → click your profile picture → Settings → Audio.',
+      'Turn off automatic microphone volume adjustment (set the level manually if needed).',
+      'Under microphone modes, choose “Original Sound for Musicians”.',
+      'If available, enable “High-fidelity music mode” (disables some processing and increases the bitrate; works best over a wired connection with headphones).',
+      'During a call, click the arrow next to the microphone icon and make sure the mode is active.',
+    ],
     checklistTitle: 'Before the lesson',
     points: [
       'Install the Zoom app on your phone or computer ahead of time.',

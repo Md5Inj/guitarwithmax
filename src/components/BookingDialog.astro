@@ -11,8 +11,6 @@ const eventDescription = await freeLessonEventDescription(t.lang);
 const messengerOptions = t.lang === 'en'
   ? (['Telegram', 'WhatsApp', 'Instagram', 'VK', 'Other'] as const)
   : (['Telegram', 'WhatsApp', 'Instagram', 'MAX', 'VK', 'Другое'] as const);
-const prepHref = `${t.path}lesson-prep/`;
-const prepLink = t.bookingConfirmation.prepLink;
 ---
 <dialog
   class="booking-dialog"
@@ -39,9 +37,6 @@ const prepLink = t.bookingConfirmation.prepLink;
       <p class="booking-detail">
         <img src="/zoom-video.svg" alt="" width="16" height="16">
         {b.location}
-      </p>
-      <p class="booking-prep">
-        <a href={prepHref}>{prepLink}</a>
       </p>
       <div class="booking-zone">
         <button type="button" class="booking-zone-btn" data-booking-zone-btn aria-haspopup="dialog" aria-expanded="false" aria-label={b.timeZone}>

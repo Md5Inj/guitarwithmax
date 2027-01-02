@@ -7,6 +7,7 @@ import type { Dictionary } from '../i18n/en';
 interface Props { t: Dictionary }
 const { t } = Astro.props;
 const { title, description, prepLink, backToHome, contactTitle } = t.bookingConfirmation;
+const showPrepLink = t.lang !== 'by';
 const prepHref = `${t.path}lesson-prep/`;
 ---
 <Base t={t} page={{ slug: 'booking-confirmed', title, description, noindex: true }}>
@@ -18,12 +19,14 @@ const prepHref = `${t.path}lesson-prep/`;
         <div class="min-w-0">
           <h1 class="text-[clamp(1.65rem,3vw,2.5rem)] font-semibold leading-tight">{title}</h1>
           <p class="mt-4 max-w-[38ch] text-muted">{description}</p>
-          <a
-            class="mt-6 inline-flex max-w-full min-h-[52px] items-center justify-center gap-[10px] rounded-full border border-stage bg-stage px-[26px] text-[1rem] font-medium leading-none text-white no-underline transition-colors duration-150 hover:border-stage-hover hover:bg-stage-hover motion-reduce:transition-none"
-            href={prepHref}
-          >
-            {prepLink}
-          </a>
+          {showPrepLink && (
+            <a
+              class="mt-6 inline-flex max-w-full min-h-[52px] items-center justify-center gap-[10px] rounded-full border border-stage bg-stage px-[26px] text-[1rem] font-medium leading-none text-white no-underline transition-colors duration-150 hover:border-stage-hover hover:bg-stage-hover motion-reduce:transition-none"
+              href={prepHref}
+            >
+              {prepLink}
+            </a>
+          )}
           <a class="mt-5 inline-flex items-center gap-2 text-sky hover:underline" href={t.path}>
             <Icon name="arrow-left" class="size-4 shrink-0" />
             <span>{backToHome}</span>

@@ -12,7 +12,14 @@ export async function GET() {
   }
   pair('');
   for (const slug of legalSlugs) pair(slug + '/');
-  pair('lesson-prep/');
+  (function lessonPrep() {
+    const path = 'lesson-prep/';
+    const urls = [site.url + '/' + path, site.url + '/ru/' + path];
+    const links = ['en', 'ru', 'x-default']
+      .map((lang, i) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${lang === 'x-default' ? urls[0] : urls[i]}"/>`)
+      .join('');
+    for (const url of urls) entries.push(`<url><loc>${url}</loc>${links}</url>`);
+  })();
   if (site.blogEnabled) {
     const { results } = await db.prepare('SELECT en_slug, ru_slug FROM posts WHERE published=1 ORDER BY id DESC')
       .all<{ en_slug: string; ru_slug: string }>();

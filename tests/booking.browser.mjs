@@ -189,12 +189,8 @@ try {
   assert(layout.zone, 'timezone label missing');
   assert(layout.zoneCaret, 'timezone caret missing');
   assert(layout.zoomIcon === '/zoom-video.svg', `zoom icon is ${layout.zoomIcon}`);
-  const prepLink = await page.evaluate(`({
-    href: document.querySelector('.booking-prep a')?.getAttribute('href'),
-    text: document.querySelector('.booking-prep a')?.textContent?.trim(),
-  })`);
-  assert(prepLink.href === '/lesson-prep/', `prep link href is ${prepLink.href}`);
-  assert(prepLink.text === 'How to prepare for your Zoom lesson', `prep link text is ${prepLink.text}`);
+  const prepInDialog = await page.evaluate('Boolean(document.querySelector(".booking-prep"))');
+  assert(!prepInDialog, 'lesson prep link should not appear in the booking dialog');
   assert(!layout.fallback, 'Cal.com fallback link is still in the dialog');
   assert(!layout.closeOverlap, 'close button overlaps the 24h toggle');
   assert(layout.hours, '12h/24h toggle missing');

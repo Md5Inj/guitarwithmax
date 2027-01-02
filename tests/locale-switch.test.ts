@@ -16,6 +16,13 @@ describe('localeHref', () => {
 });
 
 describe('localeSwitcherHrefs', () => {
+  it('sends Belarusian visitors home when lesson prep has no /by/ page', () => {
+    const hrefs = localeSwitcherHrefs('lesson-prep', { by: '' });
+    expect(hrefs.en).toBe('/lesson-prep/');
+    expect(hrefs.ru).toBe('/ru/lesson-prep/');
+    expect(hrefs.by).toBe('/by/');
+  });
+
   it('maps blog slugs per locale', () => {
     const hrefs = localeSwitcherHrefs('blog/en-slug', {
       en: 'blog/en-slug',
