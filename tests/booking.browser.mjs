@@ -242,11 +242,14 @@ try {
   const form = await page.evaluate(`({
     nameRequired: document.querySelector('[data-booking-form] input[name="name"]').required,
     emailRequired: document.querySelector('[data-booking-form] input[name="email"]').required,
+    messengerField: document.querySelector('[data-booking-form] select[name="messenger"]'),
+    contactField: document.querySelector('[data-booking-form] input[name="contact"]'),
     nameCursor: getComputedStyle(document.querySelector('[data-booking-form] input[name="name"]')).cursor,
     confirmCursor: getComputedStyle(document.querySelector('.booking-confirm')).cursor,
     when: document.querySelector('[data-booking-when]')?.textContent,
   })`);
   assert(form.nameRequired && form.emailRequired, 'name and email must be required');
+  assert(!form.messengerField && !form.contactField, 'English booking must not ask for messenger fields');
   assert(form.nameCursor === 'text', `input cursor is ${form.nameCursor}`);
   assert(form.confirmCursor === 'pointer', `confirm cursor is ${form.confirmCursor}`);
   assert(form.when, 'selected time missing on the form step');
@@ -341,14 +344,23 @@ try {
   const mobileForm = await page.evaluate(`(() => {
     const when = document.querySelector('[data-booking-form-when]');
     const box = when?.getBoundingClientRect();
+    const messenger = document.querySelector('[data-booking-form] select[name="messenger"]');
+    const contact = document.querySelector('[data-booking-form] input[name="contact"]');
     return {
       text: when?.textContent ?? '',
       visible: Boolean(box && box.top >= 0 && box.bottom <= window.innerHeight && box.height > 0),
       pay: [...document.querySelectorAll('.booking-pay')].some((node) => node.getBoundingClientRect().height > 0),
+      messengerRequired: messenger?.required ?? false,
+      contactRequired: contact?.required ?? false,
+      messengerLabel: messenger?.closest('label')?.querySelector('span')?.textContent ?? '',
+      contactPlaceholder: contact?.placeholder ?? '',
     };
   })()`);
   assert(mobileForm.text && mobileForm.visible, `selected time missing on the mobile form: ${mobileForm.text}`);
   assert(!mobileForm.pay, 'payment note is still shown on the mobile form');
+  assert(mobileForm.messengerRequired && mobileForm.contactRequired, 'Russian messenger fields must be required');
+  assert(mobileForm.messengerLabel.includes('подтвердил'), `Russian messenger label is ${mobileForm.messengerLabel}`);
+  assert(mobileForm.contactPlaceholder === '@username или +7...', `Russian contact placeholder is ${mobileForm.contactPlaceholder}`);
   await shot(page, 'booking_cal_mobile_ru_form.png');
 
   console.log('booking browser tests passed');

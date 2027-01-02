@@ -6,6 +6,8 @@ interface Props {
 }
 const { t } = Astro.props;
 const b = t.booking;
+const showMessengerFields = t.lang === 'ru' || t.lang === 'by';
+const messengerOptions = ['Telegram', 'WhatsApp', 'Instagram', 'MAX', 'VK', 'Другое'] as const;
 ---
 <dialog
   class="booking-dialog"
@@ -103,6 +105,21 @@ const b = t.booking;
           <span>{b.email} *</span>
           <input name="email" type="email" autocomplete="email" required maxlength="120">
         </label>
+        {showMessengerFields && (
+          <>
+            <label>
+              <span>{b.messenger} *</span>
+              <select name="messenger" required>
+                <option value="" disabled selected hidden></option>
+                {messengerOptions.map((option) => <option value={option}>{option}</option>)}
+              </select>
+            </label>
+            <label>
+              <span>{b.contact} *</span>
+              <input name="contact" autocomplete="off" required maxlength="120" placeholder={b.contactPlaceholder}>
+            </label>
+          </>
+        )}
         <label>
           <span>{b.notes}</span>
           <textarea name="notes" maxlength="500" placeholder={b.notesPlaceholder}></textarea>
@@ -262,7 +279,7 @@ const b = t.booking;
     border-bottom: 1px solid var(--color-line);
   }
   .booking-zone-search svg { flex: none; opacity: 0.7; }
-  .booking-zone-panel input, .booking-form input, .booking-form textarea {
+  .booking-zone-panel input, .booking-form input, .booking-form textarea, .booking-form select {
     cursor: text;
   }
   .booking-zone-panel input {
@@ -447,7 +464,7 @@ const b = t.booking;
   .booking-form { display: grid; gap: 14px; }
   .booking-form[hidden], .booking-when[hidden], .booking-zone-panel[hidden], .booking-slots[hidden], .booking-loader[hidden] { display: none; }
   .booking-form label { display: grid; gap: 6px; font-size: 0.92rem; }
-  .booking-form input, .booking-form textarea {
+  .booking-form input, .booking-form textarea, .booking-form select {
     width: 100%;
     border: 1px solid var(--color-line);
     border-radius: 10px;
@@ -456,6 +473,7 @@ const b = t.booking;
     padding: 10px 12px;
   }
   .booking-form textarea { min-height: 96px; resize: vertical; }
+  .booking-form select { cursor: pointer; }
   .booking-error { color: #f0a8a8; }
   .booking-actions { display: flex; justify-content: flex-end; gap: 8px; }
   .booking-back, .booking-confirm {

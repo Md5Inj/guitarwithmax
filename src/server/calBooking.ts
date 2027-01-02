@@ -5,6 +5,8 @@ const slotsVersion = '2024-09-04';
 const bookingsVersion = '2026-02-25';
 const day = /^\d{4}-\d{2}-\d{2}$/;
 const zone = /^[A-Za-z0-9_+\-/]{1,64}$/;
+const russiaLang = new Set(['ru', 'by']);
+const messengers = new Set(['Telegram', 'WhatsApp', 'Instagram', 'MAX', 'VK', 'Другое']);
 
 export function sameOrigin(request: Request) {
   const origin = request.headers.get('origin');
@@ -71,12 +73,28 @@ export async function createBooking(request: Request) {
   const name = clip(payload.name, 80);
   const mail = clip(payload.email, 120).toLowerCase();
   const notes = clip(payload.notes, 500);
+  const messenger = clip(payload.messenger, 40);
+  const contact = clip(payload.contact, 120);
   const timeZone = clip(payload.timeZone, 64);
   const startRaw = clip(payload.start, 40);
   const lang = clip(payload.lang, 8);
   const start = new Date(startRaw);
-  if (!name || !isValidEmail(mail) || !zone.test(timeZone) || Number.isNaN(start.getTime())) {
+  const russia = russiaLang.has(lang);
+  if (
+    !name
+    || !isValidEmail(mail)
+    || !zone.test(timeZone)
+    || Number.isNaN(start.getTime())
+    || (russia && (!messengers.has(messenger) || !contact))
+  ) {
     return json({ error: 'invalid' }, 400);
+  }
+
+  const bookingFieldsResponses: Record<string, string> = {};
+  if (notes) bookingFieldsResponses.notes = notes;
+  if (russia) {
+    bookingFieldsResponses.messenger = messenger;
+    bookingFieldsResponses.contact = contact;
   }
 
   try {
@@ -86,7 +104,7 @@ export async function createBooking(request: Request) {
         eventTypeId: freeLessonBooking(lang).eventTypeId,
         start: start.toISOString(),
         attendee: { name, email: mail, timeZone },
-        ...(notes ? { bookingFieldsResponses: { notes } } : {}),
+        ...(Object.keys(bookingFieldsResponses).length ? { bookingFieldsResponses } : {}),
       }),
     }, bookingsVersion);
     if (result.ok) return json({ ok: true });
